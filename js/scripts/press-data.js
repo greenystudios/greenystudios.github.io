@@ -6,7 +6,7 @@
 //
 // Add a game: set pressKit: true in projects-data.js, add its texts here and its files in kits.json,
 // then run: node tools/build-pages.mjs
-export const EMAIL = 'contact.jibbe@gmail.com';
+export const EMAIL = 'contact.greenydev@gmail.com';
 
 export const studio = {
     title: 'Greeny Studios',
