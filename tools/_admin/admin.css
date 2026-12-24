@@ -72,6 +72,7 @@ input:not([type="checkbox"], [type="file"]), textarea, select {
     color: inherit;
     font: inherit;
 }
+input[type="color"]:not([type="checkbox"], [type="file"]) { height: 44px; padding: 4px; cursor: pointer; }
 textarea { min-height: 76px; resize: vertical; }
 textarea.code { min-height: 60vh; font: 14px/1.5 Consolas, monospace; white-space: pre; }
 .check { display: flex; align-items: center; gap: 8px; font-weight: 500; }

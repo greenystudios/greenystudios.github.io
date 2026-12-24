@@ -34,10 +34,12 @@
 .spotlight .wrap { position: relative; display: grid; gap: 16px; justify-items: start; padding: 64px 0 clamp(44px, 7vw, 84px); }
 .spotlight h2 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.02; }
 .spotlight h2 img { display: block; width: min(520px, 78vw); height: auto; }
-.spotlight-facts { color: #9BD5A5; font-weight: 600; }
+.spotlight-facts { color: var(--accent-text, #9BD5A5); font-weight: 600; }
 .spotlight-tagline { font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 600; }
 .spotlight-blurb { max-width: 52ch; color: #DCE5DF; }
 .spotlight .button-row { margin-top: 8px; }
+.spotlight .btn-accent { background: var(--accent, var(--green-dark)); color: var(--on-accent, #fff); }
+.spotlight .btn-accent:hover { background: color-mix(in srgb, var(--accent, var(--green-dark)) 84%, #000); }
 .spotlight .btn-plain { border-color: rgba(255, 255, 255, .4); background: rgba(11, 16, 22, .5); color: #fff; }
 
 /* What we do / values */
@@ -59,6 +61,12 @@
 
 .channel > svg { grid-row: span 2; width: 44px; height: 44px; margin: auto; fill: none; stroke: #D6417A; stroke-width: 1.8; stroke-linecap: round; }
 .channel p > span { display: block; color: var(--green-text); font-weight: 600; }
+
+/* Home: the newest project cards */
+.work { display: grid; grid-template-columns: 1fr 1.7fr; align-items: center; gap: clamp(28px, 5vw, 64px); }
+.work-text { display: grid; gap: 18px; justify-items: start; }
+.work-text p { max-width: 52ch; color: var(--muted); }
+.work-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; }
 
 /* Home: numbers and channels together */
 .join { display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: clamp(28px, 5vw, 64px); }
@@ -100,7 +108,7 @@ footer li a:hover { color: #fff; text-decoration: underline; }
     .features { grid-template-columns: 1fr; gap: 24px; }
     .feature + .feature { padding-top: 24px; border-top: 1px solid var(--divider-color); border-left: 0; }
     .channels { grid-template-columns: 1fr; }
-    .join { grid-template-columns: 1fr; }
+    .join, .work { grid-template-columns: minmax(0, 1fr); }
     .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {

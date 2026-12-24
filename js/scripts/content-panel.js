@@ -4,7 +4,7 @@ const SHOWN_POSTS = 4;
 const SCROLL_FROM = 4;    // logos needed before the bar starts moving
 const LOGOS_PER_LAP = 8;  // enough to fill the widest layout without a gap
 
-const PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+export const PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
 
 /* Player: one dialog for every video. The iframe only exists while it is open,
    so YouTube and TikTok load nothing before a click and sound always stops on close. */
@@ -62,7 +62,7 @@ function postHTML(post, index) {
         : `href="post.html?id=${post.slug}"`;
     return `
     <li class="post${index ? '' : ' post-large'}">
-        <a class="post-link" ${link}>
+        <a class="post-link" data-tilt ${link}>
             <span class="post-image"><img src="${post.image}" width="960" height="540" alt="" loading="lazy">${video ? PLAY : ''}</span>
             <span class="post-text">
                 <span class="post-meta"><span class="post-label${video ? '' : ' post-label-article'}">${video ? 'Video' : 'Article'}</span> <time datetime="${post.date}">${formatDate(post.date)}</time></span>
@@ -75,7 +75,7 @@ function postHTML(post, index) {
 
 const adHTML = ad => `
     <li>
-        <a class="ad" href="https://www.tiktok.com/@epicyouthnl/video/${ad.tiktokId}" target="_blank" rel="noopener noreferrer" data-tiktok="${ad.tiktokId}" data-title="Epic Youth ad: ${ad.title}">
+        <a class="ad" data-tilt href="https://www.tiktok.com/@epicyouthnl/video/${ad.tiktokId}" target="_blank" rel="noopener noreferrer" data-tiktok="${ad.tiktokId}" data-title="Epic Youth ad: ${ad.title}">
             <img src="${ad.image}" width="540" height="960" alt="" loading="lazy">${PLAY}
             <span class="ad-title">${ad.title}</span>
         </a>

@@ -1,4 +1,6 @@
 import { projects, projectUrl, statusLabel } from './projects-data.js';
+import { posts } from './content-data.js';
+import { PLAY } from './content-panel.js';
 import { initExpandables } from './expandable-section.js';
 
 // Not every project has its own itch page; those link to the studio profile.
@@ -12,7 +14,7 @@ function playerHTML(p) {
         <h2>Key Features</h2>
         <ul class="key-features">${p.features.map(f => `<li><h3>${f.title}</h3><p>${f.text}</p></li>`).join('')}</ul>
         ${shots.length ? `<h2>Screenshots</h2>
-        <div class="shots">${shots.map(s => `<button type="button" onclick="openOverlay(this.firstElementChild)"><img src="${s.image}" alt="${s.alt}" loading="lazy"></button>`).join('')}</div>` : ''}
+        <div class="shots">${shots.map(s => `<button type="button" data-tilt onclick="openOverlay(this.firstElementChild)"><img src="${s.image}" alt="${s.alt}" loading="lazy"></button>`).join('')}</div>` : ''}
         ${p.discordLink ? `<div class="join-box">
             <div><h2>Help shape ${p.title}</h2><p>Tell us what you think of it and follow the progress on Discord.</p></div>
             <a href="${p.discordLink}" class="btn btn-purple" target="_blank" rel="noopener noreferrer">Join the Discord</a>
@@ -81,14 +83,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Header Trailer
     const trailerContainer = document.getElementById('header-trailer-container');
     if (project.youtubeId) {
+        // Opens in the video player, see content-panel.js
+        const image = posts.find(post => post.youtubeId === project.youtubeId)?.image || project.banner;
         trailerContainer.innerHTML = `
-            <iframe width="100%" height="100%"
-                src="https://www.youtube-nocookie.com/embed/${project.youtubeId}?si=bNgFcqPu92RFM2wU"
-                title="YouTube video player" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-            </iframe>
-        `;
+            <a class="trailer-link" data-tilt href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" data-youtube="${project.youtubeId}" data-title="${project.title}">
+                <img src="${image}" alt="${project.videoLabel || 'Watch the video'}">${PLAY}
+            </a>`;
     }
 
     else {

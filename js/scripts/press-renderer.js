@@ -15,7 +15,7 @@ const copyHTML = (title, paragraphs) => `
 
 const assetHTML = ({ label, file, preview = file, dark, alt = '' }) => `
     <li>
-        <a class="press-asset${dark ? ' press-asset-dark' : ''}" href="${file}" download>
+        <a class="press-asset${dark ? ' press-asset-dark' : ''}" data-tilt href="${file}" download>
             <span class="press-asset-image"><img src="${preview}" alt="${alt}" loading="lazy"></span>
             <span class="press-asset-label">${label}<span>Download ${file.split('.').pop().toUpperCase()}</span></span>
         </a>
@@ -25,6 +25,14 @@ function assetsHTML(assets) {
     const groups = [...new Set(assets.map(asset => asset.group))];
     return groups.map(group => `<h3>${group}</h3><ul class="press-assets">${assets.filter(a => a.group === group).map(assetHTML).join('')}</ul>`).join('');
 }
+
+const colorsHTML = colors => `<ul class="press-colors">${colors.map(({ name, hex }) => `
+    <li>
+        <button type="button" class="press-color" data-copy="${hex}" aria-label="Copy: ${name}, ${hex}">
+            <span class="press-color-swatch" style="background: ${hex}"></span>
+            <span class="press-asset-label">${name}<span data-label>${hex}</span></span>
+        </button>
+    </li>`).join('')}</ul>`;
 
 const contactHTML = `<p>Questions, or need something that isn't here? Email us at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
 
@@ -36,7 +44,7 @@ function studioPage(kit) {
         sections: [
             ['facts', 'Fact sheet', factsHTML(studio.facts)],
             ['description', 'Description', copyHTML('Short', [studio.short]) + copyHTML('Long', studio.long)],
-            ['games', 'Games', `<ul class="press-kits">${kits.map(p => `<li><a href="press-${p.slug}.html"><img src="${p.banner}" width="1280" height="717" alt="" loading="lazy"><span><strong>${p.title}</strong>${p.genre} · ${statusLabel(p)}</span></a></li>`).join('')}</ul>`],
+            ['games', 'Games', `<ul class="press-kits">${kits.map(p => `<li><a href="press-${p.slug}.html" data-tilt><img src="${p.banner}" width="1280" height="717" alt="" loading="lazy"><span><strong>${p.title}</strong>${p.genre} · ${statusLabel(p)}</span></a></li>`).join('')}</ul>`],
             ['assets', 'Logos and artwork', assetsHTML(kit.assets)],
             ['channels', 'Channels', `<ul class="press-links">${studio.channels.map(([name, url]) => `<li><a href="${url}" ${external}>${name}</a></li>`).join('')}</ul>`],
             ['contact', 'Contact', contactHTML],
@@ -65,26 +73,32 @@ function gamePage(kit, slug) {
             ])],
             ['description', 'Description', copyHTML('Short', [text.short]) + copyHTML('Long', text.long)],
             ['features', 'Key features', `<ul class="press-features">${p.features.map(f => `<li><strong>${f.title}.</strong> ${f.text}</li>`).join('')}</ul>`],
-            p.youtubeId && ['video', 'Video', `<a class="press-video" href="https://www.youtube.com/watch?v=${p.youtubeId}" ${external} data-youtube="${p.youtubeId}" data-title="${p.title}"><img src="${text.videoImage}" width="960" height="540" alt="${p.videoLabel || 'Watch the video'}" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>`],
+            p.youtubeId && ['video', 'Video', `<a class="press-video" data-tilt href="https://www.youtube.com/watch?v=${p.youtubeId}" ${external} data-youtube="${p.youtubeId}" data-title="${p.title}"><img src="${text.videoImage}" width="960" height="540" alt="${p.videoLabel || 'Watch the video'}" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>`],
             ['assets', shots.length ? 'Screenshots and artwork' : 'Artwork', assetsHTML([...shots, ...kit.assets])],
+            p.colors?.length && ['colours', 'Colours', `<p>Click a colour to copy its code.</p>${colorsHTML(p.colors)}`],
             ['credits', 'Credits', factsHTML(text.credits)],
             ['contact', 'Contact', contactHTML],
         ].filter(Boolean),
     };
 }
 
-/** Copies the text, or selects it when the browser does not allow copying. */
+/** Copies the text or colour code, or selects it when the browser does not allow copying. */
 async function copy(button) {
-    const text = button.closest('.press-copy').querySelector('[data-text]');
+    const code = button.dataset.copy;
+    const label = button.querySelector('[data-label]') ?? button;
+    const text = code ? label : button.closest('.press-copy').querySelector('[data-text]');
+    let result = 'Copied';
     try {
-        await navigator.clipboard.writeText([...text.children].map(p => p.textContent).join('\n\n'));
-        button.textContent = 'Copied';
+        await navigator.clipboard.writeText(code || [...text.children].map(p => p.textContent).join('\n\n'));
     } catch {
+        label.textContent = code || 'Copy';
         getSelection().selectAllChildren(text);
-        button.textContent = 'Selected';
+        result = 'Selected';
     }
-    document.getElementById('press-status').textContent = button.textContent;
-    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    document.getElementById('press-status').textContent = result;
+    if (code && result === 'Selected') return; // the code itself is selected, so it has to stay
+    label.textContent = result;
+    setTimeout(() => { label.textContent = code || 'Copy'; }, 2000);
 }
 
 async function render() {

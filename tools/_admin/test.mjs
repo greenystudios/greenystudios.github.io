@@ -159,6 +159,10 @@ try {
             d => { d.kits.studio.assets[0].group = '../x'; },
             d => { d.studio.facts[0][1] = '<a href="https://x.y" onclick="x">x</a>'; },
             d => { d.ads[0].tiktokId = 'x'; },
+            d => { d.projects[0].colors = [{ name: 'Red', hex: 'red' }]; },
+            d => { d.projects[0].colors = [{ name: '', hex: '#c21a1a' }]; },
+            d => { d.projects[0].colors = [{ name: 'Red', hex: '#c21a1a', use: 'button' }, { name: 'Blue', hex: '#1a1ac2', use: 'button' }]; },
+            d => { d.projects[0].colors = [{ name: 'Black', hex: '#111111', use: 'text' }]; },
         ];
         for (const work of wrong) {
             const changed = clone(data);

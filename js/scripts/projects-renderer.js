@@ -6,7 +6,7 @@ const TAG_LABELS = { GameDesigner: "Game Design", Programmer: "Programming", Art
 function cardHTML(p) {
     return `
     <article class="project-card" data-tags="${[...p.tags, p.type].join(" ")}">
-        <div class="card-tilt">
+        <div class="card-tilt" data-tilt="deep">
             <a href="${projectUrl(p)}" class="card-link" draggable="false">
                 <img class="card-image" src="${p.banner}" alt="" draggable="false">
                 <div class="card-content">
@@ -18,7 +18,7 @@ function cardHTML(p) {
                     <div class="view-project-link">View project <span aria-hidden="true">→</span></div>
                 </div>
             </a>
-            <div class="card-glass" aria-hidden="true"></div>
+            <div class="glass" aria-hidden="true"></div>
         </div>
     </article>`;
 }
@@ -27,5 +27,7 @@ export function renderProjects() {
     const container = document.querySelector(".projects-container");
     if (!container) return; // Exit if the container is missing
 
-    container.innerHTML = projects.map(cardHTML).join("");
+    // data-limit shows only the newest few, as on the homepage
+    const shown = projects.slice(0, Number(container.dataset.limit) || undefined);
+    container.innerHTML = shown.map(cardHTML).join("");
 }

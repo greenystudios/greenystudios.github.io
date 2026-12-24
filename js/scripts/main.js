@@ -3,7 +3,7 @@ import { initNav } from './nav.js';
 import { initThemeToggle } from './mode-toggle.js';
 import { renderProjects } from './projects-renderer.js';
 import { initProjectCards } from './project-card-anim.js';
-import { initCardTilt } from './card-tilt.js';
+import { initTilt } from './tilt.js';
 import { initExpandables } from './expandable-section.js';
 import { renderSpotlight } from './spotlight.js';
 import { initContentPanel, initPlayer } from './content-panel.js';
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderSpotlight();
     renderProjects();
     initProjectCards();
-    initCardTilt();
+    initTilt();
     initTagFiltering();
     initContentPanel();
     initPlayer();

@@ -16,6 +16,8 @@
 //   screenshots       [{ image, original, alt }]: a light version for the site (max 1600 px wide, .webp, in
 //                     assets/images/SLUG/screenshots/web) and the full one for the press kit (in .../screenshots).
 //                     Run python tools/build_press_zips.py after adding some.
+//   colors            [{ name, hex, use }], shown in the press kit. use: "button" or "text" also gives the main button
+//                     or the small text in the spotlight that colour, without it the colour is only in the press kit
 //   pressKit: true    makes press-SLUG.html, its texts are in press-data.js
 const projectsData = [
     {
@@ -211,6 +213,12 @@ const projectsData = [
             { image: "assets/images/project-parasite/screenshots/web/04-level-one.webp", original: "assets/images/project-parasite/screenshots/04-level-one.png", alt: "The first level" },
             { image: "assets/images/project-parasite/screenshots/web/05-interact.webp", original: "assets/images/project-parasite/screenshots/05-interact.png", alt: "Using a host to grab things" },
             { image: "assets/images/project-parasite/screenshots/web/06-eating.webp", original: "assets/images/project-parasite/screenshots/06-eating.png", alt: "Feeding on a host, up close" }
+        ],
+        colors: [
+            { name: "Blood red", hex: "#c21a1a", use: "button" },
+            { name: "Parasite", hex: "#c6c99f", use: "text" },
+            { name: "Incubation amber", hex: "#f0a04b" },
+            { name: "Facility black", hex: "#0b1016" }
         ],
         blurb: "A reverse-horror game where you play as a parasite that infects defenceless hosts in a top-secret government facility.",
         genre: "Reverse Horror",

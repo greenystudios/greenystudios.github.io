@@ -275,24 +275,26 @@ const setFlag = (object, key, on) => { if (on) object[key] = true; else delete o
 
 /* ---------- screens ---------- */
 
+/** An empty list is left out of the file. */
+const attach = (p, key, items) => { if (items.length) p[key] = items; else delete p[key]; };
+
+/** A list of a project that is only in the file when it has items. */
+function watched(p, key, items, name, draw, add) {
+    const part = list(items, name, draw, add);
+    part.addEventListener('click', () => { attach(p, key, items); touch(); });
+    return part;
+}
+
 function detailsTab(p) {
     const folder = `assets/images/${p.slug}`;
     const image = (label, key, options = {}) => imageField(label, { get: () => p[key], add: async file => { p[key] = await addImage(file, folder); }, ...options });
     const preview = `assets/images/og/${p.slug}.jpg`;
     const features = p.features ?? [];
     const shots = p.screenshots ?? [];
-    // An empty list is left out of the file, but a list that was already there stays
-    const attach = (key, items) => { if (items.length) p[key] = items; else delete p[key]; };
     const allTags = [...new Set(['2D', '3D', 'VR', 'App', 'Unity', 'GameMaker', 'Programmer', 'Artist', 'GameDesigner', ...data.projects.flatMap(project => project.tags)])];
     const usedIcons = data.projects.flatMap(project => project.techIcons ?? []);
     const icons = [...new Set([...usedIcons, 'unity.svg', 'c-sharp.png', 'blender.png', 'photoshop.png', 'illustrator.png', 'indesign.svg', 'substance-painter.svg', 'davinci-resolve.png', 'figma.png', 'git.svg', 'github.png', 'html.svg', 'gamemaker.png', 'artstation.svg'])];
     p.techIcons ??= [];
-
-    const watched = (key, items, name, draw, add) => {
-        const part = list(items, name, draw, add);
-        part.addEventListener('click', () => { attach(key, items); touch(); });
-        return part;
-    };
 
     return [
         group('Visibility', 'A hidden project is not on the site, but its texts and images can still be found in your public GitHub project.',
@@ -314,12 +316,12 @@ function detailsTab(p) {
                 hint: 'Shown when someone shares the page. Cut to 1200 x 630. Without one, the banner is used.',
             }))),
         group('Key features', 'Shown on the project page and in the press kit.',
-            watched('features', features, 'feature', f => [field(f, 'title', 'Title'), field(f, 'text', 'Text', { long: true })], () => { features.push({ title: '', text: '' }); })),
+            watched(p, 'features', features, 'feature', f => [field(f, 'title', 'Title'), field(f, 'text', 'Text', { long: true })], () => { features.push({ title: '', text: '' }); })),
         group('Screenshots', 'The full image goes in the press kit, a lighter copy on the site. These show on the project page when there are key features.',
-            watched('screenshots', shots, 'screenshot', s => [
+            watched(p, 'screenshots', shots, 'screenshot', s => [
                 imageField('Image', { get: () => s.image, add: file => useScreenshot(p, s, file) }),
                 field(s, 'alt', 'Description', { wide: true, hint: 'What you see in the image.' }),
-            ], redraw => { pickImage(file => attempt(async () => { const shot = {}; await useScreenshot(p, shot, file); shots.push(shot); attach('screenshots', shots); redraw(); touch(); })); })),
+            ], redraw => { pickImage(file => attempt(async () => { const shot = {}; await useScreenshot(p, shot, file); shots.push(shot); attach(p, 'screenshots', shots); redraw(); touch(); })); })),
         group('Facts', null, fields(
             field(p, 'type', 'Type', { choices: TYPES }), field(p, 'status', 'Status', { choices: STATUSES }),
             field(p, 'date', 'Date', { type: 'date', hint: 'Only used to sort: newest first.' }), field(p, 'duration', 'Duration'),
@@ -373,11 +375,17 @@ function pressTab(p) {
     if (!p.pressKit) return [toggle];
     const game = data.games[p.slug];
     game.credits ??= [];
+    const colors = p.colors ?? [];
     return [toggle, pressTexts(game),
         group('Facts', 'Genre, platform, status and features come from Details.', fields(
             field(game, 'releaseDate', 'Release date'), field(game, 'price', 'Price'),
             p.youtubeId && imageField('Video image', { get: () => game.videoImage, add: async file => { game.videoImage = await addImage(file, `assets/images/${p.slug}`); }, hint: 'The picture of the video before it plays.' }))),
         group('Credits', null, ...pairList(game.credits, 'credit', 'Name', 'Did what')),
+        group('Colours', 'The colours of the game, for the press page. The homepage spotlight can use them too; without them it is green.',
+            watched(p, 'colors', colors, 'colour', color => [
+                field(color, 'name', 'Name'), field(color, 'hex', 'Colour', { type: 'color' }),
+                field(color, 'use', 'Use on homepage', { optional: true, choices: { '': 'Nowhere', button: 'Main button', text: 'Small text' } }),
+            ], () => { colors.push({ name: '', hex: '#808080' }); })),
         downloads(data.kits[p.slug].assets, `assets/images/${p.slug}`)];
 }
 

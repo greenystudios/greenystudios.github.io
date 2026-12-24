@@ -6,6 +6,12 @@ const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'p
 const isDate = text => DATE.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
 const isWeb = text => /^https:\/\/[^\s"<>]+$/.test(text);
 
+/** How bright a colour (#rrggbb) looks, from 0 to 1. */
+const luminance = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+const SPOTLIGHT = luminance('#0b1016'); // the dark layer behind the spotlight's text, see css/style.css
+
 /** `exists(path)` tells if a file is there, or is about to be uploaded. `before` is the data as it was. */
 export function validate(data, before, exists) {
     const problems = [];
@@ -70,6 +76,16 @@ export function validate(data, before, exists) {
             image(at(`Screenshot ${i + 1} original`), s.original);
             text(at(`Screenshot ${i + 1} description`), s.alt, { needed: true, attribute: true });
         });
+        (p.colors ?? []).forEach((color, i) => {
+            const where = at(`Colour ${i + 1}`);
+            text(`${where} name`, color.name, { needed: true, attribute: true });
+            if (!['button', 'text', undefined].includes(color.use)) say(where, 'has an unknown use on the homepage');
+            if (!/^#[0-9a-f]{6}$/i.test(color.hex ?? '')) say(where, 'is not a colour code like #c21a1a');
+            else if (color.use === 'text' && (luminance(color.hex) + .05) / (SPOTLIGHT + .05) < 4.5) say(where, 'is too dark for the small text on the homepage. Choose a lighter colour');
+        });
+        for (const [use, name] of [['button', 'main button'], ['text', 'small text']]) {
+            if ((p.colors ?? []).filter(color => color.use === use).length > 1) say(at('Colours'), `only one colour can be used for the ${name} on the homepage`);
+        }
         if (!p.pressKit) continue;
         if (!p.features?.length) say(at('Press kit'), 'needs at least one key feature (under Details)');
         const game = data.games[p.slug];
