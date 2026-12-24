@@ -4,10 +4,11 @@
 //
 // Social networks and some search engines read a page without running its scripts, so the title,
 // description and preview image have to be in the HTML itself. Don't edit the generated pages.
-import { access, readFile, writeFile } from 'node:fs/promises';
+import { access, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 
 const ROOT = new URL('../', import.meta.url);
 const SITE = 'https://greenystudios.github.io/';
+const MARK = '<!-- Made by tools/build-pages.mjs, changes here get lost -->';
 const PAGES = ['', 'about.html', 'projects.html', 'contact.html', 'press.html'];
 
 const read = async file => (await readFile(new URL(file, ROOT), 'utf8')).replaceAll('\r\n', '\n');
@@ -37,7 +38,7 @@ function page(template, { file, attribute, title, description, image }) {
     html = swap(html, /<meta property="og:image" content=".*">/, `<meta property="og:image" content="${SITE}${image}">`);
     html = html.replace(/ *<link rel="canonical".*\n/, '');
     html = swap(html, /<\/head>/, `    <meta property="og:url" content="${SITE}${file}">\n    <link rel="canonical" href="${SITE}${file}">\n</head>`);
-    return swap(html, /<!DOCTYPE html>/, '<!DOCTYPE html>\n<!-- Made by tools/build-pages.mjs, changes here get lost -->');
+    return swap(html, /<!DOCTYPE html>/, `<!DOCTYPE html>\n${MARK}`);
 }
 
 // projects-data.js is a browser module; loading it from its text works without a package.json
@@ -64,6 +65,13 @@ for (const p of projects) {
         description: `Fact sheet, descriptions, artwork and downloads for ${p.title}.`,
     }));
     urls.push(press);
+}
+
+// Pages made earlier for a project that is hidden now, or that lost its press kit
+for (const file of await readdir(ROOT)) {
+    if (!file.endsWith('.html') || urls.includes(file) || !(await read(file)).startsWith(`<!DOCTYPE html>\n${MARK}`)) continue;
+    await unlink(new URL(file, ROOT));
+    console.log(`deleted   ${file}`);
 }
 
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

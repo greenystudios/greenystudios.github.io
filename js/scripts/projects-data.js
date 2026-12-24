@@ -1,3 +1,5 @@
+// Easiest way to change this: the editor, tools/_admin/Open admin.cmd
+//
 // Projects with "hidden: true" are left out of the whole site, including their own page.
 //
 // After changing this file, run: node tools/build-pages.mjs   (it makes each project's own page and the sitemap)

@@ -1,0 +1,9 @@
+/* Only inside the editor: how a project's text looks while you change it. Loaded after the site's own styles. */
+body { margin: 0; padding: 20px 24px; background: var(--surface); }
+.expandable-content { display: block !important; max-height: none !important; height: auto !important; overflow: visible !important; opacity: 1 !important; visibility: visible !important; padding: 12px 18px !important; }
+.expandable-button + .expandable-content:empty { display: none !important; }
+[data-kind] { cursor: pointer; }
+[data-kind="text"] { cursor: text; min-height: 1.4em; }
+[data-kind]:hover { outline: 2px dashed #7FC08A; outline-offset: 3px; }
+[data-kind].is-selected { outline: 2px solid #6B46C1; outline-offset: 3px; }
+iframe { pointer-events: none; }

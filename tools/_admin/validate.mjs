@@ -1,0 +1,146 @@
+// Checks the data before it is written, and returns a list of problems in plain words.
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'press', 'post', 'nav', 'footer', '404', 'content', 'og', 'icons']);
+
+const isDate = text => DATE.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
+const isWeb = text => /^https:\/\/[^\s"<>]+$/.test(text);
+
+/** `exists(path)` tells if a file is there, or is about to be uploaded. `before` is the data as it was. */
+export function validate(data, before, exists) {
+    const problems = [];
+    const say = (where, what) => problems.push(`${where}: ${what}`);
+    const isFile = path => typeof path === 'string' && /^assets\/[^\\"'<>()]+$/.test(path) && !path.split('/').includes('..') && exists(path);
+
+    const text = (where, value, { needed = false, attribute = false } = {}) => {
+        if (value === undefined || value === '') return needed && say(where, 'is empty');
+        if (typeof value !== 'string') return say(where, 'is not text');
+        if (/[<>]/.test(value)) say(where, 'can\'t contain < or >');
+        if (attribute && value.includes('"')) say(where, 'can\'t contain a straight double quote ("). Use \u201c and \u201d');
+    };
+    // Facts may hold links and bold or italic text
+    const rich = (where, value) => {
+        if (typeof value !== 'string') return say(where, 'is not text');
+        const rest = value.replace(/<a href="(https:\/\/[^\s"<>]+|mailto:[^\s"<>]+|[\w/-]+\.html(#[\w-]+)?)">|<\/a>|<\/?(strong|em)>/g, '');
+        if (/[<>]/.test(rest)) say(where, 'only links like <a href="https://...">text</a>, <strong> and <em> are possible');
+    };
+    const link = (where, value, needed) => {
+        if (!value) return needed && say(where, 'is empty');
+        if (!isWeb(value)) say(where, 'must be a full link that starts with https://');
+    };
+    const image = (where, value, needed) => {
+        if (!value) return needed && say(where, 'has no image');
+        if (!isFile(value)) say(where, `the file ${value} does not exist`);
+    };
+    const unique = (where, values) => {
+        const twice = values.find((value, i) => values.indexOf(value) !== i);
+        if (twice) say(where, `"${twice}" is there twice`);
+    };
+
+    const slugs = data.projects.map(p => p.slug);
+    unique('Projects', slugs);
+    for (const { slug, title } of before.projects) if (!slugs.includes(slug)) say(title, 'is missing. Projects can be hidden, but not deleted or given another address');
+    if (data.projects.filter(p => p.featured && !p.hidden).length > 1) say('Projects', 'only one project can be the homepage spotlight');
+
+    const oldSlugs = new Set(before.projects.map(p => p.slug));
+    for (const p of data.projects) {
+        const at = name => `${p.title || p.slug || 'New project'} > ${name}`;
+        if (!SLUG.test(p.slug ?? '')) say(at('Address'), 'use only small letters, numbers and dashes');
+        else if (!oldSlugs.has(p.slug) && (RESERVED.has(p.slug) || p.slug.startsWith('press-'))) say(at('Address'), 'this one is used by the site itself');
+        text(at('Title'), p.title, { needed: true, attribute: true });
+        text(at('Short description'), p.blurb, { needed: true });
+        for (const [name, key] of [['Tagline', 'tagline'], ['itch.io button', 'playLabel'], ['Genre', 'genre'], ['Duration', 'duration'], ['Engine', 'engine'], ['Engine label', 'engineLabel'], ['Language', 'language'], ['Team size', 'teamSize'], ['Role', 'role'], ['Platform', 'platform']]) text(at(name), p[key]);
+        text(at('Video button'), p.videoLabel, { attribute: true });
+        if (!isDate(p.date ?? '')) say(at('Date'), 'is not a date');
+        if (!/^[A-Za-z][\w -]*$/.test(p.type ?? '')) say(at('Type'), 'is not chosen');
+        text(at('Status'), p.status, { needed: true });
+        if (p.youtubeId && !/^[\w-]{11}$/.test(p.youtubeId)) say(at('YouTube video'), 'is not a YouTube link or id');
+        for (const [name, key] of [['itch.io link', 'itchLink'], ['GitHub link', 'githubLink'], ['Discord link', 'discordLink']]) link(at(name), p[key]);
+        if (p.gddLink && !isWeb(p.gddLink) && !isFile(p.gddLink)) say(at('Design document'), 'must be a https:// link or a file in the assets folder');
+        image(at('Banner'), p.banner, true);
+        image(at('Logo'), p.logo);
+        if (!Array.isArray(p.tags) || p.tags.some(tag => !/^[\w-]+$/.test(tag))) say(at('Tags'), 'can\'t contain spaces');
+        for (const icon of p.techIcons ?? []) image(at('Tech icons'), `assets/images/icons/${icon}`);
+        (p.features ?? []).forEach((f, i) => {
+            text(at(`Key feature ${i + 1}`), f.title, { needed: true });
+            text(at(`Key feature ${i + 1} text`), f.text, { needed: true });
+        });
+        (p.screenshots ?? []).forEach((s, i) => {
+            image(at(`Screenshot ${i + 1}`), s.image, true);
+            image(at(`Screenshot ${i + 1} original`), s.original);
+            text(at(`Screenshot ${i + 1} description`), s.alt, { needed: true, attribute: true });
+        });
+        if (!p.pressKit) continue;
+        if (!p.features?.length) say(at('Press kit'), 'needs at least one key feature (under Details)');
+        const game = data.games[p.slug];
+        if (!game || !data.kits[p.slug]) { say(at('Press kit'), 'has no texts'); continue; }
+        if (p.youtubeId) image(at('Press kit video image'), game.videoImage, true);
+    }
+
+    const texts = (where, block) => {
+        text(`${where} > Introduction`, block.intro, { needed: true });
+        text(`${where} > Short description`, block.short, { needed: true });
+        if (!block.long?.length) say(`${where} > Long description`, 'is empty');
+        block.long?.forEach(paragraph => text(`${where} > Long description`, paragraph, { needed: true }));
+    };
+    const pairs = (where, list) => list?.forEach(([name, value]) => {
+        text(where, name, { needed: true });
+        rich(`${where} > ${name}`, value);
+    });
+    text('Studio press kit > Title', data.studio.title, { needed: true });
+    texts('Studio press kit', data.studio);
+    pairs('Studio press kit > Facts', data.studio.facts);
+    data.studio.channels.forEach(([name, url]) => {
+        text('Studio press kit > Channels', name, { needed: true });
+        link(`Studio press kit > ${name}`, url, true);
+    });
+    if (!/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(data.email)) say('Studio press kit > Email', 'is not an email address');
+
+    for (const [slug, game] of Object.entries(data.games)) {
+        if (!slugs.includes(slug)) { say('Press kits', `"${slug}" is not a project`); continue; }
+        const where = `Press kit ${slug}`;
+        texts(where, game);
+        text(`${where} > Release date`, game.releaseDate);
+        text(`${where} > Price`, game.price);
+        pairs(`${where} > Credits`, game.credits);
+    }
+    for (const [slug, kit] of Object.entries(data.kits)) {
+        if (slug !== 'studio' && !slugs.includes(slug)) { say('Press kits', `"${slug}" is not a project`); continue; }
+        // The zip tool writes to this path, so it can only be a new file with this exact name
+        if (kit.zip !== `assets/press/${slug === 'studio' ? 'greeny-studios' : slug}-press-kit.zip`) say(`Press kit ${slug}`, 'has an unexpected zip name');
+        if (kit.screenshots !== undefined && kit.screenshots !== `assets/images/${slug}/screenshots`) say(`Press kit ${slug}`, 'has an unexpected screenshots folder');
+        kit.assets.forEach((asset, i) => {
+            const at = `Press kit ${slug} > Download ${i + 1}`;
+            text(`${at} name`, asset.label, { needed: true });
+            text(`${at} group`, asset.group, { needed: true });
+            if (/[\\/:*?|]|^\.+$/.test(asset.group ?? '')) say(`${at} group`, 'can\'t contain \\ / : * ? |');
+            image(at, asset.file, true);
+            image(at, asset.preview);
+            text(`${at} description`, asset.alt, { attribute: true });
+        });
+    }
+
+    data.posts.forEach((post, i) => {
+        const at = `Homepage > ${post.title || `Video ${i + 1}`}`;
+        text(at, post.title, { needed: true, attribute: true });
+        text(`${at} text`, post.blurb);
+        if (!isDate(post.date ?? '')) say(at, 'has no valid date');
+        if (post.type === 'video') {
+            if (!/^[\w-]{11}$/.test(post.youtubeId ?? '')) say(at, 'needs a YouTube link or id');
+        } else if (post.type !== 'article' || !SLUG.test(post.slug ?? '')) say(at, 'has an unknown type or address');
+        image(at, post.image, post.type === 'video');
+    });
+    data.ads.forEach((ad, i) => {
+        const at = `Homepage > Ad ${i + 1}`;
+        text(at, ad.title, { needed: true, attribute: true });
+        if (!/^\d{15,22}$/.test(ad.tiktokId ?? '')) say(at, 'needs a TikTok link or id');
+        image(at, ad.image, true);
+    });
+    data.logos.forEach((logo, i) => {
+        const at = `Homepage > Logo ${i + 1}`;
+        text(at, logo.name, { needed: true, attribute: true });
+        link(at, logo.url);
+        image(at, logo.image, true);
+    });
+    return problems;
+}

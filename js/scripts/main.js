@@ -9,6 +9,7 @@ import { renderSpotlight } from './spotlight.js';
 import { initContentPanel, initPlayer } from './content-panel.js';
 import { initMascotPeek } from './mascot-peek.js';
 import { initGamepadNav } from './gamepad-nav.js';
+import { initSeasonalOverlay } from './seasonal-overlay.js';
 
 function initTagFiltering() {
     const filters = document.querySelectorAll('.tags-container .tag');
@@ -42,6 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initContentPanel();
     initPlayer();
     initGamepadNav();
+    initSeasonalOverlay();
 
     await Promise.all([
         inject('nav-placeholder', 'nav.html').then(ok => {

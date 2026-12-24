@@ -1,3 +1,5 @@
+// Easiest way to change this: the editor, tools/_admin/Open admin.cmd
+//
 // Texts on the press pages. Facts about a game (genre, platform, features...) come from projects-data.js.
 // Downloads are listed in assets/press/kits.json. After changing that file or adding screenshots,
 // run: python tools/build_press_zips.py
