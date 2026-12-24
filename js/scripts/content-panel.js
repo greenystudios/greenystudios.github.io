@@ -44,7 +44,8 @@ function openPlayer(link) {
     dialog.showModal();
 }
 
-function initPlayer() {
+/** Any link with data-youtube or data-tiktok, on any page, opens in the player. */
+export function initPlayer() {
     document.addEventListener('click', event => {
         const link = event.target.closest('a[data-youtube], a[data-tiktok]');
         // Ctrl, shift and middle click keep opening the platform itself
@@ -115,8 +116,8 @@ function compact(number) {
 }
 
 async function renderStats() {
-    const strip = document.querySelector('.stats');
-    if (!strip) return;
+    const strips = document.querySelectorAll('[data-stats]');
+    if (!strips.length) return;
     try {
         const response = await fetch('assets/data/stats.json');
         if (!response.ok) throw new Error(`stats.json: ${response.status}`);
@@ -131,8 +132,10 @@ async function renderStats() {
             discord: compact(followers.discord),
         };
         if (Object.values(numbers).some(text => text.includes('NaN'))) throw new Error('stats.json is incomplete');
-        strip.querySelectorAll('[data-stat]').forEach(el => { el.textContent = numbers[el.dataset.stat]; });
-        strip.hidden = false;
+        strips.forEach(strip => {
+            strip.querySelectorAll('[data-stat]').forEach(el => { el.textContent = numbers[el.dataset.stat]; });
+            strip.hidden = false;
+        });
     } catch (error) {
         console.warn('Numbers are hidden:', error);
     }
@@ -144,6 +147,5 @@ export function initContentPanel() {
     fill('.posts', latest, latest.map(postHTML).join(''));
     fill('.ads', epicYouthAds, epicYouthAds.map(adHTML).join(''));
     renderLogos();
-    initPlayer();
     renderStats();
 }

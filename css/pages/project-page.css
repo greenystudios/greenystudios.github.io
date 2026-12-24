@@ -45,6 +45,17 @@
 #dynamic-content-placeholder h2 { margin: 30px 0 16px; font-size: 1.6rem; }
 #dynamic-content-placeholder img:not(.expand-icon, .snippet-icon) { display: block; max-width: 100%; height: auto; margin: 16px 0; border-radius: 14px; cursor: zoom-in; }
 
+/* Key features, screenshots and Discord, above the making-of */
+.key-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; padding: 0; list-style: none; }
+.key-features li { padding: 20px 22px; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--card-color); }
+#dynamic-content-placeholder .key-features p { margin: 6px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+.shots button { display: block; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: none; cursor: zoom-in; }
+#dynamic-content-placeholder .shots img { width: 100%; aspect-ratio: 16 / 9; margin: 0; object-fit: cover; }
+.join-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin: 32px 0 40px; padding: 26px 28px; border-radius: var(--radius); background: var(--purple-soft); }
+#dynamic-content-placeholder .join-box h2 { margin: 0 0 6px; font-size: 1.35rem; }
+#dynamic-content-placeholder .join-box p { margin: 0; }
+
 .expandable-container { margin-bottom: 10px; }
 .expandable-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 18px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-color); font-weight: 600; text-align: left; transition: border-color .2s ease; }
 .expandable-button:hover { border-color: var(--green); }

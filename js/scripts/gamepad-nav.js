@@ -222,7 +222,7 @@ function switchPage(step) {
     if (openLayer()) return;
     const links = [...document.querySelectorAll('.desktop-nav a')];
     if (!links.length) return;
-    const page = pageName(location.pathname);
+    const page = root.dataset.project ? 'project' : pageName(location.pathname);
     const at = links.findIndex(link => pageName(new URL(link.href).pathname) === (PARENT_PAGE[page] || page));
     const to = at < 0 ? 0 : (at + step + links.length) % links.length;
     location.href = links[to].href;

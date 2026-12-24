@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
+    </script>
+    <meta charset="UTF-8">
+    <!-- GitHub shows this page at any address, so every relative link starts at the root -->
+    <base href="/">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Greeny Studios</title>
+    <meta name="description" content="This page does not exist.">
+    <link rel="icon" type="image/png" href="assets/images/Greeny150x150Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/global.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/components/mascot.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="/js/scripts/main.js"></script>
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+
+    <main>
+        <div class="wrap">
+            <section class="hero hero-small">
+                <div class="hero-copy">
+                    <h1>Nothing here</h1>
+                    <p class="lead">This page doesn't exist, or it has moved.</p>
+                    <div class="button-row">
+                        <a href="index.html" class="btn btn-green">Go to the homepage</a>
+                        <a href="projects.html" class="btn btn-plain">See our work</a>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <p class="bubble">Just one more bug&hellip;</p>
+                    <img src="assets/images/mascot_laptop.webp" width="980" height="1046" alt="Greeny working on a laptop">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+
+</html>

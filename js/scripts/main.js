@@ -5,7 +5,8 @@ import { renderProjects } from './projects-renderer.js';
 import { initProjectCards } from './project-card-anim.js';
 import { initCardTilt } from './card-tilt.js';
 import { initExpandables } from './expandable-section.js';
-import { initContentPanel } from './content-panel.js';
+import { renderSpotlight } from './spotlight.js';
+import { initContentPanel, initPlayer } from './content-panel.js';
 import { initMascotPeek } from './mascot-peek.js';
 import { initGamepadNav } from './gamepad-nav.js';
 
@@ -33,11 +34,13 @@ function initTagFiltering() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     initExpandables();
+    renderSpotlight();
     renderProjects();
     initProjectCards();
     initCardTilt();
     initTagFiltering();
     initContentPanel();
+    initPlayer();
     initGamepadNav();
 
     await Promise.all([

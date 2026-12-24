@@ -4,14 +4,9 @@
 #latest { scroll-margin-top: var(--nav-height); }
 
 /* Numbers */
-.stats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 40px; }
 .stats-views strong { display: block; color: var(--green-text); font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; }
 .stats-views span { font-weight: 600; }
 .stats-views p { color: var(--muted); }
-.stats-followers { display: flex; flex-wrap: wrap; gap: 14px; padding: 0; list-style: none; }
-.stats-followers a { display: grid; min-width: 128px; padding: 14px 20px; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-size: 1rem; line-height: 1.4; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-.stats-followers a:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-.stats-followers strong { color: var(--text-color); font-size: 1.5rem; line-height: 1.2; }
 
 /* Play badge on thumbnails */
 .play { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -39,7 +34,7 @@ a:hover > .play svg, a:hover .post-image .play svg { transform: scale(1.1); }
 .post-large .post-title { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
 
 /* Made at Epic Youth */
-.epic { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(28px, 5vw, 64px); margin-top: clamp(48px, 6vw, 72px); }
+.epic { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(28px, 5vw, 64px); }
 .epic-text { display: grid; gap: 18px; justify-items: start; }
 .epic-text p { color: var(--muted); }
 .ads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; list-style: none; }
@@ -94,9 +89,6 @@ a:hover > .play svg, a:hover .post-image .play svg { transform: scale(1.1); }
     .epic { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-    .stats-followers { width: 100%; gap: 10px; }
-    .stats-followers li { flex: 1; }
-    .stats-followers a { min-width: 0; padding: 12px; font-size: .92rem; }
     .post-link { gap: 14px; }
     .ads { gap: 8px; }
     .ad .play svg { width: 42px; height: 42px; padding: 10px; }
