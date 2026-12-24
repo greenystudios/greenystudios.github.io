@@ -14,6 +14,7 @@ import { initPlants } from './plants.js';
 import { initEasterEggs, initSoot } from './easter-eggs.js';
 import { prepareIntro, playIntro } from './intro.js';
 import { initScrollEffects } from './scroll-effects.js';
+import { initTeam } from './team.js';
 import { initAchievements, initAchievementsButton } from './achievements.js';
 
 function initTagFiltering() {
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initSeasonalOverlay();
     initPlants();
     initEasterEggs();
+    initTeam();
 
     await Promise.all([
         inject('nav-placeholder', 'nav.html', () => {
