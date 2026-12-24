@@ -94,7 +94,7 @@
 /* Carousel (home). Without JS or on touch it is a normal swipeable row. */
 .carousel { display: flex; gap: 24px; overflow-x: auto; padding: 24px; margin: 0 -24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .carousel .project-card { flex: 0 0 min(280px, 80vw); scroll-snap-align: center; }
-.carousel.is-panning { display: block; position: relative; overflow: hidden; margin: 0; padding: 0; cursor: grab;
+.carousel.is-panning { display: block; position: relative; overflow: hidden; scroll-snap-type: none; margin: 0; padding: 0; cursor: grab;
     -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .carousel.is-panning:active { cursor: grabbing; }
 .carousel.is-panning .project-card { position: absolute; top: 28px; width: 280px; height: 474px; }

@@ -31,8 +31,10 @@ function openPlayer(link) {
     iframe.title = title;
     iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    // Without a click or key press (controller only) browsers block autoplay with sound
+    const mute = navigator.userActivation?.hasBeenActive === false ? '&mute=1' : '';
     iframe.src = youtube
-        ? `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`
+        ? `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0${mute}`
         : `https://www.tiktok.com/player/v1/${tiktok}?autoplay=1&rel=0`;
 
     dialog.classList.toggle('player-tall', !youtube);
