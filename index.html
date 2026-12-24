@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+        let animStart = sessionStorage.getItem("animationStartTime");
+        if (!animStart) {
+            animStart = Date.now();
+            sessionStorage.setItem("animationStartTime", animStart);
+        }
+        const elapsed = (Date.now() - animStart) / 1000;
+        const offset = elapsed % 20;
+        document.write(`<style>header.index-header { animation-delay: -${offset}s !important; }</style>`);
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Portfolio website of Jibbe Wieman">
+    <meta name="google-site-verification" content="Tqw2IbpOtXPdqZoPvuZ42G2fUDzG5M8943MqwhH" />
+    <meta name="keywords"
+        content="Jibbe, Wieman, Greeny, GreenyDev, GreenyGameDev, Game Developer, Game Programmer, Game Designer, Portfolio, GitHub, Unity, Unreal, C#, Programmer, Coding, Content Creator, CMGT, Creative Media & Game Technologies, Student">
+    <meta name="author" content="Jibbe Wieman">
+    <title>Jibbe Wieman | Game Programming Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/icons/JBW.svg">
+    <link rel="canonical" href="https://greenystudios.github.io" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/pages/projects.css">
+    <link rel="stylesheet" href="css/pages/contact.css">
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/global.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/about.css">
+        <script type="module" src="/js/scripts/main.js"></script>
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+
+    <header class="index-header">
+        <h1>JIBBE WIEMAN</h1>
+        <p>C# Programmer | Content Creator | CMGT Student</p>
+    </header>
+    <div class="main-wrapper">
+        <main>
+            <section class="section about-me">
+                <div class="text">
+                    <h2 style="margin-top: 0;">About Me</h2>
+                    <p>
+                        Hey hi hello! I'm Jibbe, a game programmer from The Netherlands born in 2006,
+                        currently a <a
+                            href="https://www.hanze.nl/en/programmes/full-time/bachelor/creative-media-and-game-technologies"
+                            target="_blank" rel="noopener noreferrer">Creative Media & Game Technologies</a> student at
+                        Hanze.<br />
+                        Here you can see some of the projects I have had the opportunity of contributing to,
+                        and feel free to get in touch if you'd like to collaborate or learn more about my work.
+                    </p>
+
+                    <div class="button-row" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="portfolio-button" onclick="window.location.href='./projects.html';">
+                            <img src="assets/images/icons/folderFilled.png" alt="Folder Filled Icon" class="portfolio-icon">
+                            <span class="portfolio-text">View My Projects</span>
+                            <span class="open-text">Open</span>
+                        </button>
+                        <button class="portfolio-button" style="background: transparent; border: 1px solid var(--text-color);" onclick="window.location.href='about.html';">
+                            <span class="portfolio-text" style="color: var(--text-color);">About Me</span>
+                            <span class="open-text" style="color: var(--text-color);">Open</span>
+                        </button>
+                    </div>
+                    
+                    <div class="tech-stack-row">
+                        <div class="tech-item"><img src="assets/images/icons/unity.svg" alt="Unity"> Unity</div>
+                        <div class="tech-item"><img src="assets/images/icons/c-sharp.png" alt="C#"> C#</div>
+                        <div class="tech-item"><img src="assets/images/icons/git.svg" alt="Git"> Git</div>
+                        <div class="tech-item"><img src="assets/images/icons/blender.png" alt="Blender"> Blender</div>
+                        <div class="tech-item"><img src="assets/images/icons/davinci-resolve.png" alt="C++"> Davinci Resolve</div>
+                        <div class="tech-item"><img src="assets/images/icons/photoshop.png" alt="Photoshop"> Photoshop</div>
+                    </div>
+
+                    <div id="distinctions-placeholder"></div>
+                </div>
+                <div class="index-about-image-wrapper">
+                    <img src="assets/images/sexy-man.jpg" alt="Sexy Man" class="index-about-image">
+                </div>
+            </section> <!--section about-me-->
+
+            <section id="projects" class="featured-projects-wrapper">
+                <div class="featured-projects-header">
+                    <div class="featured-title">
+                        <span class="green-dot"></span>
+                        <h2>Featured Projects</h2>
+                    </div>
+                    <a href="./projects.html" class="see-all-link">See all projects <img src="assets/images/icons/arrow-right.png" alt="Arrow Right" class="arrow-icon"></a>
+                </div>
+                
+                <div class="projects-container">
+                    <!-- Project panels will dynamically be added here -->
+                </div>
+
+                <div id="drag-button">
+                    <img src="assets/images/icons/drag.png" alt="Try Dragging!">
+                    <p>Draggable</p>
+                </div>
+            </section> <!--projects-->
+
+            <section id="statistics-bar" class="statistics-wrapper">
+                <div class="stat-item">
+                    <div class="stat-icon-container">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="6" y1="12" x2="10" y2="12"></line>
+                            <line x1="8" y1="10" x2="8" y2="14"></line>
+                            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                        </svg>
+                    </div>
+                    <div class="stat-text">
+                        <h3>3+</h3>
+                        <p>Years Developing</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon-container">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-text">
+                        <h3>440+</h3>
+                        <p>Players Reached</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon-container">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-text">
+                        <h3>2.8+ Million</h3>
+                        <p>Views</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon-container">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-text">
+                        <h3>100%</h3>
+                        <p>Passion Driven</p>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                @media screen and (min-width: 769px) {
+                    .projects-container {
+                        overflow: hidden;
+                        position: relative;
+                        white-space: nowrap;
+                        width: 100%;
+                        padding-bottom: 2vh;
+                    }
+
+                    .project-card {
+                        flex: 0 0 calc(25% - 2vw);
+                        /* Adjust width for proper alignment */
+                        min-width: 250px;
+                        /* Ensure cards don’t shrink too much */
+                        display: flex;
+                        flex-direction: column;
+                        background: var(--card-color);
+                        border-radius: 0.75vw;
+                        overflow: hidden;
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                        transition: transform 0.3s ease, box-shadow 0.3s ease;
+                        aspect-ratio: 1 / 1.5;
+                        width: 25%;
+                        height: auto;
+                        box-sizing: border-box;
+                        /* Include padding and borders in width/height */
+                        position: absolute;
+                        top: 1vh;
+                        /* Adjust this value to move the cards lower */
+                        cursor: grab;
+                    }
+
+                    .project-card h3 {
+                        word-wrap: break-word;
+                        overflow-wrap: break-word;
+                        white-space: normal;
+                        line-height: 1.3;
+                        color: var(--text-color)
+                    }
+
+                    .project-card p {
+                        font-size: 0.9vw;
+                        margin-top: 0.5vw;
+                        max-width: 100%;
+                        color: #4f4f4f;
+                        /* Medium grey */
+                        word-wrap: break-word;
+                        overflow-wrap: break-word;
+                        white-space: normal;
+                        line-height: 1.3;
+                        color: var(--text-color)
+                    }
+                }
+            </style>
+
+            <section id="technical-experience">
+                <!-- Tech experience will dynamically be added here -->
+            </section>
+
+            <section id="contact">
+                <div class="contact-strip">
+                    <h1>Contact Me</h1>
+                    <div class="contact-content">
+                        <p>
+                            Feel free to send me a message here: <a
+                                href="mailto:contact.jibbe@gmail.com">contact.jibbe@gmail.com</a>. <br />
+                            I'll try to respond as quickly as I can! I'm also on social media, if you need me there:
+                        </p>
+                        <div class="social-buttons">
+                            <a href="https://www.linkedin.com/in/jibbe-wieman/" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn">
+                                <img src="assets/images/icons/linkedin.png" alt="LinkedIn Icon" title="LinkedIn"
+                                    loading="lazy">
+                            </a>
+                            <a href="https://github.com/JibbeGreen" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub">
+                                <img src="assets/images/icons/github.png" alt="GitHub Icon" title="GitHub"
+                                    loading="lazy">
+                            </a>
+                            <a href="https://greenygamedev.itch.io" target="_blank" rel="noopener noreferrer"
+                                aria-label="Itch.io">
+                                <img src="assets/images/icons/itchio.png" alt="Itch.io Icon" title="Itch.io"
+                                    loading="lazy">
+                            </a>
+                            <a href="https://www.artstation.com/jibbew" target="_blank" rel="noopener noreferrer"
+                                aria-label="ArtStation">
+                                <img src="assets/images/icons/artstation.svg" alt="ArtStation Icon" title="ArtStation"
+                                    loading="lazy">
+                            </a>
+                            <a href="https://www.youtube.com/@GreenyGameDev?sub_confirmation=1" target="_blank"
+                                rel="noopener noreferrer" aria-label="YouTube">
+                                <img src="assets/images/icons/youtube.png" alt="YouTube Icon" title="YouTube"
+                                    loading="lazy">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section> <!--contact-->
+
+        </main>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+</body>
+
+</html>
