@@ -23,6 +23,12 @@
     <link rel="stylesheet" href="/css/components/handmade.css">
     <link rel="stylesheet" href="/css/components/achievements.css">
     <script type="module" src="/js/scripts/main.js"></script>
+    <script type="module">
+        document.querySelector(".vent").addEventListener("click", async () => {
+            const { openGame } = await import("/js/scripts/parasite-game.js");
+            openGame();
+        });
+    </script>
 </head>
 
 <body data-plants="monstera pothos">
@@ -44,6 +50,11 @@
                     <img src="/assets/images/mascot/mascot_laptop.webp" width="980" height="1046" alt="Greeny working on a laptop">
                     <img class="ghoul-eye" src="/assets/images/ink/ghoul-eye.svg" width="980" height="1046" alt="" aria-hidden="true">
                 </div>
+                <!-- Opens a small game, see js/scripts/parasite-game.js -->
+                <button type="button" class="vent">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><path class="vent-hole" d="M3 5 61 3l1 41-59 1z"/><g class="vent-worm"><path d="M12 45c2-13 7-20 13-17s3 11 9 11 6-12 14-13"/><path class="vent-hook" d="m48 26 6-3M48 26l6 2"/></g><path class="vent-bars" d="M16 4v10M27 4v7M38 3v10M49 3v6"/></svg>
+                    <span>Did something just move?</span>
+                </button>
             </section>
             <p class="end-card">See you, space cowboy&hellip;</p>
         </div>

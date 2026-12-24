@@ -258,6 +258,25 @@ section[data-plant-slot] > .plant { top: auto; bottom: 0; z-index: 60; animation
 .dark-mode .lost .hero-art:hover .ghoul-eye, .dark-mode .footer-mascot:hover .ghoul-eye { opacity: 1; animation: ghoul-eye 1.8s ease-in-out .5s infinite alternate; }
 @keyframes ghoul-eye { to { filter: brightness(1.35) saturate(1.2); } }
 
+.lost { position: relative; }
+/* Something lives in the vent of the 404 page. It opens a game, see js/scripts/parasite-game.js */
+.vent { position: absolute; right: 0; bottom: 0; z-index: 2; display: grid; justify-items: center; gap: 6px; width: 132px; padding: 0; border: 0; background: none; color: var(--text-color); font: 1rem/1.25 var(--font-hand); }
+.vent svg { width: 92px; height: auto; overflow: hidden; }
+.vent-hole { fill: #000; stroke: var(--muted); stroke-width: 2.5; stroke-linejoin: round; }
+.vent-worm, .vent-bars { fill: none; stroke: #fff; stroke-linecap: round; }
+.vent-worm { stroke-width: 6; }
+.vent-hook { stroke-width: 2; }
+.vent-bars { stroke: var(--muted); stroke-width: 2.5; }
+.vent span { opacity: 0; transition: opacity .3s ease; }
+.vent:is(:hover, :focus-visible) span { opacity: 1; }
+@media (max-width: 900px) { .vent { bottom: -12px; width: 104px; } .vent svg { width: 66px; } .lost + .end-card { padding-top: 24px; } }
+@media (hover: none) { .vent span { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+    .vent-worm { animation: vent-worm 6s ease-in-out infinite; }
+    .vent:is(:hover, :focus-visible) .vent-worm { animation-duration: 1.6s; }
+}
+@keyframes vent-worm { 0%, 55%, 100% { transform: translate(-14px, 30px); } 65%, 90% { transform: none; } 77% { transform: translate(3px, 3px); } }
+
 /* The end card of the 404 page */
 .end-card { padding-bottom: 32px; color: var(--muted); font-family: var(--font-heading); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-style: italic; text-align: right; animation: end-card 2.5s ease 1.8s backwards; }
 @keyframes end-card { from { opacity: 0; } }

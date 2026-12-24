@@ -1,0 +1,20 @@
+/* The game on the 404 page, see js/scripts/parasite-game.js. Black and white in light and dark mode. */
+.parasite-game { width: min(1100px, 100vw - 32px, (100dvh - 170px) * 16 / 9); max-width: none; max-height: none; margin: auto; padding: 0; overflow: visible; border: 0; background: none; color: #fff; }
+.parasite-game::backdrop { background: #000; }
+.parasite-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.parasite-screen canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.parasite-screen canvas:focus-visible { border-radius: 0; outline: none; }   /* the only thing there is to control */
+.parasite-hint { min-height: 1.5em; margin-top: 16px; font-family: var(--font-hand); font-size: 1.1rem; line-height: 1.5; text-align: center; }
+.parasite-close { position: absolute; right: 0; bottom: calc(100% + 10px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #000; font-size: 1.7rem; line-height: 1; }
+
+.parasite-end { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: clamp(8px, 2vw, 20px); padding: 12px; background: #000; text-align: center; animation: parasite-end .8s ease both; }
+.parasite-end[hidden] { display: none; }
+.parasite-end h2 { font-size: clamp(1.2rem, 3vw, 2rem); }
+.parasite-end img { width: min(420px, 62%); height: auto; }
+.parasite-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.parasite-play { background: var(--accent, #fff); color: var(--on-accent, #000); }
+.parasite-again { border-color: rgba(255, 255, 255, .5); background: #000; color: #fff; }
+.parasite-game :is(.btn, .parasite-close):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes parasite-end { from { opacity: 0; } }
+@media (max-width: 520px) { .parasite-end { gap: 8px; } .parasite-end p { display: none; } .parasite-buttons .btn { padding: .6em 1em; font-size: .95rem; } }
+@media (prefers-reduced-motion: reduce) { .parasite-end { animation: none; } }
