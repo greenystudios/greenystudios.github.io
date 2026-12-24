@@ -69,10 +69,10 @@
     mask-image: url('../../assets/images/ink/ritual.svg');
 }
 
-/* Paper grain, and lamplight from the corner of the lamp */
+/* Paper grain, and lamplight from where the lantern hangs (see navigation.css) */
 body::before, .dark-mode body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
 body::before { background: url('../../assets/images/ink/grain.svg') 0 0 / calc(var(--grain-size) * 256px); opacity: var(--grain-strength); }
-.dark-mode body::after { background: radial-gradient(circle at calc(50% + min(560px, 50% - 46px)) 38px, color-mix(in srgb, var(--lamp) 17%, transparent), color-mix(in srgb, var(--lamp) 5%, transparent) 38%, transparent 68%); }
+.dark-mode body::after { background: radial-gradient(circle at var(--lamp-x, 90%) var(--lamp-y, 38px), color-mix(in srgb, var(--lamp) 17%, transparent), color-mix(in srgb, var(--lamp) 5%, transparent) 38%, transparent 68%); }
 /* Once, right after switching the lamp on */
 .lamp-lit body::after { animation: lamp .7s linear; }
 @keyframes lamp { 0% { opacity: 0; } 14% { opacity: 1; } 24% { opacity: .25; } 42% { opacity: .9; } 54% { opacity: .55; } 100% { opacity: 1; } }

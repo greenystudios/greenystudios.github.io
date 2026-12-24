@@ -42,21 +42,80 @@ nav.site-nav {
 .desktop-nav a:hover::after, .desktop-nav a.active::after { transform: translateX(-50%) scaleX(1); }
 .desktop-nav a.active { color: var(--green-text); }
 
-#theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    background: var(--surface);
+/* The lantern, see js/scripts/lantern.js for how it moves. It hangs next to the content if there is room, and else
+   from its own spot in the menu. --lamp-x and --lamp-y are its middle: the lamplight in handmade.css comes from there. */
+:root {
+    --lantern-width: 64px;
+    --lantern-height: 90px;
+    --chain-length: 70px;
+    --lamp-x: calc(50% + 645px);
+    --lamp-y: calc(var(--nav-height) + var(--chain-length) + var(--lantern-height) * .55);
 }
-#theme-toggle svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#theme-toggle .flame { fill: none; stroke: none; }
-.dark-mode #theme-toggle { border-color: color-mix(in srgb, var(--lamp) 55%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--lamp) 35%, transparent); }
-.dark-mode #theme-toggle .glass { fill: color-mix(in srgb, var(--lamp) 28%, transparent); }
-.dark-mode #theme-toggle .flame { fill: var(--lamp); }
+.lantern { position: absolute; top: 100%; left: var(--lamp-x); width: var(--lantern-width); height: 0; margin-left: calc(var(--lantern-width) / -2); pointer-events: none; }
+.lantern::before { content: ''; position: absolute; top: 0; left: 50%; width: 22px; height: 5px; border-radius: 0 0 6px 6px; background: var(--text-color); transform: translateX(-50%); }
+.lantern-chain { position: absolute; top: 0; left: 50%; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--text-color); stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 .7px var(--surface)) drop-shadow(0 0 .7px var(--surface)); }   /* the edge keeps it visible on pictures */
+
+#theme-toggle {
+    --light: var(--lamp, #F2B866);   /* --lamp only exists in dark mode, the flame is there a bit earlier */
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--lantern-width);
+    height: var(--lantern-height);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-color);
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: none;
+    transform: translateY(var(--chain-length));
+    transform-origin: 50% 0;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+#theme-toggle.is-dragged { cursor: grabbing; }
+#theme-toggle::before {   /* the glow that swings along */
+    content: '';
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    width: 300%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--light) 42%, transparent), color-mix(in srgb, var(--light) 12%, transparent) 50%, transparent);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+#theme-toggle svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#theme-toggle .metal { fill: var(--surface); }
+#theme-toggle .glass { fill: color-mix(in srgb, var(--surface) 72%, transparent); transition: fill .3s ease; }
+#theme-toggle .shine { opacity: .35; }
+#theme-toggle .flame { fill: var(--light); stroke: none; opacity: 0; transform-origin: 32px 56px; }
+#theme-toggle .core { fill: #FFF3D2; }
+#theme-toggle .sparks { stroke: #E8912D; opacity: 0; transform-origin: 32px 52px; }
+#theme-toggle .smoke { stroke: #9D94A3; stroke-width: 3; opacity: 0; }
+#theme-toggle .smoke path { stroke-dasharray: 30 100; stroke-dashoffset: 30; }
+
+#theme-toggle:is([data-flame="lit"], [data-flame="lighting"])::before { opacity: 1; }
+#theme-toggle:is([data-flame="lit"], [data-flame="lighting"]) .glass { fill: color-mix(in srgb, var(--light) 38%, var(--surface)); }
+#theme-toggle:is([data-flame="lit"], [data-flame="lighting"]) .flame { opacity: 1; }
+#theme-toggle[data-flame="lighting"]::before, #theme-toggle[data-flame="lighting"] .glass { transition-delay: .18s; }
+#theme-toggle[data-flame="lit"] .flame { animation: flame-burn 2.6s ease-in-out infinite; }
+#theme-toggle[data-flame="lighting"] .flame { animation: flame-catch .8s ease-out both; }
+#theme-toggle[data-flame="lighting"] .sparks { animation: flame-sparks .34s ease-out both; }
+#theme-toggle[data-flame="blowing"] .flame { animation: flame-out .28s ease-in both; }
+#theme-toggle[data-flame="blowing"] .smoke { animation: smoke-rise 1.4s ease-out .22s both; }
+#theme-toggle[data-flame="blowing"] .smoke path { animation: smoke-curl 1.4s ease-out .22s both; }
+#theme-toggle[data-flame="blowing"] .smoke path + path { animation-delay: .4s; }
+
+@keyframes flame-burn { 0%, 100% { transform: none; } 18% { transform: scale(.95, 1.05) skewX(2deg); } 37% { transform: scale(1.03, .95); } 58% { transform: scale(.97, 1.07) skewX(-3deg); } 80% { transform: scale(1.02, .98) skewX(1deg); } }
+@keyframes flame-catch { 0%, 18% { opacity: 0; transform: scale(.1); } 26% { opacity: 1; transform: scale(.35, .3); } 40% { transform: scale(.4, .32) skewX(8deg); } 62% { transform: scale(1.12, 1.3) skewX(-5deg); } 80% { transform: scale(.95, .92); } 100% { opacity: 1; transform: none; } }
+@keyframes flame-sparks { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: 1; } 45% { opacity: .3; } 65% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes flame-out { 0% { opacity: 1; transform: none; } 45% { opacity: 1; transform: skewX(-38deg) scale(.9, .75); } 65% { opacity: 1; transform: skewX(-24deg) scale(.7, .7); } 100% { opacity: 0; transform: skewX(-50deg) scale(.3, .15); } }
+@keyframes smoke-rise { 0% { opacity: 0; transform: translateY(12px); } 20%, 55% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -16px); } }
+@keyframes smoke-curl { to { stroke-dashoffset: -40; } }
 
 .hamburger-menu {
     display: none;
@@ -80,7 +139,12 @@ nav.site-nav {
 .overlay a { color: var(--text-color); font-family: var(--font-heading); font-size: 1.7rem; font-weight: var(--header-font-weight); text-decoration: none; }
 .overlay a.active { color: var(--green-text); }
 
+@media (max-width: 1399px) {
+    :root { --lantern-width: 48px; --lantern-height: 66px; --chain-length: 36px; --lamp-x: calc(100% - max(24px, (100% - 1180px) / 2) - 24px); }
+    .lantern { position: relative; inset: auto; flex: none; align-self: flex-end; margin: 0; }
+}
 @media (max-width: 860px) {
+    :root { --lantern-width: 44px; --lantern-height: 60px; --chain-length: 24px; --lamp-x: calc(100% - 92px); }
     .desktop-nav, .site-nav > .btn { display: none; }
     .hamburger-menu { display: flex; }
     nav.site-nav { gap: 8px; padding: 0 18px; }

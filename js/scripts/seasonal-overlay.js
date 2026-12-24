@@ -1,3 +1,5 @@
+import { scrollWind } from './scroll-wind.js';
+
 // Festive particles over the page around major holidays, like snow at Christmas.
 //   ?season=christmas  shows a season outside its dates (any key from SEASONS)
 //   ?season=off        shows nothing
@@ -49,6 +51,11 @@ const SEASONS = {
 const COUNT = 60; // particles for a share of 1
 const COUNT_MOBILE = 25;
 const FIREWORK_DELAY = [1.8, 4.5]; // seconds
+// Scrolling blows the particles along, see scroll-wind.js
+const CARRY = [0.1, 0.4];  // share of the wind that the smallest and the largest particles take over
+const CARRY_SPARKS = 0.25;
+const CATCH = 7;           // how fast they take it over, per second
+const SETTLE = 1.8;        // and how fast they lose it again
 
 const TURN = Math.PI * 2;
 const between = (min, max) => min + Math.random() * (max - min);
@@ -180,6 +187,7 @@ function start(season) {
     if (!ctx) return () => {};
     document.body.append(canvas);
 
+    const largest = Math.max(...season.particles.map(kind => kind.size[1]));
     let width, height, ratio, particles, small;
     let sparks = [];
     let nextFirework = 0.8;
@@ -188,11 +196,15 @@ function start(season) {
     let frame = 0;
 
     function create(kind) {
+        const size = between(...kind.size);
         return {
             kind,
             x: Math.random() * width,
             y: Math.random() * height,
-            size: between(...kind.size),
+            size,
+            carry: CARRY[0] + (CARRY[1] - CARRY[0]) * size / largest, // the large ones are close by
+            gust: 0,
+            veer: between(-0.45, 0.45),
             vx: kind.drift ? between(...kind.drift) * pick([-1, 1]) : between(-6, 6),
             vy: between(...kind.speed),
             phase: Math.random() * TURN,
@@ -223,12 +235,15 @@ function start(season) {
         }
     }
 
-    function move(p, step) {
+    function move(p, step, wind) {
         const edge = p.size * 2 + p.kind.sway;
-        p.x += p.vx * step;
-        p.y += p.vy * step;
+        const goal = wind * p.carry;
+        p.gust += (goal - p.gust) * (1 - Math.exp(-(Math.abs(goal) > Math.abs(p.gust) ? CATCH : SETTLE) * step));
+        const vy = p.vy + p.gust;
+        p.x += (p.vx + p.gust * p.veer * Math.cos(time * 2 + p.phase)) * step;
+        p.y += vy * step;
         if (p.y > height + edge || p.y < -edge) {
-            p.y = p.vy > 0 ? -edge : height + edge;
+            p.y = vy > 0 ? -edge : height + edge;
             p.x = Math.random() * width;
         }
         if (p.x > width + edge) p.x = -edge;
@@ -247,7 +262,7 @@ function start(season) {
         ctx.restore();
     }
 
-    function fireworks(step) {
+    function fireworks(step, wind) {
         nextFirework -= step;
         if (nextFirework <= 0) {
             nextFirework = between(...FIREWORK_DELAY);
@@ -269,7 +284,7 @@ function start(season) {
             s.vx *= drag;
             s.vy = s.vy * drag + 40 * step;
             s.x += s.vx * step;
-            s.y += s.vy * step;
+            s.y += (s.vy + wind * CARRY_SPARKS) * step;
             ctx.globalAlpha = 0.85 * (1 - s.age / s.life);
             ctx.strokeStyle = s.color;
             ctx.beginPath();
@@ -284,14 +299,15 @@ function start(season) {
         const step = Math.min((now - (last || now)) / 1000, 0.05); // no jumps after a pause
         last = now;
         time += step;
+        const wind = scrollWind(now);
         const dark = document.documentElement.classList.contains('dark-mode');
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         ctx.clearRect(0, 0, width, height);
         for (const p of particles) {
-            move(p, step);
+            move(p, step, wind);
             draw(p, dark);
         }
-        if (season.fireworks) fireworks(step);
+        if (season.fireworks) fireworks(step, wind);
         frame = requestAnimationFrame(tick);
     }
 

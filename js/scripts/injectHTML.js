@@ -11,7 +11,7 @@ export async function inject(placeholderId, file, ready = () => {}) {
     const slot = document.getElementById(placeholderId);
     if (!slot) return; // page doesn't need it
 
-    const cacheKey = `html_cache_greeny3_${file}`;
+    const cacheKey = `html_cache_greeny4_${file}`;
     const cached = sessionStorage.getItem(cacheKey);
     const show = html => { slot.innerHTML = html; ready(); };
     if (cached) show(cached);
