@@ -6,46 +6,70 @@ const between = (min, max) => min + Math.random() * (max - min);
 const GREENY = '.hero-art img, .footer-mascot img';
 const POKES = 3;
 const POKE_TIME = 1500;      // ms from the first to the last poke
-const MENACE_TIME = 4500;
+const MENACE_TIME = 5200;
 const MENACE_TIME_CALM = 3000;
-// Where the signs are around the picture: x and y of their middle, size (all as a share of its width or height), degrees
-const SIGNS = [
-    [-.06, .62, .20, -12], [.04, .30, .25, -6], [.17, .04, .17, 4], [.40, -.07, .14, -4], [.66, -.04, .17, 6],
-    [.88, .16, .22, 8], [1.04, .46, .25, 12], [.96, .80, .18, 4], [.06, .90, .16, -8],
-];
+const JITTER_STEP = 85;      // ms between two jumps of a sign
+const DRIFT = [.26, -.3];    // how far a row moves in total: right and up
+// Two rows of signs, each going up to the right: one in front of Greeny on the left, one behind him on the right.
+// Per sign: x and y of where its middle starts, and its size (all as a share of the picture, the size of its shortest side), degrees
+const ROWS = {
+    front: [[-.2, 1, .28, -10], [-.06, .7, .24, -6], [.06, .42, .2, -2]],
+    back: [[.74, .74, .3, 4], [.87, .42, .26, 8], [.98, .13, .22, 12]],
+};
 
 let pokes = [];
 let menacing = false;
 
+/** One row of signs that drifts along its path. The layer sits on the picture, at left and top. */
+function menaceRow(name, box, left, top, time) {
+    const width = document.documentElement.clientWidth;
+    const layer = document.createElement('div');
+    layer.className = `menace is-${name}`;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = `left:${left}px;top:${top}px`;
+    ROWS[name].forEach(([x, y, share, turn], i) => {
+        const sign = document.createElement('i');
+        const size = Math.min(110, Math.max(30, share * Math.min(box.width, box.height)));
+        const onScreen = middle => Math.min(width - size - 6, Math.max(6, box.left + middle * box.width - size / 2)) - box.left;
+        const from = onScreen(x);
+        const across = onScreen(x + DRIFT[0]) - from;
+        sign.style.cssText = `left:${from}px;top:${y * box.height - size / 2}px;width:${size}px;rotate:${turn}deg`;
+        layer.append(sign);
+        if (calm.matches) return;
+
+        // Slowly along the path, but in small jumps that are never quite on it
+        const delay = i * 260;
+        const duration = time - delay;
+        const steps = Math.round(duration / JITTER_STEP);
+        const shake = size * .045;
+        sign.animate(Array.from({ length: steps + 1 }, (_, step) => {
+            const at = step / steps;
+            const move = [at * across + between(-shake, shake), at * DRIFT[1] * box.height + between(-shake, shake)];
+            return { transform: `translate(${move[0]}px, ${move[1]}px) rotate(${between(-2.5, 2.5)}deg) scale(${between(.97, 1.04)})`, easing: 'step-end' };
+        }), { duration, delay, fill: 'both' });
+        sign.animate({ opacity: [0, 1, 1, 0], offset: [0, .09, .84, 1] }, { duration, delay, fill: 'both' });
+    });
+    return layer;
+}
+
 function menace(greeny) {
     menacing = true;
     const box = greeny.getBoundingClientRect();
-    const width = document.documentElement.clientWidth;
     const time = calm.matches ? MENACE_TIME_CALM : MENACE_TIME;
 
     const shade = document.createElement('div');
     shade.className = 'menace-shade';
-    const signs = document.createElement('div');
-    signs.className = 'menace';
-    Object.assign(signs.style, { left: `${box.left + scrollX}px`, top: `${box.top + scrollY}px` }); // scrolls along
-    signs.append(...SIGNS.map(([x, y, share, turn], i) => {
-        const sign = document.createElement('i');
-        const size = Math.min(110, Math.max(30, share * box.width));
-        const left = Math.min(width - size - 6, Math.max(6, box.left + x * box.width - size / 2)) - box.left;
-        sign.style.cssText = `left:${left}px;top:${y * box.height - size / 2}px;width:${size}px;--turn:${turn}deg;--wait:${(i * 0.13).toFixed(2)}s`;
-        return sign;
-    }));
-    for (const el of [shade, signs]) {
-        el.setAttribute('aria-hidden', 'true');
-        el.style.setProperty('--time', `${time}ms`);
-    }
-    greeny.style.setProperty('--time', `${time}ms`);
+    shade.setAttribute('aria-hidden', 'true');
+    // Both scroll along with the page. The back row goes into Greeny's own box, or it can't be behind him.
+    const front = menaceRow('front', box, box.left + scrollX, box.top + scrollY, time);
+    const back = menaceRow('back', box, greeny.offsetLeft, greeny.offsetTop, time);
+    for (const el of [shade, greeny]) el.style.setProperty('--time', `${time}ms`);
     greeny.classList.add('is-menacing');
-    document.body.append(shade, signs);
+    greeny.parentElement.prepend(back);
+    document.body.append(shade, front);
 
     setTimeout(() => {
-        shade.remove();
-        signs.remove();
+        for (const el of [shade, front, back]) el.remove();
         greeny.classList.remove('is-menacing');
         greeny.style.removeProperty('--time');
         pokes = [];

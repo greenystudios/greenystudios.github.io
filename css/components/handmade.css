@@ -206,10 +206,12 @@ section[data-plant-slot] > .plant { top: auto; bottom: 0; z-index: 60; animation
 
 /* Poking Greeny, see js/scripts/easter-eggs.js */
 .hero-art img, .footer-mascot img { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-.is-menacing { filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); animation: menace-greeny var(--time) linear; }
+.is-menacing { position: relative; filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); animation: menace-greeny var(--time) linear; }
 .menace-shade { position: fixed; inset: 0; z-index: 74; background: radial-gradient(ellipse at center, transparent 35%, rgba(52, 12, 78, .72)); pointer-events: none; animation: menace-shade var(--time) ease both; }
-.menace { position: absolute; z-index: 75; pointer-events: none; }
-.menace i { position: absolute; aspect-ratio: 136 / 130; rotate: var(--turn); filter: drop-shadow(3px 3px 0 #1B0B28); animation: menace-sign calc(var(--time) - 1.3s) ease-out var(--wait) both; }
+.is-menacing ~ .ghoul-eye { position: relative; }
+.menace { position: absolute; pointer-events: none; }
+.menace.is-front { z-index: 75; }
+.menace i { position: absolute; aspect-ratio: 136 / 130; filter: drop-shadow(3px 3px 0 #1B0B28); }
 .menace i::before {
     content: '';
     position: absolute;
@@ -217,13 +219,10 @@ section[data-plant-slot] > .plant { top: auto; bottom: 0; z-index: 60; animation
     background: linear-gradient(160deg, #D77BEE, #8E35B8);
     -webkit-mask: url('../../assets/images/ink/menacing.svg') center / contain no-repeat;
     mask: url('../../assets/images/ink/menacing.svg') center / contain no-repeat;
-    animation: menace-shake .28s steps(1) infinite;
 }
 @keyframes menace-greeny { 0%, 100% { filter: none; } 8%, 88% { filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); } }
 @keyframes menace-shade { 0%, 100% { opacity: 0; } 12%, 85% { opacity: 1; } }
-@keyframes menace-sign { 0% { opacity: 0; transform: translateY(34px) scale(.6); } 14% { opacity: 1; transform: scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-38px) scale(1.12); } }
-@keyframes menace-shake { 0% { transform: none; } 25% { transform: translate(2px, -2px) rotate(1.5deg); } 50% { transform: translate(-2px, 1px); } 75% { transform: translate(1px, 2px) rotate(-1.5deg); } }
-@media (prefers-reduced-motion: reduce) { .is-menacing, .menace-shade, .menace i, .menace i::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .is-menacing, .menace-shade { animation: none !important; } }
 
 /* Soot on the edge of the footer. It turns to dust when the cursor touches it, see js/scripts/easter-eggs.js.
    A <b> in one is the coal that it carries, and gives it arms. Now and then it is a flower. */
