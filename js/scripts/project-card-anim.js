@@ -1,3 +1,5 @@
+const CARD_GAP = 24;
+
 class PanelScroll {
     constructor(containerSelector, scrollSpeed = 1) {
         this.container = document.querySelector(containerSelector);
@@ -9,7 +11,8 @@ class PanelScroll {
         this.hasDragged = false;
         this.dragTimeout = null;
 
-        this.cardWidth = this.cards[0].offsetWidth + (1 * window.innerWidth / 100);
+        this.container.classList.add("is-panning");
+        this.cardWidth = this.cards[0].offsetWidth + CARD_GAP;
 
         this.init();
     }
@@ -41,17 +44,13 @@ class PanelScroll {
             }
         });
         
-        // Add a small buffer for top positioning and padding
-        const topOffset = window.innerHeight * 0.01; // 1vh
-        this.container.style.height = `${maxHeight + topOffset}px`;
+        // Room above and below so tilted cards and their shadows are not cut off
+        this.container.style.height = `${maxHeight + 80}px`;
     }
 
     handleResize() {
         // Recalculate card width
-        console.log("Window resized — updating card positions");
-        const cardRect = this.cards[0].getBoundingClientRect();
-        const spacing = window.innerWidth * 0.01;
-        this.cardWidth = cardRect.width + spacing;
+        this.cardWidth = this.cards[0].offsetWidth + CARD_GAP;
 
         // Reset left styles and reassign card positions cleanly
         this.cards.forEach(card => card.style.left = '');
@@ -161,7 +160,7 @@ class PanelScroll {
         if (deltaX > 0) {
             while (
                 parseFloat(this.cards[0].style.left) > -this.cardWidth &&
-                parseFloat(this.cards[this.cards.length - 1].style.left) >= window.innerWidth &&
+                parseFloat(this.cards[this.cards.length - 1].style.left) >= this.container.clientWidth &&
                 safety < maxRecycles
             ) {
                 this.recycleCardRightToLeft(this.cards[this.cards.length - 1]);
@@ -184,27 +183,14 @@ class PanelScroll {
 }
 
 export function initProjectCards() {
-    const dragButton = document.getElementById("drag-button");
-    const projectsContainer = document.querySelector(".projects-container");
-    if (!dragButton || !projectsContainer) return;
-    
-    if (window.matchMedia("(min-width: 769px)").matches) {
-        new PanelScroll(".projects-container", 0.35);
+    const carousel = document.querySelector(".carousel");
+    if (!carousel) return;
+
+    // The endless loop needs more cards than fit on screen; fewer stay a plain row
+    const fillsRow = carousel.scrollWidth > carousel.clientWidth;
+    if (fillsRow && window.matchMedia("(min-width: 769px) and (hover: hover)").matches) {
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        new PanelScroll(".carousel", calm ? 0 : 0.35);
     }
-
-    projectsContainer.addEventListener("dragstart", (event) => {
-        event.preventDefault();
-    });
+    carousel.addEventListener("dragstart", event => event.preventDefault());
 }
-
-//snapToNearestCard() {
-//    let firstCard = this.cards[0];
-//    let firstCardLeft = parseFloat(firstCard.style.left);
-
-//    let closestIndex = Math.round(Math.abs(firstCardLeft) / this.cardWidth);
-//    let targetPosition = -closestIndex * this.cardWidth;
-
-//    this.cards.forEach(card => {
-//        card.style.left = `${targetPosition + (this.cards.indexOf(card) * this.cardWidth)}px`;
-//    });
-//}

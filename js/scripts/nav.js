@@ -9,6 +9,7 @@ export function initNav() {
         hamburger.addEventListener('click', () => {
             overlay.classList.toggle('active');
             hamburger.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', overlay.classList.contains('active'));
 
             // Optional: Prevent scrolling when menu is open
             document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
@@ -20,6 +21,7 @@ export function initNav() {
             link.addEventListener('click', () => {
                 overlay.classList.remove('active');
                 hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
             });
         });
@@ -38,6 +40,7 @@ export function initNav() {
         
         if (currentPathEnd === linkPathEnd) {
             link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
         }
     });
 }

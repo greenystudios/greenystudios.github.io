@@ -1,89 +1,27 @@
-button {
-    font-family: inherit;
-    cursor: pointer;
-    border: none;
-    outline: none;
-    background-color: #00b57f;
-    color: white;
-    padding: 0.8rem 1.2rem;
-    border-radius: clamp(15.4px, 2vw, 76.8px);
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-}
+button { font: inherit; color: inherit; cursor: pointer; }
 
-button:hover {
-    background-color: #008f68;
-}
-
-button:focus {
-    box-shadow: 0 0 6px rgba(0, 191, 127, 0.5);
-}
-
-.button-row {
-    display: flex;
+.btn {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: .6em;
+    padding: .8em 1.35em;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn:active { transform: none; }
+.btn .arrow { transition: transform .2s ease; }
+.btn:hover .arrow { transform: translateX(4px); }
 
-/* Portfolio Button Styles */
-.portfolio-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    text-transform: uppercase;
-    font-weight: bold;
-}
+.btn-green { background: var(--green-dark); color: #fff; }
+.btn-green:hover { background: var(--green-darker); }
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple:hover { background: var(--purple-dark); }
+.btn-plain { background: var(--surface); color: var(--text-color); border-color: var(--border-color); }
 
-/* Red fill-in animation */
-.portfolio-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 100%;
-    background: red;
-    z-index: 1;
-    transition: width 0.4s ease;
-}
-
-.portfolio-button:hover::before {
-    width: 100%;
-}
-
-.portfolio-button .portfolio-text {
-    z-index: 2;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.portfolio-button .portfolio-icon {
-    width: 1.2rem;
-    height: 1.2rem;
-    padding-right: 0.4rem;
-    filter: brightness(0) invert(1);
-    z-index: 2;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.portfolio-button:hover .portfolio-text,
-.portfolio-button:hover .portfolio-icon {
-    transform: translateY(100%);
-    opacity: 0;
-}
-
-.portfolio-button .open-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    z-index: 3;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.portfolio-button:hover .open-text {
-    opacity: 1;
-}
+.button-row { display: flex; flex-wrap: wrap; gap: 14px; }

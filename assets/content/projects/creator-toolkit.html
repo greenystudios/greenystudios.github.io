@@ -1,0 +1,124 @@
+<div class="text-wrapper">
+    <p>Making a video or running a stream usually means juggling a pile of separate programs.
+        <strong>Greeny's Creator Toolkit</strong> brings those jobs together in <strong>one Windows app</strong>,
+        from the first line of a script to the numbers after you publish.</p>
+    <p>The toolkit is a hub with <strong>16 tools</strong>. You add the ones you need and leave out the rest, and they
+        work with the same project folders. We're still building it, and we share the progress on our Discord.</p>
+</div>
+
+<div class="contributions">
+    <h2>What's Inside</h2>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Plan &amp; Write
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Script Workspace:</strong> write and organize the script of every project, see how long each section takes to say, and export to Word, PDF, Markdown or text.</p>
+                <p><strong>Creator Handbook:</strong> a searchable book on story structures, hooks, music, editing and thumbnails. Keep it open on top of any other tool.</p>
+                <p><strong>Folder Templates:</strong> start every video with the same tidy project folders, custom icons included.</p>
+                <p><strong>Upload Scheduler:</strong> recommends the best day and hour to publish, and puts your plan on the calendar with reminders.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Edit &amp; Organize
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Media Tools:</strong> download, trim, repair, convert, compress and resize media files in one job queue.</p>
+                <p><strong>Clip Organizer:</strong> listens to your clips, matches them to your script, and renames them in script order. You see a preview first, and you can undo it.</p>
+                <p><strong>Stem Splitter:</strong> splits a song into vocals, drums, bass, guitar, piano and the rest, then exports single stems or your own mix.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Publish &amp; Grow
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Thumbnail Tester:</strong> shows your thumbnail and title the way viewers see them, on desktop and mobile, in light and dark, next to other videos.</p>
+                <p><strong>Platform Analytics:</strong> your YouTube statistics inside the toolkit, with comparisons across videos.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Go Live
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Stream Manager:</strong> one page with your Twitch and YouTube viewers, alerts and chats. Change your title everywhere at once, mark moments and switch OBS scenes.</p>
+                <p><strong>Stream Overlays:</strong> design alerts, chat boxes, goal bars and custom widgets, and add them to OBS in one click.</p>
+                <p><strong>Soundboard:</strong> play your sounds with a click or a hotkey, even while you're in a game.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Voice
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Auto-Tune:</strong> live pitch correction, from natural to full robot. It can follow the melody of the song you're singing.</p>
+                <p><strong>Voice Changer:</strong> change your pitch, tone and effects live, and switch between presets with a hotkey.</p>
+                <p><strong>Text to Speech:</strong> turn text into speech for a video, a call or your stream alerts.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                AI Assistant
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>Chat with a free AI model that runs on your own PC to improve scripts, titles and descriptions. It needs no account or subscription, and your work stays on your device.</p>
+            </div>
+        </div>
+
+    <h2>How We Built It</h2>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                One App, Separate Tools
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>Every tool is its own module with the same basic contract: a name, an icon, a view and a check that everything it needs is installed. The app builds its sidebar, home page and marketplace from that list, so adding a tool doesn't mean rebuilding the rest.</p>
+                <p>Tools stay alive while you switch pages, so a running job keeps going. You can also dock two tools side by side or pop one out into its own window.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                AI on Your Own PC
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>Clip Organizer transcribes speech with whisper.cpp, the AI Assistant runs language models with llama.cpp, and Stem Splitter uses Demucs through ONNX Runtime. All three do their work on your PC instead of in the cloud.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                The Script Editor
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>The editor is a web page inside the desktop app, built with TipTap and shown through WebView2. It also has a storyboard view and a teleprompter that can follow your voice.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Overlays for OBS
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>The app runs a small web server that only your own PC can reach. OBS loads the overlays from it as a browser source, so there is nothing to upload.</p>
+            </div>
+        </div>
+</div>

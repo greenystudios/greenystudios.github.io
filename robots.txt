@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://greenystudios.github.io/sitemap.xml

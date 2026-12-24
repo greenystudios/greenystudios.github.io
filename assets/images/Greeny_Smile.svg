@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="a" data-name="Semi Cute" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92.03 55.49">
+  <defs>
+    <style>
+      .d {
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: .03px;
+      }
+    </style>
+  </defs>
+  <circle id="b" data-name="shape1" class="d" cx="84.02" cy="7.52" r="7.5"/>
+  <path d="M46.29,26.69c-6.3,0-11.92-1.81-16.69-5.37-1.55-1.16-1.87-3.35-.71-4.9,1.16-1.55,3.35-1.87,4.9-.71,3.59,2.68,7.68,3.98,12.5,3.98,4.22,0,8.26-1.36,12.01-4.03,1.57-1.12,3.76-.75,4.88.82,1.12,1.57.75,3.76-.82,4.88-4.96,3.54-10.37,5.33-16.07,5.33Z"/>
+  <circle id="c" data-name="shape1" class="d" cx="8.02" cy="7.52" r="7.5"/>
+</svg>

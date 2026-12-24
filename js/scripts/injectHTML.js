@@ -8,7 +8,7 @@ export async function inject(placeholderId, file) {
     if (!slot) return false; // page doesn’t need it
     
     // 1. Check Session Storage for instant load
-    const cacheKey = `html_cache_${file}`;
+    const cacheKey = `html_cache_greeny1_${file}`; // bump when nav/footer change
     const cachedHtml = sessionStorage.getItem(cacheKey);
     if (cachedHtml) {
         slot.innerHTML = cachedHtml;

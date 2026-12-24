@@ -1,8 +1,35 @@
+// Projects with "hidden: true" are left out of the whole site, including their own page.
 const projectsData = [
+    {
+        title: "Greeny's Creator Toolkit",
+        slug: "creator-toolkit",
+        banner: "assets/images/creator-toolkit/banner.webp",
+        blurb: "One Windows app for the whole creator workflow: write, edit, stream and see how your videos perform.",
+        genre: "Desktop App for Creators",
+        type: "Personal",
+        tags: ["App", "Programmer"],
+        dataTags: "App Programmer",
+        date: "2026-08-14",
+        status: "Ongoing",
+        duration: "Aug 2026 - Present",
+        engineLabel: "Framework",
+        engine: ".NET 8 (WPF)",
+        language: "C#, JavaScript",
+        teamSize: "1",
+        role: "Programmer, Designer",
+        platform: "PC (Windows)",
+        youtubeId: "",
+        githubLink: "",
+        itchLink: "",
+        gddLink: "",
+        discordLink: "https://discord.gg/ePzPrk7P5m",
+        techIcons: ["c-sharp.png", "html.svg"]
+    },
     {
         title: "Phobophobia",
         slug: "phobophobia",
-        banner: "assets/images/phobophobia/banner.jpg",
+        hidden: true,
+        banner: "assets/images/phobophobia/banner.webp",
         blurb: "A story-driven puzzle game about conquering fears and helping others in a new town.",
         genre: "Puzzle Adventure",
         type: "University",
@@ -25,7 +52,8 @@ const projectsData = [
     {
         title: "Revenge of the Renter",
         slug: "revenge-of-the-renter",
-        banner: "assets/images/revenge-of-the-renter/banner.jpg",
+        hidden: true,
+        banner: "assets/images/revenge-of-the-renter/banner.webp",
         blurb: "A stealth-puzzle game about holding your slumlord accountable and saving energy.",
         genre: "Stealth Puzzle",
         type: "University",
@@ -48,7 +76,8 @@ const projectsData = [
     {
         title: "Mech Mates",
         slug: "mechmates",
-        banner: "assets/images/mechmates/banner.jpg",
+        hidden: true,
+        banner: "assets/images/mechmates/banner.webp",
         blurb: "A local co-op arcade shooter where you and a friend blast as many aliens as possible.",
         genre: "Co-op Arcade Shooter",
         type: "GameJam",
@@ -64,14 +93,15 @@ const projectsData = [
         platform: "PC (Windows)",
         youtubeId: "",
         githubLink: "",
-        itchLink: "https://greenygamedev.itch.io",
+        itchLink: "https://greenygamedev.itch.io/mechmates",
         gddLink: "",
         techIcons: ["unity.svg", "c-sharp.png"]
     },
     {
         title: "The News",
         slug: "the-news",
-        banner: "assets/images/the-news/banner.jpg",
+        hidden: true,
+        banner: "assets/images/the-news/banner.webp",
         blurb: "A VR game about managing a chaotic news broadcast 30 years in the future.",
         genre: "VR Simulation",
         type: "University",
@@ -87,14 +117,15 @@ const projectsData = [
         platform: "VR",
         youtubeId: "",
         githubLink: "",
-        itchLink: "https://greenygamedev.itch.io",
+        itchLink: "https://greenygamedev.itch.io/the-news",
         gddLink: "",
         techIcons: ["unity.svg", "c-sharp.png"]
     },
     {
         title: "Levelling & Skill Tree",
         slug: "skill-tree",
-        banner: "assets/images/skill-tree/banner.jpg",
+        hidden: true,
+        banner: "assets/images/skill-tree/banner.webp",
         blurb: "A scalable levelling system and skill tree implemented with game-design patterns.",
         genre: "System Architecture",
         type: "University",
@@ -117,7 +148,8 @@ const projectsData = [
     {
         title: "Noorderpoort Escape",
         slug: "noorderpoort",
-        banner: "assets/images/noorderpoort/banner.jpg",
+        hidden: true,
+        banner: "assets/images/noorderpoort/banner.webp",
         blurb: "A VR escape-room experience about digital citizenship for a real-world client.",
         genre: "VR Educational Experience",
         type: "Client",
@@ -140,7 +172,7 @@ const projectsData = [
     {
         title: "Project Parasite",
         slug: "project-parasite",
-        banner: "assets/images/project-parasite/banner.jpg",
+        banner: "assets/images/project-parasite/banner.webp",
         blurb: "A reverse-horror game where you play as a parasite that infects defenceless hosts in a top-secret government facility.",
         genre: "Reverse Horror",
         type: "Personal",
@@ -156,15 +188,16 @@ const projectsData = [
         platform: "PC (Windows)",
         youtubeId: "_YRjZhuRAcs",
         githubLink: "",
-        itchLink: "https://greenygamedev.itch.io",
+        itchLink: "https://greenygamedev.itch.io/project-parasite",
         gddLink: "assets/images/project-parasite/Project-Parasite_GDD.pdf",
         techIcons: ["unity.svg", "c-sharp.png", "blender.png", "photoshop.png", "artstation.svg"]
     },
     {
         title: "(Dis)Obey Me",
         slug: "disobey-me",
-        banner: "assets/images/disobey-me/banner.jpg",
-        blurb: "A puzzle game about defying your creators orders.",
+        hidden: true,
+        banner: "assets/images/disobey-me/banner.webp",
+        blurb: "A puzzle game about defying your creator's orders.",
         genre: "Puzzle Game",
         type: "GameJam",
         tags: ["3D", "Artist", "GameDesigner", "Programmer", "Unity"],
@@ -179,11 +212,11 @@ const projectsData = [
         platform: "PC (Windows)",
         youtubeId: "",
         githubLink: "",
-        itchLink: "https://greenygamedev.itch.io",
+        itchLink: "https://greenygamedev.itch.io/obey-me",
         gddLink: "",
         techIcons: ["unity.svg", "c-sharp.png"]
     }
 ];
 
 // Sort newest to oldest using localeCompare for robust date string comparison
-export const projects = [...projectsData].sort((a, b) => b.date.localeCompare(a.date));
+export const projects = projectsData.filter(p => !p.hidden).sort((a, b) => b.date.localeCompare(a.date));

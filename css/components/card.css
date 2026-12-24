@@ -1,0 +1,101 @@
+/* Project card: .project-card is positioned/filtered, .card-tilt rotates, .card-glass is the pane on top.
+   card-tilt.js sets --rx --ry (degrees), --mx --my (cursor, 0-1) and --lit (0-1). */
+.project-card {
+    --rx: 0; --ry: 0; --mx: .5; --my: .2; --lit: 0;
+    perspective: 900px;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.card-tilt {
+    position: relative;
+    height: 100%;
+    border-radius: var(--radius);
+    background: var(--card-color);
+    transform: rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg)) scale(calc(1 + var(--lit) * .025));
+    transform-style: preserve-3d;
+    box-shadow:
+        calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(23, 32, 43, calc(.10 + var(--lit) * .12)),
+        0 0 0 1px var(--border-color);
+}
+.dark-mode .card-tilt {
+    box-shadow:
+        calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(0, 0, 0, .45),
+        0 0 calc(var(--lit) * 40px) rgba(127, 192, 138, calc(var(--lit) * .16)),
+        0 0 0 1px var(--border-color);
+}
+
+.card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--text-color);
+    text-decoration: none;
+    transform-style: preserve-3d;
+    border-radius: var(--radius);
+}
+.card-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; display: block; -webkit-user-drag: none; }
+.card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 0 20px 20px; transform-style: preserve-3d; }
+
+.project-card .project-type-tag { margin-top: -14px; transform: translateZ(16px); }
+.project-card h3 { margin: 12px 0 6px; font-size: 1.2rem; transform: translateZ(12px); }
+.project-card p { color: var(--muted); font-size: .97rem; line-height: 1.5; transform: translateZ(8px); }
+.project-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+.project-card .tags span { padding: 2px 10px; border-radius: 7px; background: var(--tag-color); font-size: .82rem; font-weight: 500; }
+.view-project-link { margin-top: auto; color: var(--green-text); font-weight: 600; transform: translateZ(12px); }
+.view-project-link span { display: inline-block; transition: transform .2s ease; }
+.project-card:hover .view-project-link span { transform: translateX(4px); }
+
+.project-type-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--purple);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+/* Glass pane: floats 18px above the face, scaled back so its edges line up at rest */
+.card-glass {
+    /* A pure white shine is invisible on a white card, so the bands carry a little brand colour */
+    --shine-tint: rgba(107, 70, 193, .13);
+    --shine-tint-2: rgba(47, 122, 69, .15);
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    pointer-events: none;
+    transform: translateZ(18px) scale(.98);
+    background:
+        radial-gradient(circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgba(255, 255, 255, calc(var(--lit) * .2)), transparent 42%),
+        linear-gradient(135deg, rgba(127, 192, 138, calc(var(--lit) * .14)), transparent 45%, rgba(107, 70, 193, calc(var(--lit) * .14)));
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, .65),
+        inset 1px 0 0 rgba(255, 255, 255, .25),
+        inset 0 -1px 0 rgba(255, 255, 255, .12),
+        inset 0 0 calc(var(--lit) * 26px) rgba(255, 255, 255, .2);
+}
+.dark-mode .card-glass { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .22), inset 1px 0 0 rgba(255, 255, 255, .08), inset 0 0 calc(var(--lit) * 26px) rgba(255, 255, 255, .06); }
+
+/* Two diagonal bands that slide against the tilt */
+.card-glass::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    background: linear-gradient(115deg,
+        transparent 38%, var(--shine-tint) 42%, rgba(255, 255, 255, .42) 46%, rgba(255, 255, 255, .14) 52%, transparent 52.3%,
+        transparent 54.5%, var(--shine-tint-2) 54.8%, rgba(255, 255, 255, .2) 57%, transparent 58.5%);
+    transform: translate3d(calc((var(--mx) - .5) * -30%), calc((var(--my) - .5) * -14%), 0);
+    opacity: calc(.4 + var(--lit) * .6);
+}
+.dark-mode .card-glass::before { opacity: calc(.12 + var(--lit) * .38); }
+
+/* Carousel (home). Without JS or on touch it is a normal swipeable row. */
+.carousel { display: flex; gap: 24px; overflow-x: auto; padding: 24px; margin: 0 -24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel .project-card { flex: 0 0 min(280px, 80vw); scroll-snap-align: center; }
+.carousel.is-panning { display: block; position: relative; overflow: hidden; margin: 0; padding: 0; cursor: grab;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.carousel.is-panning:active { cursor: grabbing; }
+.carousel.is-panning .project-card { position: absolute; top: 28px; width: 280px; height: 474px; }
+@media (max-width: 760px) { .carousel:not(.is-panning) { margin: 0 -18px; padding: 24px 18px; } }

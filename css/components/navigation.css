@@ -1,250 +1,85 @@
-/* Navigation Bar */
-nav {
+nav.site-nav {
     position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    width: var(--recontent-width);
-    /* Default width if variable is not set */
-    height: clamp(36px, 6vh, 129.6px);
-    /*background: #2c2c2c; /* Gray */
-    background: rgba(20, 20, 20, 0.8);
-    /* Slightly transparent black */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: clamp(6px, 1vh, 21.6px) 0;
+    inset: 0 0 auto;
     z-index: 100;
-    border-bottom: 2vw, solid #800080;
-}
-
-/* Logo Styles */
-nav .logo img {
-    height: 100%;
-    width: auto;
-    max-width: clamp(115.2px, 15vw, 576px);
-    max-height: clamp(27px, 4.5vh, 97.2px);
-    object-fit: contain;
-    padding-bottom: clamp(5.4px, 0.9vh, 19.4px);
-}
-
-nav .logo {
+    height: var(--nav-height);
+    padding: 0 max(24px, (100% - 1180px) / 2);
     display: flex;
     align-items: center;
-    height: 100%;
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(15.4px, 2vw, 76.8px);
-    font-weight: var(--header-font-weight);
-    color: white;
-    text-transform: uppercase;
-    margin-left: clamp(23px, 3vw, 115.2px);
+    gap: 20px;
+    background: color-mix(in srgb, var(--background-color) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-color);
 }
 
-nav ul {
+.logo { display: block; margin-right: auto; }
+.logo img { display: block; height: 46px; width: auto; }
+.logo .logo-dark, .dark-mode .logo .logo-light { display: none; }
+.dark-mode .logo .logo-dark { display: block; }
+
+.desktop-nav { display: flex; gap: 6px; padding: 0; list-style: none; }
+.desktop-nav a {
+    position: relative;
+    display: block;
+    padding: 8px 14px;
+    color: var(--text-color);
+    font-weight: 500;
+    text-decoration: none;
+}
+.desktop-nav a::after {
+    content: '';
     position: absolute;
     left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    bottom: 1px;
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--green);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform .2s ease;
 }
+.desktop-nav a:hover::after, .desktop-nav a.active::after { transform: translateX(-50%) scaleX(1); }
+.desktop-nav a.active { color: var(--green-text); }
 
-nav ul li {
-    margin: 0 clamp(5.4px, 0.7vw, 26.9px);
-    display: flex;
-    align-items: center;
-}
-
-nav ul li a {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    font-size: clamp(6.9px, 0.9vw, 34.6px);
-    font-weight: 500;
-    color: white;
-    transition: color 0.3s ease;
-}
-
-nav ul li a img {
-    width: clamp(9.2px, 1.2vw, 46.1px);
-    height: clamp(9.2px, 1.2vw, 46.1px);
-    margin-right: clamp(3.1px, 0.4vw, 15.4px);
-    filter: brightness(0) invert(1);
-    transition: filter 0.3s ease;
-}
-
-nav ul li a:hover {
-    color: #00b57f;
-}
-
-nav ul li a:hover img,
-nav ul li a.active img,
-.overlay ul li a.active img {
-    /* Filter approximates #00b57f */
-    filter: brightness(0) saturate(100%) invert(56%) sepia(87%) saturate(2254%) hue-rotate(119deg) brightness(98%) contrast(105%);
-}
-
-/* Button Styling */
 #theme-toggle {
-    cursor: pointer;
-    background: var(--background-color);
-    border: clamp(0.8px, 0.1vw, 3.8px) solid white;
-    border-radius: 30rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: clamp(19.2px, 2.5vw, 96px);
-    /* Adjust size relative to viewport */
-    height: clamp(19.2px, 2.5vw, 96px);
-    /* Must match width to be circular */
-    min-width: 20px;
-    /* Prevents it from being too small */
-    min-height: 20px;
-    margin-right: clamp(23px, 3vw, 115.2px);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--surface);
 }
+#theme-toggle img { width: 20px; height: 20px; filter: brightness(0); }
+.dark-mode #theme-toggle img { filter: brightness(0) invert(1); }
+#theme-toggle .theme-icon-dark, .dark-mode #theme-toggle .theme-icon-light { display: none; }
+.dark-mode #theme-toggle .theme-icon-dark { display: block; }
 
-#theme-toggle img {
-    width: auto;
-    height: clamp(11.5px, 1.5vw, 57.6px);
-    transition: filter 0.3s ease;
-}
-
-#theme-toggle:hover {
-    opacity: 0.8;
-}
-
-#theme-toggle:focus {
-    box-shadow: 0 0 6px white;
-    /* Soft green glow */
-}
-
-/* CSS filters are now handled in style.css */
-
-nav ul li a.active,
-.overlay ul li a.active {
-    color: #00b57f;
-    /* Bright green */
-    text-decoration: underline;
-    text-decoration-color: #00b57f;
-    text-decoration-thickness: clamp(0.8px, 0.1vw, 3.8px);
-    text-underline-offset: clamp(2.3px, 0.3vw, 11.5px);
-    font-weight: bold;
-}
-
-/* Mobile Styles */
-@media screen and (max-width: 768px) {
-
-    nav {
-        max-width: var(--recontent-width, 80%);
-        width: var(--recontent-width, 80%);
-        /* Set width explicitly */
-        left: 2.5%;
-        margin: 0 auto;
-        /* Centers it */
-        transform: none;
-        /* No need to shift since margin centers it */
-        box-sizing: border-box;
-        /* Prevent width calculation issues */
-        overflow: hidden;
-        /* Prevent unwanted overflow */
-    }
-
-    nav ul {
-        display: none;
-        position: static;
-        /* Aligning naturally for mobile */
-        flex-direction: column;
-        /* Stack nav items */
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    nav .logo img {
-        position: absolute;
-        left: 3vw;
-        top: 50%;
-        transform: translateY(-50%);
-        width: auto;
-        max-width: 30vw;
-        height: 100%;
-        max-height: 6vh;
-    }
-
-    .hamburger-menu {
-        display: flex;
-    }
-}
-
-/* Hamburger Menu */
 .hamburger-menu {
     display: none;
     flex-direction: column;
-    justify-content: space-between;
-    width: 2rem;
-    height: 1.5rem;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 110;
-    margin-right: 1rem;
-}
-
-.hamburger-menu span {
-    display: block;
-    height: 4px;
-    background: white;
-    border-radius: 2px;
-    transition: 0.3s;
-}
-
-/* Hamburger Animation */
-.hamburger-menu.open span:nth-child(1) {
-    transform: translateY(10px) rotate(45deg);
-}
-
-.hamburger-menu.open span:nth-child(2) {
-    opacity: 0;
-}
-
-.hamburger-menu.open span:nth-child(3) {
-    transform: translateY(-10px) rotate(-45deg);
-}
-
-/* Overlay Menu */
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    display: none;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    z-index: 100;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    border: 0;
+    background: none;
 }
+.hamburger-menu span { height: 3px; border-radius: 3px; background: var(--text-color); transition: transform .25s, opacity .25s; }
+.hamburger-menu.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.hamburger-menu.open span:nth-child(2) { opacity: 0; }
+.hamburger-menu.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
-.overlay ul {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    list-style: none;
-    gap: 2rem;
-}
+.overlay { display: none; position: fixed; inset: 0; z-index: 90; background: var(--background-color); place-content: center; }
+.overlay.active { display: grid; }
+.overlay ul { display: grid; gap: 22px; padding: 0; list-style: none; text-align: center; }
+.overlay a { color: var(--text-color); font-size: 1.7rem; font-weight: 700; text-decoration: none; }
+.overlay a.active { color: var(--green-text); }
 
-.overlay ul li a {
-    color: white;
-    font-size: 1.5rem;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.overlay ul li a:hover {
-    color: #00b57f;
-}
-
-/* Active Overlay */
-.overlay.active {
-    display: flex;
+@media (max-width: 860px) {
+    .desktop-nav, .site-nav > .btn { display: none; }
+    .hamburger-menu { display: flex; }
+    nav.site-nav { gap: 8px; padding: 0 18px; }
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article | Greeny Studios</title>
+    <meta name="description" content="An article by Greeny Studios.">
+    <meta property="og:title" content="Article | Greeny Studios">
+    <meta property="og:description" content="An article by Greeny Studios.">
+    <meta property="og:image" content="https://greenystudios.github.io/assets/images/Greeny-Studios.png">
+    <link rel="icon" type="image/png" href="assets/images/Greeny150x150Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/global.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/components/mascot.css">
+    <link rel="stylesheet" href="css/components/content-panel.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="/js/scripts/post-renderer.js"></script>
+    <script type="module" src="/js/scripts/main.js"></script>
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+
+    <main>
+        <article class="article">
+            <a class="article-back" href="index.html#latest">← Back to the homepage</a>
+            <h1 id="post-title">Loading article…</h1>
+            <time id="post-date"></time>
+            <img class="article-image" id="post-image" alt="" hidden>
+            <div id="post-content"></div>
+        </article>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+
+</html>
