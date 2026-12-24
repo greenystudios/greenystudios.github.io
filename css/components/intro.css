@@ -1,0 +1,27 @@
+/* The start of a visit: the lantern lights up the page. js/scripts/intro.js runs it, the script in the head of
+   index.html decides if it plays. data-intro is dark, light or skip. The real lantern shows through the dark layer.
+   --pool, the radius of the light, is registered in handmade.css. */
+@property --veil { syntax: '<number>'; inherits: false; initial-value: 0; }     /* how dark it still is inside */
+
+html[data-intro]::after {
+    --pool: 170px;
+    --veil: .8;
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 110;   /* above the menu */
+    background: radial-gradient(circle at var(--lamp-x) var(--lamp-y), rgba(var(--night), var(--veil)) calc(var(--pool) * .5), rgb(var(--night)) var(--pool));
+    animation: intro-safety .3s ease 4s forwards;   /* never stuck in the dark, whatever happens to the script */
+}
+html[data-intro="light"]::after { animation: intro-safety .3s ease 4s forwards, intro-light 1.3s forwards; }
+html[data-intro="skip"]::after { opacity: 0; transition: opacity .2s ease; }
+
+@keyframes intro-safety { to { opacity: 0; visibility: hidden; } }
+/* First the flicker of a flame that catches, then past the furthest corner */
+@keyframes intro-light {
+    0% { --pool: 170px; --veil: .8; }
+    12% { --pool: 260px; --veil: .3; }
+    20% { --pool: 215px; --veil: .5; animation-timing-function: cubic-bezier(.65, 0, .85, .4); }
+    55% { --veil: 0; }
+    100% { --pool: calc((100vw + 100vh) * 2.05); --veil: 0; }
+}

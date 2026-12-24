@@ -4,6 +4,15 @@
 <head>
     <script>
         if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
+        // The intro, see js/scripts/intro.js. Decided here, or the page would be visible before it gets dark.
+        try {
+            const first = !sessionStorage.getItem("greeny_visited") && !location.hash && document.visibilityState === "visible";
+            const forced = new URLSearchParams(location.search).get("intro") === "on";
+            if ((first || forced) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.dataset.intro = "dark";
+                window.introStart = performance.now();
+            }
+        } catch { /* storage is blocked: no intro */ }
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,6 +35,7 @@
     <link rel="stylesheet" href="css/components/content-panel.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components/handmade.css">
+    <link rel="stylesheet" href="css/components/intro.css">
     <link rel="stylesheet" href="css/components/scroll-effects.css">
     <script type="module" src="/js/scripts/main.js"></script>
 </head>

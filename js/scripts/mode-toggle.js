@@ -13,6 +13,7 @@ let change = null;         // the view transition that is playing
 /**
  * The lantern on the menu: lit means dark mode. How it moves is in lantern.js, how it looks in
  * css/components/navigation.css. data-flame is out, lighting, lit or blowing.
+ * Returns what intro.js needs: a push, a flame that burns in light mode too, and back to what fits the theme.
  */
 export function initThemeToggle() {
     const root = document.documentElement;
@@ -68,4 +69,19 @@ export function initThemeToggle() {
     setPage();
     lamp.setAttribute('aria-pressed', dark);
     settle();
+
+    return {
+        nudge,
+        light() {
+            timers.forEach(clearTimeout);
+            showFlame('lighting');
+            timers = [setTimeout(showFlame, LIGHT_TIME, 'lit')];
+        },
+        rest() {
+            timers.forEach(clearTimeout);
+            if (dark || lamp.dataset.flame === 'out') return settle();
+            showFlame('blowing');
+            timers = [setTimeout(settle, SMOKE_TIME)];
+        },
+    };
 }

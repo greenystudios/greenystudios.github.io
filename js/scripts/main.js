@@ -12,6 +12,7 @@ import { initGamepadNav } from './gamepad-nav.js';
 import { initSeasonalOverlay } from './seasonal-overlay.js';
 import { initPlants } from './plants.js';
 import { initEasterEggs, initSoot } from './easter-eggs.js';
+import { prepareIntro, playIntro } from './intro.js';
 import { initScrollEffects } from './scroll-effects.js';
 
 function initTagFiltering() {
@@ -37,6 +38,8 @@ function initTagFiltering() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    prepareIntro();
+    try { sessionStorage.setItem('greeny_visited', '1'); } catch { /* storage is blocked: no intro either */ }
     initExpandables();
     renderSpotlight();
     renderProjects();
@@ -54,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await Promise.all([
         inject('nav-placeholder', 'nav.html', () => {
             initNav();
-            initThemeToggle();
+            playIntro(initThemeToggle());
         }),
         inject('footer-placeholder', 'footer.html', initSoot),
     ]);
