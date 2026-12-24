@@ -6,6 +6,7 @@ class PanelScroll {
         this.cards = Array.from(this.container.children);
         this.scrollSpeed = scrollSpeed;
         this.isPaused = false;
+        this.hasFocus = false;
         this.isDragging = false;
         this.lastMouseX = 0;
         this.hasDragged = false;
@@ -26,6 +27,8 @@ class PanelScroll {
 
         this.container.addEventListener("mouseenter", () => (this.isPaused = true));
         this.container.addEventListener("mouseleave", () => (this.isPaused = false));
+        this.container.addEventListener("focusin", this.showFocused.bind(this));
+        this.container.addEventListener("focusout", () => (this.hasFocus = false));
         window.addEventListener('resize', this.handleResize.bind(this));
 
         // Use ResizeObserver to detect changes in card content height
@@ -33,6 +36,21 @@ class PanelScroll {
         this.cards.forEach(card => resizeObserver.observe(card));
 
         requestAnimationFrame(this.update.bind(this));
+    }
+
+    // Keyboard and controller: hold still and bring the whole focused card into view
+    showFocused(event) {
+        if (this.isDragging) return; // focus came from the mouse
+        this.hasFocus = true;
+        this.container.scrollLeft = 0; // the browser may scroll the clipped row by itself
+
+        const card = event.target.closest(".project-card");
+        const margin = this.container.clientWidth * 0.05; // the row fades out at its edges
+        const left = parseFloat(card.style.left);
+        const lastLeft = Math.max(margin, this.container.clientWidth - margin - card.offsetWidth);
+        const shift = Math.min(Math.max(left, margin), lastLeft) - left;
+        this.cards.forEach(other => (other.style.left = `${parseFloat(other.style.left) + shift}px`));
+        this.checkAndRecycleCards(1); // 1 also fills the left side, so there is a card to go back to
     }
 
     updateContainerHeight() {
@@ -72,7 +90,7 @@ class PanelScroll {
     }
 
     update() {
-        if (!this.isDragging && !this.isPaused) {
+        if (!this.isDragging && !this.isPaused && !this.hasFocus) {
             this.cards.forEach(card => {
                 let currentX = parseFloat(card.style.left) || 0;
                 card.style.left = `${currentX - this.scrollSpeed}px`;

@@ -7,6 +7,7 @@ import { initCardTilt } from './card-tilt.js';
 import { initExpandables } from './expandable-section.js';
 import { initContentPanel } from './content-panel.js';
 import { initMascotPeek } from './mascot-peek.js';
+import { initGamepadNav } from './gamepad-nav.js';
 
 function initTagFiltering() {
     const filters = document.querySelectorAll('.tags-container .tag');
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initCardTilt();
     initTagFiltering();
     initContentPanel();
+    initGamepadNav();
 
     await Promise.all([
         inject('nav-placeholder', 'nav.html').then(ok => {
