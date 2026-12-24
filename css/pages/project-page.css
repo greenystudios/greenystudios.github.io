@@ -12,7 +12,7 @@
 .header-tag { display: flex; align-items: center; gap: 8px; padding: 5px 13px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 10px; background: rgba(255, 255, 255, .08); font-size: .95rem; }
 .header-tag img { width: 17px; height: 17px; object-fit: contain; filter: brightness(0) invert(.85); }
 .header-buttons { margin-top: 8px; }
-.header-buttons a { display: flex; align-items: center; gap: 9px; padding: .75em 1.25em; border: 1px solid transparent; border-radius: 12px; color: #fff; font-weight: 600; text-decoration: none; transition: transform .2s ease, background-color .2s ease; }
+.header-buttons a { position: relative; display: flex; align-items: center; gap: 9px; padding: .75em 1.25em; border: 1px solid transparent; border-radius: 12px; color: #fff; font-weight: 600; text-decoration: none; transition: transform .2s ease, background-color .2s ease; }
 .header-buttons a:hover { transform: translateY(-2px); }
 .header-buttons img { width: 16px; filter: brightness(0) invert(1); }
 .btn-demo { background: var(--green-dark); }

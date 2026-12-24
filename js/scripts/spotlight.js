@@ -38,7 +38,7 @@ export function renderSpotlight() {
             ${p.tagline ? `<p class="spotlight-tagline">${p.tagline}</p>` : ''}
             <p class="spotlight-blurb">${p.blurb}</p>
             <div class="button-row">
-                ${p.itchLink ? `<a href="${p.itchLink}" class="btn btn-accent" target="_blank" rel="noopener noreferrer">${p.playLabel || t('Play on itch.io')} <span class="arrow" aria-hidden="true">→</span></a>` : ''}
+                ${p.itchLink ? `<a href="${p.itchLink}" class="btn btn-accent" data-collect target="_blank" rel="noopener noreferrer">${p.playLabel || t('Play on itch.io')} <span class="arrow" aria-hidden="true">→</span></a>` : ''}
                 ${p.youtubeId ? `<a href="https://www.youtube.com/watch?v=${p.youtubeId}" class="btn btn-plain" target="_blank" rel="noopener noreferrer" data-youtube="${p.youtubeId}" data-title="${p.title}">${p.videoLabel || t('Watch the video')}</a>` : ''}
                 <a href="${projectUrl(p)}" class="btn btn-plain">${t('About the game')}</a>
             </div>

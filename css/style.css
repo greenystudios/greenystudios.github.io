@@ -87,6 +87,7 @@
 .split-text p { color: var(--muted); }
 .split img { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: var(--shadow); }
 .mail { font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-weight: 700; overflow-wrap: anywhere; }
+.mail-panel { position: relative; max-width: 100%; padding: 22px 28px; border: 1px solid var(--border-color); border-radius: var(--radius-hand); background: var(--surface); box-shadow: var(--shadow-sm); }
 
 /* Footer */
 footer { margin-top: auto; background: var(--footer-color); color: #fff; }

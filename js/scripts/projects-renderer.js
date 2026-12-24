@@ -7,7 +7,7 @@ const TAG_LABELS = { GameDesigner: "Game Design", Programmer: "Programming", Art
 function cardHTML(p) {
     return `
     <article class="project-card" data-tags="${[...p.tags, p.type].join(" ")}">
-        <div class="card-tilt" data-tilt="deep">
+        <div class="card-tilt" data-tilt="deep" data-collect>
             <a href="${projectUrl(p)}" class="card-link" draggable="false">
                 <img class="card-image" src="${p.banner}" alt="" draggable="false">
                 <div class="card-content">

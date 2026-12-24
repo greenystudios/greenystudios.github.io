@@ -21,7 +21,7 @@ function playerHTML(p) {
         <div class="shots">${shots.map(s => `<button type="button" data-tilt onclick="openOverlay(this.firstElementChild)"><img src="${s.image}" alt="${s.alt}" loading="lazy"></button>`).join('')}</div>` : ''}
         ${p.discordLink ? `<div class="join-box">
             <div><h2>${t('Help shape {title}', { title: p.title })}</h2><p>${t('Tell us what you think of it and follow the progress on Discord.')}</p></div>
-            <a href="${p.discordLink}" class="btn btn-purple" target="_blank" rel="noopener noreferrer">${t('Join the Discord')}</a>
+            <a href="${p.discordLink}" class="btn btn-purple" data-collect target="_blank" rel="noopener noreferrer">${t('Join the Discord')}</a>
         </div>` : ''}`;
 }
 
@@ -74,13 +74,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const buttonsContainer = document.getElementById('header-buttons');
     let buttonsHtml = '';
     if (project.itchLink) {
-        buttonsHtml += `<a href="${project.itchLink}" target="_blank" rel="noopener noreferrer" class="btn-demo">${itchLabel(project)} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
+        buttonsHtml += `<a href="${project.itchLink}" target="_blank" rel="noopener noreferrer" class="btn-demo" data-collect>${itchLabel(project)} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     if (project.githubLink) {
-        buttonsHtml += `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="/assets/images/icons/github.png" alt=""> ${t('Source Code')}</a>`;
+        buttonsHtml += `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-source" data-collect><img src="/assets/images/icons/github.png" alt=""> ${t('Source Code')}</a>`;
     }
     if (project.discordLink) {
-        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="${project.itchLink ? 'btn-source' : 'btn-demo'}">${t('Follow on Discord')} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
+        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="${project.itchLink ? 'btn-source' : 'btn-demo'}" data-collect>${t('Follow on Discord')} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     buttonsContainer.innerHTML = buttonsHtml;
 

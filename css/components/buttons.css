@@ -1,6 +1,7 @@
 button { font: inherit; color: inherit; cursor: pointer; }
 
 .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: .6em;

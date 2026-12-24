@@ -124,6 +124,10 @@ body::before { background: url('../../assets/images/ink/grain.svg') 0 0 / calc(v
 .cta:hover::after, .cta:focus-within::after { opacity: 1; transform: none; clip-path: inset(0); }
 .cta:hover::before, .cta:focus-within::before { opacity: 1; transition: opacity .6s ease 1.3s; }
 
+/* What the season leaves on top of buttons, cards and panels, see js/scripts/seasonal-pile.js */
+[data-collect] > .season-pile { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
+[data-tilt="deep"] > .season-pile { transform: translateZ(19px) scale(.98); transform-origin: 50% 100%; }
+
 /* 404: Greeny keeps working */
 .lost .hero-art { isolation: isolate; padding-bottom: 40px; }
 .lost .hero-art::before { opacity: .55; }
