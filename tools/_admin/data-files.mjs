@@ -18,7 +18,7 @@ export const hash = text => createHash('sha256').update(text).digest('hex');
 
 // A new field gets the place it has in the other projects
 const PROJECT_FIELDS = ['title', 'slug', 'hidden', 'banner', 'spotlightView', 'logo', 'featured', 'pressKit', 'tagline', 'playLabel',
-    'videoLabel', 'features', 'screenshots', 'colors', 'blurb', 'genre', 'type', 'tags', 'dataTags', 'date', 'status', 'duration', 'engineLabel',
+    'videoLabel', 'gameplay', 'joinImage', 'features', 'screenshots', 'colors', 'blurb', 'genre', 'type', 'tags', 'dataTags', 'date', 'status', 'duration', 'engineLabel',
     'engine', 'language', 'teamSize', 'role', 'platform', 'youtubeId', 'githubLink', 'itchLink', 'gddLink', 'discordLink', 'techIcons'];
 
 const place = key => (PROJECT_FIELDS.indexOf(key) + 1) || PROJECT_FIELDS.length + 1;

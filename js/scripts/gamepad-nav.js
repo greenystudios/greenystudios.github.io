@@ -61,11 +61,12 @@ function isCutOff(el, box, current) {
 }
 
 function candidates(layer, current) {
-    const found = [...(layer?.el || document).querySelectorAll('a[href], button:not(:disabled), img[onclick], #overlay-image')];
+    const found = [...(layer?.el || document).querySelectorAll('a[href], button:not(:disabled), summary, img[onclick], #overlay-image')];
     if (layer?.type === 'menu') found.push(hamburger());
     return found.filter(el => {
         if (el.tagName === 'IMG') el.tabIndex = -1; // makes focus() work without adding a Tab stop
         else if (el.tabIndex < 0) return false;
+        if (el.checkVisibility?.() === false) return false; // in a closed <details>
         const box = el.getBoundingClientRect();
         return box.width && box.height && !isCutOff(el, box, current);
     });

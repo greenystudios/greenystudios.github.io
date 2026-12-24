@@ -1,5 +1,6 @@
 import { fetchContent, localize, t } from './i18n.js';
-import { projects as allProjects, projectUrl, statusLabel } from './projects-data.js';
+import { textOn } from './colors.js';
+import { projects as allProjects, projectColor, projectUrl, statusLabel } from './projects-data.js';
 import { posts as allPosts } from './content-data.js';
 import { PLAY } from './content-panel.js';
 import { initExpandables } from './expandable-section.js';
@@ -10,6 +11,41 @@ const TYPE_LABELS = { GameJam: 'Jam', Personal: 'In-House' };
 // Not every project has its own itch page; those link to the studio profile.
 const itchLabel = p => p.playLabel || (/itch\.io\/.+/.test(p.itchLink) ? t('Play on itch.io') : t('Our itch.io page'));
 
+/** The way to the game itself, in the game's own colour. */
+function demoHTML(p) {
+    if (!p.itchLink) return '';
+    const accent = projectColor(p, 'button');
+    return `<div class="demo-box"${accent ? ` style="--accent: ${accent}; --on-accent: ${textOn(accent)}"` : ''}>
+            <div><h2>${t('Try {title} yourself', { title: p.title })}</h2><p>${t('On itch.io, for {platform}.', { platform: p.platform })}</p></div>
+            <a href="${p.itchLink}" class="btn btn-accent" data-collect target="_blank" rel="noopener noreferrer">${itchLabel(p)} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>`;
+}
+
+const PLAY_ICON = '<path d="M8 5.5v13l11-6.5z"/>';
+const PAUSE_ICON = '<path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/>';
+
+/** The looping clip. It has no sound, and only starts by itself when the visitor doesn't mind motion. */
+function showGameplay(container, { video: src, poster }, title) {
+    container.innerHTML = `
+        <div class="gameplay">
+            <video src="${src}" poster="${poster}" muted loop playsinline preload="metadata" aria-label="${t('Gameplay of {title}', { title })}"></video>
+            <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+        </div>`;
+    const video = container.querySelector('video');
+    const button = container.querySelector('button');
+    const update = () => {
+        button.setAttribute('aria-label', t(video.paused ? 'Play gameplay' : 'Pause gameplay'));
+        button.firstElementChild.innerHTML = video.paused ? PLAY_ICON : PAUSE_ICON;
+    };
+    const play = () => video.play().catch(() => { /* the browser saves power or data: the button is still there */ });
+    video.muted = true;
+    video.addEventListener('play', update);
+    video.addEventListener('pause', update);
+    button.addEventListener('click', () => { if (video.paused) play(); else video.pause(); });
+    update();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+}
+
 /** Key features, screenshots and an invitation. Projects without features skip all of it. */
 function playerHTML(p) {
     if (!p.features?.length) return '';
@@ -19,7 +55,9 @@ function playerHTML(p) {
         <ul class="key-features">${p.features.map(f => `<li><h3>${f.title}</h3><p>${f.text}</p></li>`).join('')}</ul>
         ${shots.length ? `<h2>${t('Screenshots')}</h2>
         <div class="shots">${shots.map(s => `<button type="button" data-tilt onclick="openOverlay(this.firstElementChild)"><img src="${s.image}" alt="${s.alt}" loading="lazy"></button>`).join('')}</div>` : ''}
+        ${demoHTML(p)}
         ${p.discordLink ? `<div class="join-box">
+            ${p.joinImage ? `<img class="join-art" src="${p.joinImage.image}" width="900" height="900" alt="${p.joinImage.alt}" loading="lazy">` : ''}
             <div><h2>${t('Help shape {title}', { title: p.title })}</h2><p>${t('Tell us what you think of it and follow the progress on Discord.')}</p></div>
             <a href="${p.discordLink}" class="btn btn-purple" data-collect target="_blank" rel="noopener noreferrer">${t('Join the Discord')}</a>
         </div>` : ''}`;
@@ -82,11 +120,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (project.discordLink) {
         buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="${project.itchLink ? 'btn-source' : 'btn-demo'}" data-collect>${t('Follow on Discord')} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
     }
+    if (project.gameplay && project.youtubeId) {
+        buttonsHtml += `<a href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" class="btn-source" data-youtube="${project.youtubeId}" data-title="${project.title}">${project.videoLabel || t('Watch the video')}</a>`;
+    }
     buttonsContainer.innerHTML = buttonsHtml;
 
     // Header Trailer
     const trailerContainer = document.getElementById('header-trailer-container');
-    if (project.youtubeId) {
+    if (project.gameplay) {
+        showGameplay(trailerContainer, project.gameplay, project.title);
+    } else if (project.youtubeId) {
         // Opens in the video player, see content-panel.js
         const image = posts.find(post => post.youtubeId === project.youtubeId)?.image || project.banner;
         trailerContainer.innerHTML = `

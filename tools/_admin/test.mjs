@@ -168,6 +168,7 @@ try {
             d => { d.projects[0].slug = '../x'; },
             d => { d.projects[0].discordLink = 'javascript:alert(1)'; },
             d => { d.projects[0].banner = 'assets/nope.webp'; },
+            d => { d.projects[0].gameplay = { video: 'assets/nope.mp4', poster: d.projects[0].banner }; },
             d => { d.projects[0].pressKit = true; },
             d => { d.projects.pop(); },
             d => { d.kits.studio.zip = 'index.html'; },

@@ -10,8 +10,12 @@
 //   playLabel         text on the itch.io button
 //   videoLabel        text on the spotlight's video button
 //   features          [{ title, text }], shown as "Key features"
+//   joinImage         { image, alt }: transparent picture in the Discord box, see tools/render_parasite_hug.py
 //   spotlightView     { position, size } of the banner in the spotlight on wide screens, to keep the subject
 //                     clear of the text
+//   gameplay          { video, poster }: a short clip without sound that loops at the top of the project page. The devlog
+//                     then becomes a button. video: .mp4 or .webm, 16:9, about 10-15 seconds and 3 MB at most, poster: its
+//                     first frame as .webp. Put both in assets/images/SLUG by hand, the editor can't upload videos
 //   logo              image shown instead of the title in the spotlight
 //   screenshots       [{ image, original, alt }]: a light version for the site (max 1600 px wide, .webp, in
 //                     assets/images/SLUG/screenshots/web) and the full one for the press kit (in .../screenshots).
@@ -200,6 +204,7 @@ const projectsData = [
         tagline: "Escape. Infect. Adapt.",
         playLabel: "Play the demo",
         videoLabel: "Watch the devlog",
+        joinImage: { image: "assets/images/project-parasite/greeny-hug.webp", alt: "Greeny hugging the parasite" },
         features: [
             { title: "Take over living hosts", text: "Possess staff and lab creatures, and use them to reach places a parasite can't." },
             { title: "Stealth, combat and puzzles", text: "Every encounter mixes them, so think before you strike." },

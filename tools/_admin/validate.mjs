@@ -62,6 +62,11 @@ export function validate(data, before, exists) {
         if (p.gddLink && !isWeb(p.gddLink) && !isFile(p.gddLink)) say(at('Design document'), 'must be a https:// link or a file in the assets folder');
         image(at('Banner'), p.banner, true);
         image(at('Logo'), p.logo);
+        image(at('Discord box image'), p.joinImage?.image);
+        if (p.gameplay) {
+            if (!isFile(p.gameplay.video) || !/\.(mp4|webm)$/.test(p.gameplay.video)) say(at('Gameplay clip'), 'must be a .mp4 or .webm file in the assets folder');
+            image(at('Gameplay clip poster'), p.gameplay.poster, true);
+        }
         if (!Array.isArray(p.tags) || p.tags.some(tag => !/^[\w-]+$/.test(tag))) say(at('Tags'), 'can\'t contain spaces');
         for (const icon of p.techIcons ?? []) image(at('Tech icons'), `assets/images/icons/${icon}`);
         (p.features ?? []).forEach((f, i) => {
