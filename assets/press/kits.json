@@ -2,10 +2,10 @@
   "studio": {
     "zip": "assets/press/greeny-studios-press-kit.zip",
     "assets": [
-      { "group": "Logos", "label": "Logo for light backgrounds", "file": "assets/images/Greeny-Studios.png" },
-      { "group": "Logos", "label": "Logo for dark backgrounds", "file": "assets/images/Greeny-Studios_Dark-Mode.png", "dark": true },
-      { "group": "Mascot", "label": "Greeny with a play button", "file": "assets/images/mascot_play-button.png" },
-      { "group": "Mascot", "label": "Greeny on a laptop", "file": "assets/images/mascot_laptop.png" }
+      { "group": "Logos", "label": "Logo for light backgrounds", "file": "assets/images/brand/Greeny-Studios.png" },
+      { "group": "Logos", "label": "Logo for dark backgrounds", "file": "assets/images/brand/Greeny-Studios_Dark-Mode.png", "dark": true },
+      { "group": "Mascot", "label": "Greeny with a play button", "file": "assets/images/mascot/mascot_play-button.png" },
+      { "group": "Mascot", "label": "Greeny on a laptop", "file": "assets/images/mascot/mascot_laptop.png" }
     ]
   },
   "project-parasite": {

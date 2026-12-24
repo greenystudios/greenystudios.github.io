@@ -2,7 +2,7 @@
 import { COLORS, GRAIN, PLANTS, contrast, isColor, isGrain, readable, weightsOf } from './style-data.mjs';
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'press', 'post', 'nav', 'footer', '404', 'content', 'og', 'icons']);
+const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'press', 'post', 'nav', 'footer', '404', 'content', 'og', 'icons', 'brand', 'ink', 'mascot']);
 
 const isDate = text => DATE.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
 const isWeb = text => /^https:\/\/[^\s"<>]+$/.test(text);
