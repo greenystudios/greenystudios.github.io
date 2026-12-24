@@ -39,6 +39,10 @@ nav.site-nav {
     transform: translateX(-50%) scaleX(0);
     transition: transform .2s ease;
 }
+/* Every page has its own line; Home keeps the one above */
+.desktop-nav li:nth-child(2) a::after { -webkit-mask-image: url('../../assets/images/ink/underline-wave.svg'); mask-image: url('../../assets/images/ink/underline-wave.svg'); }
+.desktop-nav li:nth-child(3) a::after { -webkit-mask-image: url('../../assets/images/ink/underline-back.svg'); mask-image: url('../../assets/images/ink/underline-back.svg'); }
+.desktop-nav li:nth-child(4) a::after { -webkit-mask-image: url('../../assets/images/ink/underline-swoosh.svg'); mask-image: url('../../assets/images/ink/underline-swoosh.svg'); }
 .desktop-nav a:hover::after, .desktop-nav a.active::after { transform: translateX(-50%) scaleX(1); }
 .desktop-nav a.active { color: var(--green-text); }
 

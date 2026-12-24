@@ -3,16 +3,24 @@
 //   ?peek=webp   same, using the Safari fallback files
 //
 // To add a clip: put NAME.webm and NAME.webp (transparent, square) in assets/mascot and list it here.
-// "up" clips must rise from the bottom of the frame, "side" clips must enter from its right edge.
+// "up" clips must rise from the bottom of the frame, "side" clips must enter from its right edge. He may not touch any
+// other edge, or he looks cut off. tools/render_peeks.py renders them. Raise VERSION when a clip changes.
+//
+// He also looks over the top of elements with data-peek, or of the cards in them. Only use it on something with a
+// visible box, there has to be something to hide behind.
 const CLIPS = [
     { name: 'peek-wave', from: 'side', seconds: 2.63 },
     { name: 'peek-side', from: 'side', seconds: 2.8 },
     { name: 'peek-up', from: 'up', seconds: 3 },
     { name: 'peek-jump', from: 'up', seconds: 2 },
 ];
+const VERSION = 2;             // in the file URLs, or browsers keep playing the old clip they stored
 const FIRST_DELAY = [5, 10];   // seconds
 const DELAY = [12, 30];
 const DELAY_MOBILE = [25, 50];
+const CARDS = '.card-tilt, .channel';
+const SINK = 12;               // px he stands behind a card, so no gap shows when it tilts or lifts
+const CORNER = 24;             // px to stay away from the rounded corners
 
 const mode = new URLSearchParams(location.search).get('peek');
 const debug = mode === 'debug' || mode === 'webp';
@@ -48,12 +56,15 @@ function schedule(range) {
 }
 const next = () => schedule(small.matches ? DELAY_MOBILE : DELAY);
 
-/** Elements whose top edge is on screen with room above it. */
+/** Boxes whose top edge is on screen, with room above it and wide enough to hide him: { host, box, sink }. */
 function ledges(size) {
-    return [...document.querySelectorAll('[data-peek]')].filter(el => {
-        const top = el.getBoundingClientRect().top;
-        return top > size + 80 && top < innerHeight - 20;
-    });
+    return [...document.querySelectorAll('[data-peek]')].flatMap(host => {
+        const cards = [...host.querySelectorAll(CARDS)];
+        const boxes = (cards.length ? cards : [host])
+            .filter(el => el.offsetParent && !el.closest('.is-waiting')) // not filtered out, and settled: see scroll-effects.js
+            .map(el => ({ host, box: el.getBoundingClientRect(), sink: cards.length ? SINK : 0 }));
+        return boxes.filter(({ box }) => box.top < boxes[0].box.top + 20); // the top row, there is no room between rows
+    }).filter(({ box }) => box.top > size + 80 && box.top < innerHeight - 20 && box.width >= size + CORNER * 2);
 }
 
 /** Where a clip could appear: { host, css, rect, flip }. */
@@ -67,9 +78,11 @@ function placement(clip, size, side) {
     }
     const ledge = side === 'bottom' ? null : pick(ledges(size));
     if (ledge && (side === 'ledge' || Math.random() < 0.65)) {
-        const box = ledge.getBoundingClientRect();
-        const x = between(24, Math.max(24, box.width - size - 24));
-        return { host: ledge, css: { left: `${x}px`, bottom: '100%' }, rect: [box.left + x, box.top - size, size] };
+        const { host, box, sink } = ledge;
+        const origin = host.getBoundingClientRect();
+        const x = box.left + between(CORNER, box.width - size - CORNER);
+        const y = box.top - size;
+        return { host, css: { left: `${x - origin.left}px`, top: `${y - origin.top + sink}px` }, rect: [x, y, size] };
     }
     if (side === 'ledge') return null;
     const x = between(16, Math.max(16, width - size - 16));
@@ -126,7 +139,7 @@ async function peek() {
         let media;
         if (useWebp) {
             // A fresh object URL restarts the animation; reusing the file URL would show its last frame.
-            const file = await fetch(`/assets/mascot/${clip.name}.webp`);
+            const file = await fetch(`/assets/mascot/${clip.name}.webp?v=${VERSION}`);
             if (!file.ok) throw new Error(`${clip.name}: ${file.status}`);
             run.url = URL.createObjectURL(await file.blob());
             media = new Image();
@@ -136,7 +149,7 @@ async function peek() {
             media = document.createElement('video');
             media.muted = media.playsInline = true;
             media.disablePictureInPicture = true;
-            media.src = `/assets/mascot/${clip.name}.webm`;
+            media.src = `/assets/mascot/${clip.name}.webm?v=${VERSION}`;
             media.addEventListener('ended', finish);
         }
         if (current !== run) { // hidden while loading
@@ -144,7 +157,8 @@ async function peek() {
             return;
         }
         el.append(media);
-        (spot.host || document.body).append(el);
+        if (spot.host) spot.host.prepend(el); // before the cards, so they cover his lower edge
+        else document.body.append(el);
         if (!useWebp) await media.play();
         if (current === run) run.timeout = setTimeout(finish, (clip.seconds + (useWebp ? 0.1 : 1)) * 1000);
     } catch (err) {

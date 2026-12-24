@@ -1,5 +1,5 @@
 /* Greeny's surprise visits: see js/scripts/mascot-peek.js */
-.peek { position: absolute; width: var(--peek-size); height: var(--peek-size); pointer-events: none; z-index: 5; }
+.peek { position: absolute; width: var(--peek-size); height: var(--peek-size); pointer-events: none; z-index: 0; }
 .peek > * { display: block; width: 100%; height: 100%; }
 .peek-fixed { position: fixed; z-index: 80; }
 .peek-flip > * { transform: scaleX(-1); }
