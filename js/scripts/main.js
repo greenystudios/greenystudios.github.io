@@ -10,6 +10,8 @@ import { initContentPanel, initPlayer } from './content-panel.js';
 import { initMascotPeek } from './mascot-peek.js';
 import { initGamepadNav } from './gamepad-nav.js';
 import { initSeasonalOverlay } from './seasonal-overlay.js';
+import { initPlants } from './plants.js';
+import { initEasterEggs, initSoot } from './easter-eggs.js';
 
 function initTagFiltering() {
     const filters = document.querySelectorAll('.tags-container .tag');
@@ -44,14 +46,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     initPlayer();
     initGamepadNav();
     initSeasonalOverlay();
+    initPlants();
+    initEasterEggs();
 
     await Promise.all([
-        inject('nav-placeholder', 'nav.html').then(ok => {
-            if (!ok) return;
+        inject('nav-placeholder', 'nav.html', () => {
             initNav();
             initThemeToggle();
         }),
-        inject('footer-placeholder', 'footer.html'),
+        inject('footer-placeholder', 'footer.html', initSoot),
     ]);
     initMascotPeek();
 });

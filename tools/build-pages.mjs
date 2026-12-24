@@ -51,7 +51,9 @@ for (const p of projects) {
     const preview = `assets/images/og/${p.slug}.jpg`;
     const image = await exists(preview) ? preview : p.banner;
     const file = `${p.slug}.html`;
-    await write(file, page(projectTemplate, {
+    // Apps are not games: their page stays plain, without the plant shadows
+    const template = p.tags.includes('App') ? swap(projectTemplate, / data-plants="[^"]*"/, '') : projectTemplate;
+    await write(file, page(template, {
         file, image, attribute: `data-project="${p.slug}"`,
         title: `${p.title} | Greeny Studios`, description: p.blurb,
     }));

@@ -4,7 +4,7 @@
 #latest { scroll-margin-top: var(--nav-height); }
 
 /* Numbers */
-.stats-views strong { display: block; color: var(--green-text); font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; }
+.stats-views strong { display: block; color: var(--green-text); font-family: var(--font-heading); font-weight: var(--header-font-weight); font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; }
 .stats-views span { font-weight: 600; }
 .stats-views p { color: var(--muted); }
 
@@ -25,7 +25,7 @@ a:hover > .play svg, a:hover .post-image .play svg { transform: scale(1.1); }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--muted); font-size: .92rem; }
 .post-label { padding: 2px 10px; border-radius: 7px; background: var(--purple-soft); color: var(--purple-text); font-weight: 600; }
 .post-label-article { background: var(--green-soft); color: var(--green-text); }
-.post-title { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+.post-title { font-family: var(--font-heading); font-size: 1.12rem; font-weight: var(--header-font-weight); line-height: 1.25; }
 .post-blurb { color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .post:not(.post-large) .play svg { width: 42px; height: 42px; padding: 10px; }
 .post:not(.post-large) .post-blurb { display: none; }
@@ -38,10 +38,10 @@ a:hover > .play svg, a:hover .post-image .play svg { transform: scale(1.1); }
 .epic-text { display: grid; gap: 18px; justify-items: start; }
 .epic-text p { color: var(--muted); }
 .ads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; list-style: none; }
-.ad { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--navy); color: #fff; box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease; }
+.ad { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--ink); color: #fff; box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease; }
 .ad:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .ad img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
-.ad-title { position: absolute; inset: auto 0 0; padding: 44px 14px 14px; background: linear-gradient(transparent, rgba(10, 15, 20, .85)); font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.ad-title { position: absolute; inset: auto 0 0; padding: 44px 14px 14px; background: linear-gradient(transparent, rgba(var(--night), .85)); font-size: 1rem; font-weight: 600; line-height: 1.25; }
 
 /* Worked with */
 .logo-bar { display: grid; gap: 24px; justify-items: center; padding: 48px 0; }
@@ -62,7 +62,7 @@ a:hover > .play svg, a:hover .post-image .play svg { transform: scale(1.1); }
 /* Video player */
 .player { width: min(1100px, 94vw, 78vh * 16 / 9); max-width: none; max-height: none; margin: auto; padding: 0; overflow: visible; border: 0; background: none; }
 .player-tall { width: min(400px, 90vw, 80vh * 9 / 16); }
-.player::backdrop { background: rgba(10, 15, 20, .88); }
+.player::backdrop { background: rgba(var(--night), .88); }
 .player-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #000; }
 .player-tall .player-frame { aspect-ratio: 9 / 16; }
 .player-frame iframe { display: block; width: 100%; height: 100%; border: 0; }

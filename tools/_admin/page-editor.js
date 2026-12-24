@@ -3,7 +3,7 @@
 import { addImage, attempt, button, h, imageUrl, pickImage, saveNow } from './admin.js';
 import * as edit from './html-edit.mjs';
 
-const STYLES = ['https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap', '/css/base/variables.css', '/css/base/global.css', '/css/components/buttons.css', '/css/pages/project-page.css', '/css/style.css', '/tools/_admin/page.css'];
+const STYLES = ['/css/base/fonts.css', '/css/base/variables.css', '/css/base/global.css', '/css/components/buttons.css', '/css/pages/project-page.css', '/css/style.css', '/css/components/handmade.css', '/tools/_admin/page.css'];
 const KEEP = new Set(['A', 'B', 'BR', 'CODE', 'EM', 'I', 'MARK', 'S', 'SMALL', 'SPAN', 'STRONG', 'SUB', 'SUP', 'U']);
 const RENAME = { B: 'strong', I: 'em' };
 

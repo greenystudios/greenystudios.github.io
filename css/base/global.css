@@ -9,7 +9,7 @@ body {
     flex-direction: column;
     padding-top: var(--nav-height);
     overflow-x: clip;
-    font-family: 'Figtree', system-ui, sans-serif;
+    font-family: var(--font-body);
     font-size: 1.0625rem;
     line-height: 1.6;
     background: var(--background-color);
@@ -20,13 +20,13 @@ body {
 main { flex: 1; width: 100%; }
 img, video { max-width: 100%; }
 
-h1, h2, h3, h4 { font-weight: var(--header-font-weight); line-height: 1.15; letter-spacing: -.015em; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--header-font-weight); font-synthesis-weight: none; line-height: 1.15; letter-spacing: -.015em; }
 h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); }
 h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 h3 { font-size: 1.15rem; letter-spacing: 0; }
 
 a { color: var(--green-text); }
-:focus-visible, .using-gamepad :focus { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
+:focus-visible, .using-gamepad :focus { outline: 3px solid var(--purple-text); outline-offset: 3px; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

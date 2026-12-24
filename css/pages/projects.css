@@ -4,7 +4,7 @@
 .tags-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
 .tag { padding: 7px 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--tag2-color); font-weight: 500; transition: background-color .2s ease, border-color .2s ease; }
 .tag:hover { border-color: var(--green); }
-.tag.active { border-color: var(--green-dark); background: var(--green-dark); color: #fff; }
+.tag.active { border-color: var(--green-dark); background: var(--green-dark); color: var(--on-button); }
 
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 28px; padding-bottom: clamp(56px, 8vw, 96px); }
 .project-card[hidden] { display: none; }

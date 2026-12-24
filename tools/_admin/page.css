@@ -4,6 +4,6 @@ body { margin: 0; padding: 20px 24px; background: var(--surface); }
 .expandable-button + .expandable-content:empty { display: none !important; }
 [data-kind] { cursor: pointer; }
 [data-kind="text"] { cursor: text; min-height: 1.4em; }
-[data-kind]:hover { outline: 2px dashed #7FC08A; outline-offset: 3px; }
-[data-kind].is-selected { outline: 2px solid #6B46C1; outline-offset: 3px; }
+[data-kind]:hover { outline: 2px dashed var(--green); outline-offset: 3px; }
+[data-kind].is-selected { outline: 2px solid var(--purple); outline-offset: 3px; }
 iframe { pointer-events: none; }

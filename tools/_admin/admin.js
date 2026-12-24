@@ -1,5 +1,6 @@
 import { editPage } from './page-editor.js';
 import { newPageHTML } from './html-edit.mjs';
+import { COLORS, GRAIN, ORIGINAL, PLANTS, readable, weightsOf } from './style-data.mjs';
 
 const TYPES = { Personal: 'In-House', GameJam: 'Game jam', University: 'University', Client: 'Client' };
 const STATUSES = { Ongoing: 'In development', Completed: 'Completed' };
@@ -86,6 +87,8 @@ async function save() {
         const pages = Object.fromEntries(changedPages().map(slug => [slug, content[slug]]));
         const result = await api('save', { hashes: saved.hashes, data, content: pages, uploads: files });
         useState(result.state);
+        // The editor itself uses the site's colours too
+        if (result.changed.includes('css/base/variables.css')) document.querySelector('link[href*="variables.css"]').href = `/css/base/variables.css?${Date.now()}`;
         const failed = result.builds.filter(build => !build.ok);
         report = () => show(failed.length ? 'Saved, but a build step failed' : 'Saved',
             failed.map(build => [h('p', {}, `${build.name} could not be updated. Your changes are saved, but fix this before you publish:`), h('pre', {}, build.output)]).flat(),
@@ -227,6 +230,19 @@ function field(object, key, label, { long, wide = long, hint, optional, type = '
         input.addEventListener('change', () => { input.value = object[key] ?? ''; });
     }
     return h('div', { class: `field${wide ? ' wide' : ''}` }, h('label', { for: id }, label), input, hint && h('p', { class: 'hint' }, hint));
+}
+
+function slider(object, { key, name, hint, min, max, step, unit }, changed) {
+    const id = `field-${++fieldCount}`;
+    const shown = h('output', { for: id }, object[key]);
+    const update = event => {
+        object[key] = shown.textContent = `${event.target.value}${unit}`;
+        changed();
+        touch();
+    };
+    // The value comes last: the browser rounds it to the limits it knows at that moment
+    const input = h('input', { id, type: 'range', min, max, step, oninput: update, value: parseFloat(object[key]) });
+    return h('div', { class: 'field' }, h('div', { class: 'slider-label' }, h('label', { for: id }, name), shown), input, hint && h('p', { class: 'hint' }, hint));
 }
 
 const checkbox = (label, checked, onchange) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked, onchange: event => { onchange(event.target.checked); touch(); } }), label);
@@ -439,6 +455,76 @@ function homeScreen() {
     ];
 }
 
+/** Small examples of the site in both modes, with the colours, fonts and grain that are chosen now. */
+function styleSamples() {
+    const samples = ['light', 'dark'].map(mode => [mode, h('div', { class: `style-sample${mode === 'dark' ? ' dark-mode' : ''}` },
+        h('p', { class: 'sample-bubble' }, 'Hey there!'),
+        h('h3', {}, 'We create ', h('span', { class: 'sample-green' }, 'games'), ' and ', h('span', { class: 'sample-purple' }, 'content')),
+        h('p', {}, 'Normal text on the page. ', h('span', { class: 'sample-muted' }, 'And softer text next to it.')),
+        h('div', { class: 'sample-band' }, h('div', { class: 'sample-card' }, h('span', { class: 'sample-tag' }, 'Video'), h('strong', {}, 'A card on a band'), h('span', { class: 'sample-muted' }, 'With some softer text'))),
+        h('div', { class: 'button-row' }, h('span', { class: 'btn btn-green' }, 'Green'), h('span', { class: 'btn btn-purple' }, 'Purple'), h('span', { class: 'btn btn-plain' }, 'Plain')),
+        h('div', { class: 'sample-ink' }, 'Footer and closing banner'))]);
+    const update = () => {
+        const { light, dark, fonts } = data.style;
+        for (const [mode, sample] of samples) {
+            for (const [key, value] of Object.entries({ ...light, ...(mode === 'dark' && dark) })) sample.style.setProperty(key, value);
+            for (const key of ['heading', 'body', 'hand']) sample.style.setProperty(`--font-${key}`, `'${fonts[key]}'`);
+            sample.style.setProperty('--header-font-weight', fonts.weight);
+        }
+    };
+    update();
+    return { element: h('div', { class: 'samples' }, samples.map(([, sample]) => sample)), update };
+}
+
+function styleScreen() {
+    const { style, fontList } = data;
+    const samples = styleSamples();
+    const notes = [];
+    const refresh = () => { samples.update(); notes.forEach(note => note()); };
+    const colorField = color => {
+        const note = h('p', { class: 'hint', role: 'status' });
+        const part = field(style[color.mode], color.key, color.name, { type: 'color', parse: value => value.toUpperCase(), hint: color.hint, changed: refresh });
+        const check = () => {
+            const { ratio, on } = readable(style, color);
+            const text = ratio === Infinity ? '' : ratio < 4.5 ? `Too hard to read with ${on}: ${ratio.toFixed(1)}, it needs 4.5` : `Easy to read (${ratio.toFixed(1)})`;
+            if (note.textContent !== text) note.textContent = text;
+            note.classList.toggle('bad', ratio < 4.5);
+        };
+        notes.push(check);
+        check();
+        part.append(note);
+        return part;
+    };
+    const colors = (mode, shared) => fields(COLORS.filter(color => color.mode === mode && Boolean(color.shared) === shared).map(colorField));
+    const fontField = (key, use, label, hint) => field(style.fonts, key, label, {
+        hint, choices: Object.fromEntries(fontList.filter(font => font.uses.includes(use)).map(({ name }) => [name, name])),
+        changed: () => {
+            if (key !== 'heading') return refresh();
+            const weights = weightsOf(fontList.find(font => font.name === style.fonts.heading));
+            if (!weights.includes(style.fonts.weight)) style.fonts.weight = weights.at(-1);
+            render(); // the weights to choose from are different now
+        },
+    });
+    const names = { 400: 'Normal', 500: 'Medium', 600: 'Semi-bold', 700: 'Bold' };
+    const weights = weightsOf(fontList.find(font => font.name === style.fonts.heading));
+    return [
+        h('div', { class: 'head' }, h('h1', {}, 'Colours, fonts and grain'), h('div', { class: 'button-row' },
+            button('Back to the original style', () => { data.style = copy(ORIGINAL); render(); }),
+            h('a', { class: 'btn btn-plain', href: '/index.html', target: '_blank' }, 'View saved page'))),
+        samples.element,
+        group('Fonts', 'To add a font to these lists, see css/base/fonts.css.', fields(
+            fontField('heading', 'headings', 'Headings'),
+            field(style.fonts, 'weight', 'Heading weight', { choices: Object.fromEntries(weights.map(weight => [weight, names[weight] ?? weight])), changed: refresh }),
+            fontField('body', 'body', 'Body', 'Texts, buttons and the menu.'),
+            fontField('hand', 'hand', 'Handwriting', 'Speech bubbles and small labels.'))),
+        group('Paper grain', 'The fine speckles over the whole page. The examples above show them too.', fields(GRAIN.map(grain => slider(style[grain.mode], grain, refresh)))),
+        group('Plant shadows', 'The plants at the edges of most pages. The examples above don\'t show them, so save and look at the site.', fields(PLANTS.map(plant => slider(style[plant.mode], plant, refresh)))),
+        group('Light mode', 'Lines, tags and shadows are calculated from these.', colors('light', false)),
+        group('Dark mode', null, colors('dark', false)),
+        group('In both modes', 'The colours of a game are under its own Press kit tab.', colors('light', true)),
+    ];
+}
+
 function newProject() {
     const draft = { title: '', slug: '' };
     const error = h('p', { role: 'alert' });
@@ -473,7 +559,7 @@ function go(next) {
 function renderMenu() {
     const item = (label, target, badge) => h('button', { type: 'button', 'aria-current': target.name === view.name && target.slug === view.slug ? 'page' : null, onclick: () => go(target) }, label, badge && h('span', { class: 'badge' }, badge));
     $('menu').replaceChildren(
-        item('Homepage', { name: 'home' }), item('Studio press kit', { name: 'studio' }),
+        item('Homepage', { name: 'home' }), item('Studio press kit', { name: 'studio' }), item('Colours, fonts and grain', { name: 'style' }),
         h('h2', {}, 'Projects'),
         ...[...data.projects].sort((a, b) => Boolean(a.hidden) - Boolean(b.hidden) || b.date.localeCompare(a.date))
             .map(p => item(p.title || p.slug, { name: 'project', slug: p.slug, tab: view.name === 'project' ? view.tab : 'details' }, p.hidden ? 'Hidden' : '')),
@@ -484,7 +570,7 @@ function render() {
     const project = data.projects.find(p => p.slug === view.slug) ?? data.projects.find(p => !p.hidden) ?? data.projects[0];
     if (view.name === 'project') view.slug = project.slug;
     renderMenu();
-    $('main').replaceChildren(...(view.name === 'home' ? homeScreen() : view.name === 'studio' ? studioScreen() : projectScreen(project)));
+    $('main').replaceChildren(...(view.name === 'home' ? homeScreen() : view.name === 'studio' ? studioScreen() : view.name === 'style' ? styleScreen() : projectScreen(project)));
     touch();
 }
 

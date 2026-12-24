@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { load, serialize } from './data-files.mjs';
 import * as edit from './html-edit.mjs';
 import { createAdmin } from './server.mjs';
+import { ORIGINAL } from './style-data.mjs';
 import { validate } from './validate.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -121,6 +122,21 @@ try {
         assert.equal((await request('/tools/_admin/')).status, 200);
     });
 
+    await test('missing pages show the 404 page', async () => {
+        const browser = { Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' };
+        for (const path of ['/nope', '/a/b/nope', '/.git/config']) {
+            const { status, headers, text } = await request(path, { headers: browser });
+            assert.equal(status, 404, path);
+            assert.match(headers['content-type'], /^text\/html/, path);
+            assert.equal(text, await read('404.html'), path);
+        }
+        for (const [path, headers] of [['/nope.webp', { Accept: 'image/webp,*/*' }], ['/tools/_admin/nope', browser], ['/__admin/nope', { ...good, ...browser }]]) {
+            const answer = await request(path, { headers });
+            assert.equal(answer.status, 404, path);
+            assert.match(answer.headers['content-type'], /^application\/json/, path);
+        }
+    });
+
     const png = await readFile(join(root, 'assets/images/project-parasite/cover.png'), 'base64');
 
     await test('bad uploads are refused', async () => {
@@ -163,6 +179,20 @@ try {
             d => { d.projects[0].colors = [{ name: '', hex: '#c21a1a' }]; },
             d => { d.projects[0].colors = [{ name: 'Red', hex: '#c21a1a', use: 'button' }, { name: 'Blue', hex: '#1a1ac2', use: 'button' }]; },
             d => { d.projects[0].colors = [{ name: 'Black', hex: '#111111', use: 'text' }]; },
+            d => { d.style.light['--surface'] = 'red; } body { display: none'; },
+            d => { delete d.style.dark['--lamp']; },
+            d => { d.style.light['--muted'] = '#C0B8B0'; },
+            d => { d.style.dark['--background-color'] = '#F6F1E4'; },
+            d => { d.style.light['--green-dark'] = '#86BF78'; },
+            d => { d.style.light['--grain-strength'] = '90%'; },
+            d => { d.style.light['--grain-size'] = '1; } body { display: none'; },
+            d => { delete d.style.dark['--grain-strength']; },
+            d => { d.style.dark['--plant-strength'] = '95%'; },
+            d => { d.style.light['--plant-strength'] = '9%; } body { display: none'; },
+            d => { d.style.fonts.heading = 'Comic Sans'; },
+            d => { d.style.fonts.heading = 'Comic Sans'; d.fontList.push({ name: 'Comic Sans', uses: ['headings'], files: [], weights: [400, 700] }); },
+            d => { d.style.fonts.body = 'Shantell Sans'; },
+            d => { d.style.fonts.weight = '700'; },
         ];
         for (const work of wrong) {
             const changed = clone(data);
@@ -179,6 +209,36 @@ try {
         const result = await save({ hashes, data, content });
         assert.equal(result.status, 200);
         assert.deepEqual([result.changed, result.removed, result.backup], [[], [], null]);
+    });
+
+    await test('colours, grain, plants and fonts change only their own value', async () => {
+        const file = 'css/base/variables.css';
+        const start = await getState(); // the site can have its own style, so begin with the original one
+        start.data.style = clone(ORIGINAL);
+        assert.equal((await save({ hashes: start.hashes, data: start.data })).status, 200);
+        const old = await read(file);
+        const { hashes, data } = await getState();
+        data.style.dark['--green-text'] = '#A0D898';
+        data.style.dark['--grain-strength'] = '9%';
+        data.style.light['--grain-size'] = '1.25';
+        data.style.light['--plant-strength'] = '12%';
+        Object.assign(data.style.fonts, { heading: 'Fraunces', weight: '600' });
+        const result = await save({ hashes, data });
+        assert.equal(result.status, 200, JSON.stringify(result));
+        assert.deepEqual(result.changed, [file]);
+        assert.equal(await read(file), old.replace('--green-text: #9BD08F', '--green-text: #A0D898').replace('--grain-strength: 6%', '--grain-strength: 9%').replace('--grain-size: 1;', '--grain-size: 1.25;').replace('--plant-strength: 9%', '--plant-strength: 12%').replace("'Young Serif', Georgia", "'Fraunces', Georgia").replace('--header-font-weight: 400', '--header-font-weight: 600'));
+
+        const next = result.state;
+        next.data.style = clone(ORIGINAL);
+        assert.equal((await save({ hashes: next.hashes, data: next.data })).status, 200);
+        assert.equal(await read(file), old, 'the original style is back');
+    });
+
+    await test('every font has its file, and a missing file is refused', async () => {
+        const { data } = await load(root);
+        assert.equal(data.fontList.length, 10);
+        for (const font of data.fontList) for (const path of font.files) assert.ok(existsSync(join(root, path)), path);
+        assert.ok(validate(data, data, path => !path.includes('YoungSerif') && existsSync(join(root, path))).length === 1);
     });
 
     await test('texts and images are saved, with a backup', async () => {

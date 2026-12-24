@@ -16,10 +16,10 @@
 
 .glass {
     /* Neutral on light: white alone is invisible on a white card, and brand colours look like stripes there */
-    --shine-edge: rgba(84, 104, 128, .07);
-    --shine-edge-2: rgba(84, 104, 128, .06);
-    --corner: 84, 104, 128;
-    --corner-2: 84, 104, 128;
+    --shine-edge: rgba(102, 84, 96, .07);
+    --shine-edge-2: rgba(102, 84, 96, .06);
+    --corner: 102, 84, 96;
+    --corner-2: 102, 84, 96;
     --corner-strength: .05;
     position: absolute;
     inset: 0;
@@ -37,10 +37,10 @@
         inset 0 0 calc(var(--lit) * 26px) rgba(255, 255, 255, .2);
 }
 .dark-mode .glass {
-    --shine-edge: rgba(107, 70, 193, .13);
-    --shine-edge-2: rgba(47, 122, 69, .15);
-    --corner: 127, 192, 138;
-    --corner-2: 107, 70, 193;
+    --shine-edge: rgba(242, 184, 102, .12);
+    --shine-edge-2: rgba(242, 184, 102, .07);
+    --corner: 242, 184, 102;
+    --corner-2: 150, 92, 176;
     --corner-strength: .14;
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .22), inset 1px 0 0 rgba(255, 255, 255, .08), inset 0 0 calc(var(--lit) * 26px) rgba(255, 255, 255, .06);
 }
