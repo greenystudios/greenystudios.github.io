@@ -1,23 +1,27 @@
-import { projects, projectUrl, statusLabel } from './projects-data.js';
-import { posts } from './content-data.js';
+import { fetchContent, localize, t } from './i18n.js';
+import { projects as allProjects, projectUrl, statusLabel } from './projects-data.js';
+import { posts as allPosts } from './content-data.js';
 import { PLAY } from './content-panel.js';
 import { initExpandables } from './expandable-section.js';
 
+const [projects, posts] = localize([allProjects, allPosts]);
+const TYPE_LABELS = { GameJam: 'Jam', Personal: 'In-House' };
+
 // Not every project has its own itch page; those link to the studio profile.
-const itchLabel = p => p.playLabel || (/itch\.io\/.+/.test(p.itchLink) ? 'Play on itch.io' : 'Our itch.io page');
+const itchLabel = p => p.playLabel || (/itch\.io\/.+/.test(p.itchLink) ? t('Play on itch.io') : t('Our itch.io page'));
 
 /** Key features, screenshots and an invitation. Projects without features skip all of it. */
 function playerHTML(p) {
     if (!p.features?.length) return '';
     const shots = p.screenshots || [];
     return `
-        <h2>Key Features</h2>
+        <h2>${t('Key Features')}</h2>
         <ul class="key-features">${p.features.map(f => `<li><h3>${f.title}</h3><p>${f.text}</p></li>`).join('')}</ul>
-        ${shots.length ? `<h2>Screenshots</h2>
+        ${shots.length ? `<h2>${t('Screenshots')}</h2>
         <div class="shots">${shots.map(s => `<button type="button" data-tilt onclick="openOverlay(this.firstElementChild)"><img src="${s.image}" alt="${s.alt}" loading="lazy"></button>`).join('')}</div>` : ''}
         ${p.discordLink ? `<div class="join-box">
-            <div><h2>Help shape ${p.title}</h2><p>Tell us what you think of it and follow the progress on Discord.</p></div>
-            <a href="${p.discordLink}" class="btn btn-purple" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+            <div><h2>${t('Help shape {title}', { title: p.title })}</h2><p>${t('Tell us what you think of it and follow the progress on Discord.')}</p></div>
+            <a href="${p.discordLink}" class="btn btn-purple" target="_blank" rel="noopener noreferrer">${t('Join the Discord')}</a>
         </div>` : ''}`;
 }
 
@@ -27,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const projectId = document.documentElement.dataset.project || new URLSearchParams(window.location.search).get('id');
 
     if (!projectId) {
-        document.getElementById('dynamic-content-placeholder').innerHTML = '<p>No project specified.</p>';
+        document.getElementById('dynamic-content-placeholder').innerHTML = `<p>${t('No project specified.')}</p>`;
         return;
     }
 
@@ -35,7 +39,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const project = projects.find(p => p.slug === projectId);
 
     if (!project) {
-        document.getElementById('dynamic-content-placeholder').innerHTML = '<p>Project not found.</p>';
+        document.getElementById('dynamic-content-placeholder').innerHTML = `<p>${t('Project not found.')}</p>`;
         return;
     }
 
@@ -53,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const header = document.getElementById('project-header');
     header.style.backgroundImage = `url('${project.banner}')`;
 
-    document.getElementById('header-type').textContent = (project.type === 'GameJam' ? 'Jam' : project.type === 'Personal' ? 'In-House' : project.type).toUpperCase() + ' PROJECT';
+    document.getElementById('header-type').textContent = t(`${TYPE_LABELS[project.type] ?? project.type} Project`).toUpperCase();
     document.getElementById('header-title').textContent = project.title;
     document.getElementById('header-genre').textContent = project.tagline || project.genre || '';
     document.getElementById('header-blurb').textContent = project.blurb;
@@ -61,22 +65,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Header Tags
     const tagsRow = document.getElementById('header-tags-row');
     let tagsHtml = '';
-    if (project.genre) tagsHtml += `<span class="header-tag"><img src="assets/images/icons/type.svg" alt=""> ${project.genre}</span>`;
-    if (project.teamSize) tagsHtml += `<span class="header-tag"><img src="assets/images/icons/team.png" alt=""> ${project.teamSize} Developer${project.teamSize > 1 ? 's' : ''}</span>`;
-    if (project.duration) tagsHtml += `<span class="header-tag"><img src="assets/images/icons/duration.svg" alt=""> ${project.duration}</span>`;
+    if (project.genre) tagsHtml += `<span class="header-tag"><img src="/assets/images/icons/type.svg" alt=""> ${project.genre}</span>`;
+    if (project.teamSize) tagsHtml += `<span class="header-tag"><img src="/assets/images/icons/team.png" alt=""> ${t(project.teamSize > 1 ? '{n} Developers' : '{n} Developer', { n: project.teamSize })}</span>`;
+    if (project.duration) tagsHtml += `<span class="header-tag"><img src="/assets/images/icons/duration.svg" alt=""> ${project.duration}</span>`;
     tagsRow.innerHTML = tagsHtml;
 
     // Header Buttons
     const buttonsContainer = document.getElementById('header-buttons');
     let buttonsHtml = '';
     if (project.itchLink) {
-        buttonsHtml += `<a href="${project.itchLink}" target="_blank" rel="noopener noreferrer" class="btn-demo">${itchLabel(project)} <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
+        buttonsHtml += `<a href="${project.itchLink}" target="_blank" rel="noopener noreferrer" class="btn-demo">${itchLabel(project)} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     if (project.githubLink) {
-        buttonsHtml += `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="assets/images/icons/github.png" alt=""> Source Code</a>`;
+        buttonsHtml += `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="/assets/images/icons/github.png" alt=""> ${t('Source Code')}</a>`;
     }
     if (project.discordLink) {
-        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="${project.itchLink ? 'btn-source' : 'btn-demo'}">Follow on Discord <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
+        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="${project.itchLink ? 'btn-source' : 'btn-demo'}">${t('Follow on Discord')} <img src="/assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     buttonsContainer.innerHTML = buttonsHtml;
 
@@ -87,7 +91,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const image = posts.find(post => post.youtubeId === project.youtubeId)?.image || project.banner;
         trailerContainer.innerHTML = `
             <a class="trailer-link" data-tilt href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" data-youtube="${project.youtubeId}" data-title="${project.title}">
-                <img src="${image}" alt="${project.videoLabel || 'Watch the video'}">${PLAY}
+                <img src="${image}" alt="${project.videoLabel || t('Watch the video')}">${PLAY}
             </a>`;
     }
 
@@ -98,29 +102,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 4. Populate Sidebar
     const detailsList = document.getElementById('sidebar-details');
     detailsList.innerHTML = `
-        <dt><img src="assets/images/icons/status.svg" alt="" class="detail-icon">STATUS:</dt>
-        <dd>${statusLabel(project) || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/type.svg" alt="" class="detail-icon">TYPE:</dt>
-        <dd>${project.type === 'Personal' ? 'In-House' : project.type || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/duration.svg" alt="" class="detail-icon">DURATION:</dt>
-        <dd>${project.duration || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/tool.png" alt="" class="detail-icon">${(project.engineLabel || 'Engine').toUpperCase()}:</dt>
-        <dd>${project.engine || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/languages.svg" alt="" class="detail-icon">LANGUAGE:</dt>
-        <dd>${project.language || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/team.png" alt="" class="detail-icon">TEAM SIZE:</dt>
-        <dd>${project.teamSize || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/role.svg" alt="" class="detail-icon">ROLE:</dt>
-        <dd>${project.role || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/status.svg" alt="" class="detail-icon">PLATFORM:</dt>
-        <dd>${project.platform || 'Unknown'}</dd>
+        <dt><img src="/assets/images/icons/status.svg" alt="" class="detail-icon">${t('STATUS')}:</dt>
+        <dd>${t(statusLabel(project) || 'Unknown')}</dd>
+        <dt><img src="/assets/images/icons/type.svg" alt="" class="detail-icon">${t('TYPE')}:</dt>
+        <dd>${t(project.type === 'Personal' ? 'In-House' : project.type || 'Unknown')}</dd>
+        <dt><img src="/assets/images/icons/duration.svg" alt="" class="detail-icon">${t('DURATION')}:</dt>
+        <dd>${project.duration || t('Unknown')}</dd>
+        <dt><img src="/assets/images/icons/tool.png" alt="" class="detail-icon">${(project.engineLabel || t('Engine')).toUpperCase()}:</dt>
+        <dd>${project.engine || t('Unknown')}</dd>
+        <dt><img src="/assets/images/icons/languages.svg" alt="" class="detail-icon">${t('LANGUAGE')}:</dt>
+        <dd>${project.language || t('Unknown')}</dd>
+        <dt><img src="/assets/images/icons/team.png" alt="" class="detail-icon">${t('TEAM SIZE')}:</dt>
+        <dd>${project.teamSize || t('Unknown')}</dd>
+        <dt><img src="/assets/images/icons/role.svg" alt="" class="detail-icon">${t('ROLE')}:</dt>
+        <dd>${project.role || t('Unknown')}</dd>
+        <dt><img src="/assets/images/icons/status.svg" alt="" class="detail-icon">${t('PLATFORM')}:</dt>
+        <dd>${project.platform || t('Unknown')}</dd>
     `;
 
     const techStack = document.getElementById('sidebar-tech');
     if (project.techIcons && project.techIcons.length > 0) {
         techStack.innerHTML = project.techIcons.map(icon => {
             const imgClass = (icon === 'unity.svg' || icon === 'github.png') ? 'class="invert-icon"' : '';
-            return `<div class="tech-icon-wrapper"><img src="assets/images/icons/${icon}" ${imgClass} alt="Tech Icon"></div>`;
+            return `<div class="tech-icon-wrapper"><img src="/assets/images/icons/${icon}" ${imgClass} alt="Tech Icon"></div>`;
         }).join('');
     } else {
         techStack.innerHTML = '<p>-</p>';
@@ -128,20 +132,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const linksList = document.getElementById('sidebar-links');
     let sidebarLinksHtml = '';
-    if (project.itchLink) sidebarLinksHtml += `<li><a href="${project.itchLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/itchio.png" alt=""> ${itchLabel(project)} <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
-    if (project.githubLink) sidebarLinksHtml += `<li><a href="${project.githubLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/github.png" alt=""> GitHub Repository <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
-    if (project.gddLink) sidebarLinksHtml += `<li><a href="${project.gddLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/file.png" alt=""> GDD Document <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
-    if (project.discordLink) sidebarLinksHtml += `<li><a href="${project.discordLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/chat.png" alt=""> Follow on Discord <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
-    if (project.pressKit) sidebarLinksHtml += `<li><a href="press-${project.slug}.html"><img src="assets/images/icons/folder.png" alt=""> Press Kit <img src="assets/images/icons/arrow-right.png" class="external-icon" alt=""></a></li>`;
+    if (project.itchLink) sidebarLinksHtml += `<li><a href="${project.itchLink}" target="_blank" rel="noopener noreferrer"><img src="/assets/images/icons/itchio.png" alt=""> ${itchLabel(project)} <img src="/assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.githubLink) sidebarLinksHtml += `<li><a href="${project.githubLink}" target="_blank" rel="noopener noreferrer"><img src="/assets/images/icons/github.png" alt=""> ${t('GitHub Repository')} <img src="/assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.gddLink) sidebarLinksHtml += `<li><a href="${project.gddLink}" target="_blank" rel="noopener noreferrer"><img src="/assets/images/icons/file.png" alt=""> ${t('GDD Document')} <img src="/assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.discordLink) sidebarLinksHtml += `<li><a href="${project.discordLink}" target="_blank" rel="noopener noreferrer"><img src="/assets/images/icons/chat.png" alt=""> ${t('Follow on Discord')} <img src="/assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.pressKit) sidebarLinksHtml += `<li><a href="press-${project.slug}.html"><img src="/assets/images/icons/folder.png" alt=""> ${t('Press Kit')} <img src="/assets/images/icons/arrow-right.png" class="external-icon" alt=""></a></li>`;
     linksList.innerHTML = sidebarLinksHtml;
 
     // 5. Fetch and inject dynamic content (About + Contributions)
     try {
-        const response = await fetch(`assets/content/projects/${project.slug}.html`);
-        if (!response.ok) {
-            throw new Error(`Failed to load content for ${project.slug}`);
-        }
-        const html = await response.text();
+        const html = await fetchContent(`projects/${project.slug}.html`);
         const content = document.getElementById('dynamic-content-placeholder');
         content.innerHTML = html;
         // What you do in the game comes before how it was made
@@ -160,6 +160,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     } catch (error) {
         console.error(error);
-        document.getElementById('dynamic-content-placeholder').innerHTML = '<p>Detailed content coming soon.</p>';
+        document.getElementById('dynamic-content-placeholder').innerHTML = `<p>${t('Detailed content coming soon.')}</p>`;
     }
 });

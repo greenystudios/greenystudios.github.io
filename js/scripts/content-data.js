@@ -73,5 +73,5 @@ export const posts = postsData.filter(visible).sort((a, b) => b.date.localeCompa
 export const epicYouthAds = epicYouthAdsData.filter(visible);
 export const logos = logosData.filter(visible);
 
-export const formatDate = date =>
-    new Date(`${date}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+export const formatDate = (date, locale = 'en-GB') =>
+    new Date(`${date}T00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });

@@ -1,3 +1,4 @@
+import { localize, t } from "./i18n.js";
 import { projects, projectUrl, statusLabel } from "./projects-data.js";
 
 const TYPE_LABELS = { GameJam: "Jam Project", Personal: "In-House Project" };
@@ -10,12 +11,12 @@ function cardHTML(p) {
             <a href="${projectUrl(p)}" class="card-link" draggable="false">
                 <img class="card-image" src="${p.banner}" alt="" draggable="false">
                 <div class="card-content">
-                    <div class="project-type-tag">${TYPE_LABELS[p.type] || `${p.type} Project`}</div>
+                    <div class="project-type-tag">${t(TYPE_LABELS[p.type] || `${p.type} Project`)}</div>
                     <h3>${p.title}</h3>
-                    <div class="card-facts">${[statusLabel(p), p.genre, p.platform].filter(Boolean).join(" · ")}</div>
+                    <div class="card-facts">${[t(statusLabel(p)), p.genre, p.platform].filter(Boolean).join(" · ")}</div>
                     <p>${p.blurb}</p>
                     <div class="tags">${p.tags.map(tag => `<span>${TAG_LABELS[tag] || tag}</span>`).join("")}</div>
-                    <div class="view-project-link">View project <span aria-hidden="true">→</span></div>
+                    <div class="view-project-link">${t("View project")} <span aria-hidden="true">→</span></div>
                 </div>
             </a>
             <div class="glass" aria-hidden="true"></div>
@@ -29,5 +30,5 @@ export function renderProjects() {
 
     // data-limit shows only the newest few, as on the homepage
     const shown = projects.slice(0, Number(container.dataset.limit) || undefined);
-    container.innerHTML = shown.map(cardHTML).join("");
+    container.innerHTML = localize(shown).map(cardHTML).join("");
 }

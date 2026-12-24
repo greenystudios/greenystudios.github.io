@@ -4,6 +4,8 @@
    ----------------------------------------------------------- */
 
 /* ---------- lazy snippet fetcher -------------------------------- */
+import { t } from './i18n.js';
+
 async function loadSnippet(container, file) {
     // Only load once
     if (container.dataset.loaded) return;
@@ -39,7 +41,7 @@ async function loadSnippet(container, file) {
         addLineNumbers(container.querySelector(".code-container"));
     }
     catch (err) {
-        container.textContent = "Could not load snippet 😞";
+        container.textContent = `${t('Could not load snippet')} 😞`;
         console.error(`Error loading snippet [${file}]:`, err);
     }
 }

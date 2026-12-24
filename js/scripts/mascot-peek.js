@@ -126,7 +126,7 @@ async function peek() {
         let media;
         if (useWebp) {
             // A fresh object URL restarts the animation; reusing the file URL would show its last frame.
-            const file = await fetch(`assets/mascot/${clip.name}.webp`);
+            const file = await fetch(`/assets/mascot/${clip.name}.webp`);
             if (!file.ok) throw new Error(`${clip.name}: ${file.status}`);
             run.url = URL.createObjectURL(await file.blob());
             media = new Image();
@@ -136,7 +136,7 @@ async function peek() {
             media = document.createElement('video');
             media.muted = media.playsInline = true;
             media.disablePictureInPicture = true;
-            media.src = `assets/mascot/${clip.name}.webm`;
+            media.src = `/assets/mascot/${clip.name}.webm`;
             media.addEventListener('ended', finish);
         }
         if (current !== run) { // hidden while loading
