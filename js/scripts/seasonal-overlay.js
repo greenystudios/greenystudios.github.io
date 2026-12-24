@@ -176,6 +176,20 @@ function pepernoot(ctx, { size: s }) {
     }
 }
 
+/** Tells per place whether the page is dark there. While the theme changes, a pool of light around the lantern is
+ *  still or already light, see css/components/handmade.css. */
+function darkness() {
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark-mode');
+    const lamp = document.getElementById('theme-toggle');
+    if (!lamp || !root.classList.contains(dark ? 'to-dark' : 'to-light')) return () => dark;
+    const pool = parseFloat(getComputedStyle(root, `::view-transition-${dark ? 'old' : 'new'}(root)`).getPropertyValue('--pool'));
+    if (Number.isNaN(pool)) return () => dark;
+    const box = lamp.getBoundingClientRect();
+    const [lampX, lampY] = [box.left + box.width / 2, box.top + box.height / 2];
+    return (x, y) => Math.hypot(x - lampX, y - lampY) > pool * 0.75; // the middle of its soft edge
+}
+
 /** Runs one season until the returned function is called. */
 function start(season) {
     const canvas = document.createElement('canvas');
@@ -235,6 +249,9 @@ function start(season) {
         }
     }
 
+    /** Where a particle is drawn, with its swing from side to side. */
+    const swayed = p => p.x + Math.sin(time * p.pace + p.phase) * p.kind.sway;
+
     function move(p, step, wind) {
         const edge = p.size * 2 + p.kind.sway;
         const goal = wind * p.carry;
@@ -250,14 +267,15 @@ function start(season) {
         else if (p.x < -edge) p.x = width + edge;
     }
 
-    function draw(p, dark) {
+    function draw(p, isDarkAt) {
         const { kind } = p;
         const swing = Math.sin(time * p.pace + p.phase);
         ctx.save();
-        ctx.translate(p.x + swing * kind.sway, p.y);
+        const x = swayed(p);
+        ctx.translate(x, p.y);
         ctx.rotate(kind.tilt ? swing * kind.tilt : kind.spin ? p.phase + time * p.spin : 0);
         ctx.globalAlpha = kind.alpha ?? 0.8;
-        ctx.fillStyle = p.color ?? (dark ? '#FFFFFF' : '#A3BDD6'); // white snow is invisible on a light page
+        ctx.fillStyle = p.color ?? (isDarkAt(x, p.y) ? '#FFFFFF' : '#A3BDD6'); // white snow is invisible on a light page
         kind.draw(ctx, p, time);
         ctx.restore();
     }
@@ -301,11 +319,12 @@ function start(season) {
         time += step;
         const wind = scrollWind(now);
         const dark = document.documentElement.classList.contains('dark-mode');
+        const isDarkAt = darkness();
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         ctx.clearRect(0, 0, width, height);
         for (const p of particles) {
             move(p, step, wind);
-            draw(p, dark);
+            draw(p, isDarkAt);
         }
         if (season.fireworks) fireworks(step, wind);
         frame = requestAnimationFrame(tick);

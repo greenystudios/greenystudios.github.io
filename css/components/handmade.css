@@ -80,9 +80,30 @@ a, button { cursor: url('../../assets/images/ink/cursor-link.svg') 4 3, pointer;
 body::before, .dark-mode body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
 body::before { background: url('../../assets/images/ink/grain.svg') 0 0 / calc(var(--grain-size) * 256px); opacity: var(--grain-strength); }
 .dark-mode body::after { background: radial-gradient(circle at var(--lamp-x, 90%) var(--lamp-y, 38px), color-mix(in srgb, var(--lamp) 17%, transparent), color-mix(in srgb, var(--lamp) 5%, transparent) 38%, transparent 68%); }
-/* Once, right after switching the lamp on */
-.lamp-lit body::after { animation: lamp .7s linear; }
-@keyframes lamp { 0% { opacity: 0; } 14% { opacity: 1; } 24% { opacity: .25; } 42% { opacity: .9; } 54% { opacity: .55; } 100% { opacity: 1; } }
+
+/* Switching between light and dark, started by js/scripts/mode-toggle.js. The light page lies on top as a pool of light
+   around the lantern: it shrinks when night falls and grows when the day comes back. The dark page is below it. */
+@property --pool { syntax: '<length>'; inherits: false; initial-value: 0px; }   /* radius of the light */
+::view-transition { pointer-events: none; }
+:is(.to-dark, .to-light)::view-transition-old(root), :is(.to-dark, .to-light)::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.to-dark::view-transition-old(root), .to-light::view-transition-new(root) {
+    z-index: 1;
+    -webkit-mask: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 calc(var(--pool) * .5), transparent var(--pool));
+    mask: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 calc(var(--pool) * .5), transparent var(--pool));
+}
+.to-dark::view-transition-old(root) { animation: pool-close .9s cubic-bezier(.2, .6, .35, 1) both; }
+.to-light::view-transition-new(root) { animation: pool-open 1s cubic-bezier(.6, 0, .75, .4) both; }
+@keyframes pool-close { from { --pool: calc((100vw + 100vh) * 2.05); } to { --pool: 0px; } }
+@keyframes pool-open { from { --pool: 0px; } to { --pool: calc((100vw + 100vh) * 2.05); } }
+/* What falls in a season keeps moving above both pages, or it would stand still in the picture of the old one.
+   Not over the menu bar, and not over the opened menu. See js/scripts/seasonal-overlay.js. */
+:is(.to-dark, .to-light):not(:has(.overlay.active)) .seasonal-overlay { view-transition-name: season; }
+::view-transition-group(season) { animation: none; clip-path: inset(var(--nav-height) 0 0); }
+::view-transition-new(season) { animation: none; }
+::view-transition-old(season) { display: none; }
+/* The page itself changes at once below the mask, only the lantern fades */
+:is(.to-dark, .to-light) :not(.lantern, .lantern *), :is(.to-dark, .to-light) :not(.lantern, .lantern *)::before, :is(.to-dark, .to-light) :not(.lantern, .lantern *)::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; } }
 
 /* Someone is offering you something. ::after is him, ::before the gold in his hands: the same box, a bit later. */
 .cta::before, .cta::after {

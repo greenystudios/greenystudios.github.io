@@ -53,7 +53,14 @@ nav.site-nav {
 }
 .lantern { position: absolute; top: 100%; left: var(--lamp-x); width: var(--lantern-width); height: 0; margin-left: calc(var(--lantern-width) / -2); pointer-events: none; }
 .lantern::before { content: ''; position: absolute; top: 0; left: 50%; width: 22px; height: 5px; border-radius: 0 0 6px 6px; background: var(--text-color); transform: translateX(-50%); }
-.lantern-chain { position: absolute; top: 0; left: 50%; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--text-color); stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 .7px var(--surface)) drop-shadow(0 0 .7px var(--surface)); }   /* the edge keeps it visible on pictures */
+.lantern-chain { position: absolute; top: 0; left: 50%; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--text-color); stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 .7px var(--surface)) drop-shadow(0 0 .7px var(--surface)); transition: stroke .6s ease; }   /* the edge keeps it visible on pictures */
+
+/* While the page changes, the lantern hangs above it and keeps moving, see handmade.css.
+   Its two parts have their own name: .lantern itself has no height, and would be invisible. */
+:is(.to-dark, .to-light) .lantern-chain { view-transition-name: lantern-chain; }
+:is(.to-dark, .to-light) #theme-toggle { view-transition-name: lantern; }
+::view-transition-group(lantern-chain), ::view-transition-group(lantern), ::view-transition-new(lantern-chain), ::view-transition-new(lantern) { animation: none; }
+::view-transition-old(lantern-chain), ::view-transition-old(lantern) { display: none; }
 
 #theme-toggle {
     --light: var(--lamp, #F2B866);   /* --lamp only exists in dark mode, the flame is there a bit earlier */
@@ -72,6 +79,7 @@ nav.site-nav {
     -webkit-user-select: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    transition: color .6s ease;
 }
 #theme-toggle.is-dragged { cursor: grabbing; }
 #theme-toggle::before {   /* the glow that swings along */
@@ -88,7 +96,7 @@ nav.site-nav {
     pointer-events: none;
 }
 #theme-toggle svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-#theme-toggle .metal { fill: var(--surface); }
+#theme-toggle .metal { fill: var(--surface); transition: fill .6s ease; }
 #theme-toggle .glass { fill: color-mix(in srgb, var(--surface) 72%, transparent); transition: fill .3s ease; }
 #theme-toggle .shine { opacity: .35; }
 #theme-toggle .flame { fill: var(--light); stroke: none; opacity: 0; transform-origin: 32px 56px; }
