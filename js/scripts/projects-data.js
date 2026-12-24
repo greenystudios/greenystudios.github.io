@@ -271,4 +271,6 @@ export const projects = projectsData.filter(p => !p.hidden).sort((a, b) => b.dat
 
 export const featuredProject = projects.find(p => p.featured);
 export const projectUrl = p => `${p.slug}.html`;
+/** The colour with this use ("button" or "text"), if the project has one. */
+export const projectColor = (p, use) => p.colors?.find(color => color.use === use)?.hex;
 export const statusLabel = p => p.status === 'Ongoing' ? 'In development' : p.status;

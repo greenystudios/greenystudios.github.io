@@ -14,11 +14,11 @@ a, button { cursor: url('../../assets/images/ink/cursor-link.svg') 4 3, pointer;
 .bubble { border-radius: 19px 15px 20px 14px / 15px 20px 14px 18px; }
 .card-tilt, .card-link, .post-link, .channel, .ad, .cta, .split img, .key-features li, .join-box, .project-sidebar,
 .press-copy, .press-asset, .press-kits a, .press-color, .trailer-link { border-radius: var(--radius-hand); }
-.card-image { border-radius: 20px 15px 0 0 / 15px 21px 0 0; }
-.tag, .project-type-tag, .post-label { border-radius: 9px 7px 10px 6px / 7px 10px 6px 9px; }
+.card-art { border-radius: 20px 15px 0 0 / 15px 21px 0 0; }
+.tag, .project-type-tag, .card-status, .post-label { border-radius: 9px 7px 10px 6px / 7px 10px 6px 9px; }
 
 /* Handwriting: only for short texts */
-.bubble, .project-type-tag, .post-label { font-family: var(--font-hand); }
+.bubble, .project-type-tag, .card-status, .post-label { font-family: var(--font-hand); }
 
 /* Ink lines */
 .hero h1 [class^="text-"] { position: relative; display: inline-block; }
