@@ -1,6 +1,13 @@
 /* The hand-made layer: ink lines, uneven corners, paper grain and lamplight. Loaded after all other styles.
    The drawings are in assets/images/ink. To use a scan instead, replace the file: only its shape counts (black on
-   transparent), the colour comes from here. Only floor.svg and grain.svg keep their own colours. */
+   transparent), the colour comes from here. Only floor.svg, grain.svg and the cursors keep their own colours. */
+
+/* Cursor: an arrow cut from paper, green on what you can click. 4 3 is its tip.
+   :where() lets the zoom and grab cursors of other files win in dark mode too. */
+html { cursor: url('../../assets/images/ink/cursor.svg') 4 3, auto; }
+a, button { cursor: url('../../assets/images/ink/cursor-link.svg') 4 3, pointer; }
+.dark-mode { cursor: url('../../assets/images/ink/cursor-dark.svg') 4 3, auto; }
+:where(.dark-mode) :is(a, button) { cursor: url('../../assets/images/ink/cursor-link-dark.svg') 4 3, pointer; }
 
 /* Uneven corners */
 .btn, .header-buttons a { border-radius: 13px 10px 14px 9px / 10px 14px 9px 13px; }

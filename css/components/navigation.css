@@ -65,7 +65,6 @@ nav.site-nav {
     border: 0;
     background: none;
     color: var(--text-color);
-    cursor: pointer;
     pointer-events: auto;
     touch-action: none;
     transform: translateY(var(--chain-length));
