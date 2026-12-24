@@ -1,7 +1,7 @@
 // Browse the site with a controller.
 //   D-pad / left stick  move the highlight      A  select
 //   Right stick         scroll                  B  close what is open, or go back
-//   LB / RB             previous / next main page
+//   LB / RB             previous / next main page, or image while one is enlarged
 // The highlight is ordinary keyboard focus, so everything clickable works without extra code.
 
 const SELECT = 0, BACK = 1, PREV_PAGE = 4, NEXT_PAGE = 5;
@@ -220,7 +220,9 @@ function back() {
 }
 
 function switchPage(step) {
-    if (openLayer()) return;
+    const layer = openLayer();
+    if (layer?.type === 'image') return window.stepOverlay(step);
+    if (layer) return;
     const links = [...document.querySelectorAll('.desktop-nav a')];
     if (!links.length) return;
     const page = root.dataset.project ? 'project' : pageName(location.pathname);

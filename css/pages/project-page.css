@@ -100,13 +100,26 @@
 #image-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(var(--night), .88); }
 .overlay-content { position: relative; max-width: 92vw; max-height: 90vh; }
 #overlay-image { position: relative; display: block; max-width: 92vw; max-height: 90vh; border-radius: 14px; }
-.close-button { position: fixed; top: 20px; right: 24px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 1.7rem; line-height: 1; }
+.close-button, .overlay-arrow { position: fixed; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-color); border-radius: 50%; background: var(--surface); color: var(--text-color); font-size: 0; }
+/* Drawn instead of typed: the characters don't sit in the middle of their line */
+.close-button::before, .overlay-arrow::before { content: ''; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.close-button { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.overlay-arrow.previous { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+.overlay-arrow.next { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 5l7 7-7 7'/%3E%3C/svg%3E"); }
+.close-button:hover, .overlay-arrow:hover { background: var(--tag-color); }
+.close-button { top: 20px; right: 24px; }
+.overlay-arrow { top: calc(50% - 22px); box-shadow: var(--shadow); }
+.overlay-arrow.previous { left: 24px; }
+.overlay-arrow.next { right: 24px; }
+.overlay-arrow[hidden] { display: none; }
 
 /* Below the lantern, which hangs over the content here */
 @media (min-width: 901px) and (max-width: 1399px) and (min-height: 760px) {
     .project-sidebar { top: calc(var(--nav-height) + var(--chain-length) + var(--lantern-height) + 20px); }
 }
 @media (max-width: 900px) {
+    .overlay-arrow.previous { left: 10px; }
+    .overlay-arrow.next { right: 10px; }
     .header-main { flex-direction: column; align-items: stretch; gap: 32px; }
     .header-trailer { flex: none; width: 100%; }
     .project-layout { grid-template-columns: minmax(0, 1fr); }
