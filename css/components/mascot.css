@@ -1,0 +1,29 @@
+/* Greeny's surprise visits: see js/scripts/mascot-peek.js */
+.peek { position: absolute; width: var(--peek-size); height: var(--peek-size); pointer-events: none; z-index: 5; }
+.peek > * { display: block; width: 100%; height: 100%; }
+.peek-fixed { position: fixed; z-index: 80; }
+.peek-flip > * { transform: scaleX(-1); }
+[data-peek] { position: relative; }
+
+.bubble {
+    position: relative;
+    width: fit-content;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text-color);
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: var(--shadow);
+}
+.bubble::after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    bottom: -7px;
+    width: 16px;
+    height: 16px;
+    border-radius: 0 0 4px;
+    background: inherit;
+    transform: rotate(45deg);
+}

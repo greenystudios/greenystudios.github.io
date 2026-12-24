@@ -1,6 +1,9 @@
 import { projects } from './projects-data.js';
 import { initExpandables } from './expandable-section.js';
 
+// Not every project has its own itch page; those link to the studio profile.
+const itchLabel = p => /itch\.io\/.+/.test(p.itchLink) ? 'Play on itch.io' : 'Our itch.io page';
+
 document.addEventListener('DOMContentLoaded', async () => {
     // 1. Get the project ID from the URL
     const urlParams = new URLSearchParams(window.location.search);
@@ -20,12 +23,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // 3. Populate Header
-    document.title = `Jibbe Wieman | ${project.title}`;
+    document.title = `${project.title} | Greeny Studios`;
     
     const header = document.getElementById('project-header');
     header.style.backgroundImage = `url('${project.banner}')`;
 
-    document.getElementById('header-type').textContent = (project.type + " Project").toUpperCase();
+    document.getElementById('header-type').textContent = (project.type === 'GameJam' ? 'Jam' : project.type === 'Personal' ? 'In-House' : project.type).toUpperCase() + ' PROJECT';
     document.getElementById('header-title').textContent = project.title;
     document.getElementById('header-genre').textContent = project.genre || '';
     document.getElementById('header-blurb').textContent = project.blurb;
@@ -42,13 +45,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     const buttonsContainer = document.getElementById('header-buttons');
     let buttonsHtml = '';
     if (project.itchLink) {
-        buttonsHtml += `<a href="${project.itchLink}" target="_blank" class="btn-demo">View Game Demo <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
+        buttonsHtml += `<a href="${project.itchLink}" target="_blank" rel="noopener noreferrer" class="btn-demo">${itchLabel(project)} <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     if (project.githubLink) {
-        buttonsHtml += `<a href="${project.githubLink}" target="_blank" class="btn-source"><img src="assets/images/icons/github.png" alt=""> Source Code</a>`;
+        buttonsHtml += `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="assets/images/icons/github.png" alt=""> Source Code</a>`;
     }
     if (project.gddLink) {
-        buttonsHtml += `<a href="${project.gddLink}" target="_blank" class="btn-source"><img src="assets/images/icons/file.png" alt=""> View GDD</a>`;
+        buttonsHtml += `<a href="${project.gddLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="assets/images/icons/file.png" alt=""> View GDD</a>`;
+    }
+    if (project.discordLink) {
+        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="btn-demo">Follow on Discord <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     buttonsContainer.innerHTML = buttonsHtml;
 
@@ -65,16 +71,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
     }
 
+    else {
+        trailerContainer.remove();
+    }
+
     // 4. Populate Sidebar
     const detailsList = document.getElementById('sidebar-details');
     detailsList.innerHTML = `
         <dt><img src="assets/images/icons/status.svg" alt="" class="detail-icon">STATUS:</dt>
         <dd>${project.status || 'Unknown'}</dd>
         <dt><img src="assets/images/icons/type.svg" alt="" class="detail-icon">TYPE:</dt>
-        <dd>${project.type || 'Unknown'}</dd>
+        <dd>${project.type === 'Personal' ? 'In-House' : project.type || 'Unknown'}</dd>
         <dt><img src="assets/images/icons/duration.svg" alt="" class="detail-icon">DURATION:</dt>
         <dd>${project.duration || 'Unknown'}</dd>
-        <dt><img src="assets/images/icons/tool.png" alt="" class="detail-icon">ENGINE:</dt>
+        <dt><img src="assets/images/icons/tool.png" alt="" class="detail-icon">${(project.engineLabel || 'Engine').toUpperCase()}:</dt>
         <dd>${project.engine || 'Unknown'}</dd>
         <dt><img src="assets/images/icons/languages.svg" alt="" class="detail-icon">LANGUAGE:</dt>
         <dd>${project.language || 'Unknown'}</dd>
@@ -98,9 +108,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const linksList = document.getElementById('sidebar-links');
     let sidebarLinksHtml = '';
-    if (project.itchLink) sidebarLinksHtml += `<li><a href="${project.itchLink}" target="_blank"><img src="assets/images/icons/itchio.png" alt=""> Game Demo <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
-    if (project.githubLink) sidebarLinksHtml += `<li><a href="${project.githubLink}" target="_blank"><img src="assets/images/icons/github.png" alt=""> GitHub Repository <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
-    if (project.gddLink) sidebarLinksHtml += `<li><a href="${project.gddLink}" target="_blank"><img src="assets/images/icons/file.png" alt=""> GDD Document <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.itchLink) sidebarLinksHtml += `<li><a href="${project.itchLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/itchio.png" alt=""> ${itchLabel(project)} <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.githubLink) sidebarLinksHtml += `<li><a href="${project.githubLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/github.png" alt=""> GitHub Repository <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.gddLink) sidebarLinksHtml += `<li><a href="${project.gddLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/file.png" alt=""> GDD Document <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.discordLink) sidebarLinksHtml += `<li><a href="${project.discordLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/chat.png" alt=""> Follow on Discord <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
     linksList.innerHTML = sidebarLinksHtml;
 
     // 5. Fetch and inject dynamic content (About + Contributions)

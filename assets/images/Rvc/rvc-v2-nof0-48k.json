@@ -1,0 +1,3719 @@
+{
+"name": "rvc-v2-nof0-48k",
+"version": "v2",
+"f0": 0,
+"sampleRate": 48000,
+"frames": 98,
+"config": [
+1025,
+36,
+192,
+192,
+768,
+2,
+6,
+3,
+0,
+"1",
+[
+3,
+7,
+11
+],
+[
+[
+1,
+3,
+5
+],
+[
+1,
+3,
+5
+],
+[
+1,
+3,
+5
+]
+],
+[
+12,
+10,
+2,
+2
+],
+512,
+[
+24,
+20,
+4,
+4
+],
+256,
+48000
+],
+"params": [
+{
+"name": "net.dec.conv_pre.weight",
+"key": "dec.conv_pre.weight",
+"shape": [
+512,
+192,
+7
+]
+},
+{
+"name": "net.dec.conv_pre.bias",
+"key": "dec.conv_pre.bias",
+"shape": [
+512
+]
+},
+{
+"name": "net.dec.ups.0.bias",
+"key": "dec.ups.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.ups.0.weight_g",
+"key": "dec.ups.0.weight_g",
+"shape": [
+512,
+1,
+1
+]
+},
+{
+"name": "net.dec.ups.0.weight_v",
+"key": "dec.ups.0.weight_v",
+"shape": [
+512,
+256,
+24
+]
+},
+{
+"name": "net.dec.ups.1.bias",
+"key": "dec.ups.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.ups.1.weight_g",
+"key": "dec.ups.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.ups.1.weight_v",
+"key": "dec.ups.1.weight_v",
+"shape": [
+256,
+128,
+20
+]
+},
+{
+"name": "net.dec.ups.2.bias",
+"key": "dec.ups.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.ups.2.weight_g",
+"key": "dec.ups.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.ups.2.weight_v",
+"key": "dec.ups.2.weight_v",
+"shape": [
+128,
+64,
+4
+]
+},
+{
+"name": "net.dec.ups.3.bias",
+"key": "dec.ups.3.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.ups.3.weight_g",
+"key": "dec.ups.3.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.ups.3.weight_v",
+"key": "dec.ups.3.weight_v",
+"shape": [
+64,
+32,
+4
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.0.bias",
+"key": "dec.resblocks.0.convs1.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.0.weight_g",
+"key": "dec.resblocks.0.convs1.0.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.0.weight_v",
+"key": "dec.resblocks.0.convs1.0.weight_v",
+"shape": [
+256,
+256,
+3
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.1.bias",
+"key": "dec.resblocks.0.convs1.1.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.1.weight_g",
+"key": "dec.resblocks.0.convs1.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.1.weight_v",
+"key": "dec.resblocks.0.convs1.1.weight_v",
+"shape": [
+256,
+256,
+3
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.2.bias",
+"key": "dec.resblocks.0.convs1.2.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.2.weight_g",
+"key": "dec.resblocks.0.convs1.2.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.0.convs1.2.weight_v",
+"key": "dec.resblocks.0.convs1.2.weight_v",
+"shape": [
+256,
+256,
+3
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.0.bias",
+"key": "dec.resblocks.0.convs2.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.0.weight_g",
+"key": "dec.resblocks.0.convs2.0.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.0.weight_v",
+"key": "dec.resblocks.0.convs2.0.weight_v",
+"shape": [
+256,
+256,
+3
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.1.bias",
+"key": "dec.resblocks.0.convs2.1.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.1.weight_g",
+"key": "dec.resblocks.0.convs2.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.1.weight_v",
+"key": "dec.resblocks.0.convs2.1.weight_v",
+"shape": [
+256,
+256,
+3
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.2.bias",
+"key": "dec.resblocks.0.convs2.2.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.2.weight_g",
+"key": "dec.resblocks.0.convs2.2.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.0.convs2.2.weight_v",
+"key": "dec.resblocks.0.convs2.2.weight_v",
+"shape": [
+256,
+256,
+3
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.0.bias",
+"key": "dec.resblocks.1.convs1.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.0.weight_g",
+"key": "dec.resblocks.1.convs1.0.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.0.weight_v",
+"key": "dec.resblocks.1.convs1.0.weight_v",
+"shape": [
+256,
+256,
+7
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.1.bias",
+"key": "dec.resblocks.1.convs1.1.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.1.weight_g",
+"key": "dec.resblocks.1.convs1.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.1.weight_v",
+"key": "dec.resblocks.1.convs1.1.weight_v",
+"shape": [
+256,
+256,
+7
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.2.bias",
+"key": "dec.resblocks.1.convs1.2.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.2.weight_g",
+"key": "dec.resblocks.1.convs1.2.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.1.convs1.2.weight_v",
+"key": "dec.resblocks.1.convs1.2.weight_v",
+"shape": [
+256,
+256,
+7
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.0.bias",
+"key": "dec.resblocks.1.convs2.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.0.weight_g",
+"key": "dec.resblocks.1.convs2.0.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.0.weight_v",
+"key": "dec.resblocks.1.convs2.0.weight_v",
+"shape": [
+256,
+256,
+7
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.1.bias",
+"key": "dec.resblocks.1.convs2.1.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.1.weight_g",
+"key": "dec.resblocks.1.convs2.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.1.weight_v",
+"key": "dec.resblocks.1.convs2.1.weight_v",
+"shape": [
+256,
+256,
+7
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.2.bias",
+"key": "dec.resblocks.1.convs2.2.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.2.weight_g",
+"key": "dec.resblocks.1.convs2.2.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.1.convs2.2.weight_v",
+"key": "dec.resblocks.1.convs2.2.weight_v",
+"shape": [
+256,
+256,
+7
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.0.bias",
+"key": "dec.resblocks.2.convs1.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.0.weight_g",
+"key": "dec.resblocks.2.convs1.0.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.0.weight_v",
+"key": "dec.resblocks.2.convs1.0.weight_v",
+"shape": [
+256,
+256,
+11
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.1.bias",
+"key": "dec.resblocks.2.convs1.1.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.1.weight_g",
+"key": "dec.resblocks.2.convs1.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.1.weight_v",
+"key": "dec.resblocks.2.convs1.1.weight_v",
+"shape": [
+256,
+256,
+11
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.2.bias",
+"key": "dec.resblocks.2.convs1.2.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.2.weight_g",
+"key": "dec.resblocks.2.convs1.2.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.2.convs1.2.weight_v",
+"key": "dec.resblocks.2.convs1.2.weight_v",
+"shape": [
+256,
+256,
+11
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.0.bias",
+"key": "dec.resblocks.2.convs2.0.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.0.weight_g",
+"key": "dec.resblocks.2.convs2.0.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.0.weight_v",
+"key": "dec.resblocks.2.convs2.0.weight_v",
+"shape": [
+256,
+256,
+11
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.1.bias",
+"key": "dec.resblocks.2.convs2.1.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.1.weight_g",
+"key": "dec.resblocks.2.convs2.1.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.1.weight_v",
+"key": "dec.resblocks.2.convs2.1.weight_v",
+"shape": [
+256,
+256,
+11
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.2.bias",
+"key": "dec.resblocks.2.convs2.2.bias",
+"shape": [
+256
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.2.weight_g",
+"key": "dec.resblocks.2.convs2.2.weight_g",
+"shape": [
+256,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.2.convs2.2.weight_v",
+"key": "dec.resblocks.2.convs2.2.weight_v",
+"shape": [
+256,
+256,
+11
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.0.bias",
+"key": "dec.resblocks.3.convs1.0.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.0.weight_g",
+"key": "dec.resblocks.3.convs1.0.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.0.weight_v",
+"key": "dec.resblocks.3.convs1.0.weight_v",
+"shape": [
+128,
+128,
+3
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.1.bias",
+"key": "dec.resblocks.3.convs1.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.1.weight_g",
+"key": "dec.resblocks.3.convs1.1.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.1.weight_v",
+"key": "dec.resblocks.3.convs1.1.weight_v",
+"shape": [
+128,
+128,
+3
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.2.bias",
+"key": "dec.resblocks.3.convs1.2.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.2.weight_g",
+"key": "dec.resblocks.3.convs1.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.3.convs1.2.weight_v",
+"key": "dec.resblocks.3.convs1.2.weight_v",
+"shape": [
+128,
+128,
+3
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.0.bias",
+"key": "dec.resblocks.3.convs2.0.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.0.weight_g",
+"key": "dec.resblocks.3.convs2.0.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.0.weight_v",
+"key": "dec.resblocks.3.convs2.0.weight_v",
+"shape": [
+128,
+128,
+3
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.1.bias",
+"key": "dec.resblocks.3.convs2.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.1.weight_g",
+"key": "dec.resblocks.3.convs2.1.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.1.weight_v",
+"key": "dec.resblocks.3.convs2.1.weight_v",
+"shape": [
+128,
+128,
+3
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.2.bias",
+"key": "dec.resblocks.3.convs2.2.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.2.weight_g",
+"key": "dec.resblocks.3.convs2.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.3.convs2.2.weight_v",
+"key": "dec.resblocks.3.convs2.2.weight_v",
+"shape": [
+128,
+128,
+3
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.0.bias",
+"key": "dec.resblocks.4.convs1.0.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.0.weight_g",
+"key": "dec.resblocks.4.convs1.0.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.0.weight_v",
+"key": "dec.resblocks.4.convs1.0.weight_v",
+"shape": [
+128,
+128,
+7
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.1.bias",
+"key": "dec.resblocks.4.convs1.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.1.weight_g",
+"key": "dec.resblocks.4.convs1.1.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.1.weight_v",
+"key": "dec.resblocks.4.convs1.1.weight_v",
+"shape": [
+128,
+128,
+7
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.2.bias",
+"key": "dec.resblocks.4.convs1.2.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.2.weight_g",
+"key": "dec.resblocks.4.convs1.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.4.convs1.2.weight_v",
+"key": "dec.resblocks.4.convs1.2.weight_v",
+"shape": [
+128,
+128,
+7
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.0.bias",
+"key": "dec.resblocks.4.convs2.0.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.0.weight_g",
+"key": "dec.resblocks.4.convs2.0.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.0.weight_v",
+"key": "dec.resblocks.4.convs2.0.weight_v",
+"shape": [
+128,
+128,
+7
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.1.bias",
+"key": "dec.resblocks.4.convs2.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.1.weight_g",
+"key": "dec.resblocks.4.convs2.1.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.1.weight_v",
+"key": "dec.resblocks.4.convs2.1.weight_v",
+"shape": [
+128,
+128,
+7
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.2.bias",
+"key": "dec.resblocks.4.convs2.2.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.2.weight_g",
+"key": "dec.resblocks.4.convs2.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.4.convs2.2.weight_v",
+"key": "dec.resblocks.4.convs2.2.weight_v",
+"shape": [
+128,
+128,
+7
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.0.bias",
+"key": "dec.resblocks.5.convs1.0.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.0.weight_g",
+"key": "dec.resblocks.5.convs1.0.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.0.weight_v",
+"key": "dec.resblocks.5.convs1.0.weight_v",
+"shape": [
+128,
+128,
+11
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.1.bias",
+"key": "dec.resblocks.5.convs1.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.1.weight_g",
+"key": "dec.resblocks.5.convs1.1.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.1.weight_v",
+"key": "dec.resblocks.5.convs1.1.weight_v",
+"shape": [
+128,
+128,
+11
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.2.bias",
+"key": "dec.resblocks.5.convs1.2.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.2.weight_g",
+"key": "dec.resblocks.5.convs1.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.5.convs1.2.weight_v",
+"key": "dec.resblocks.5.convs1.2.weight_v",
+"shape": [
+128,
+128,
+11
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.0.bias",
+"key": "dec.resblocks.5.convs2.0.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.0.weight_g",
+"key": "dec.resblocks.5.convs2.0.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.0.weight_v",
+"key": "dec.resblocks.5.convs2.0.weight_v",
+"shape": [
+128,
+128,
+11
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.1.bias",
+"key": "dec.resblocks.5.convs2.1.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.1.weight_g",
+"key": "dec.resblocks.5.convs2.1.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.1.weight_v",
+"key": "dec.resblocks.5.convs2.1.weight_v",
+"shape": [
+128,
+128,
+11
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.2.bias",
+"key": "dec.resblocks.5.convs2.2.bias",
+"shape": [
+128
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.2.weight_g",
+"key": "dec.resblocks.5.convs2.2.weight_g",
+"shape": [
+128,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.5.convs2.2.weight_v",
+"key": "dec.resblocks.5.convs2.2.weight_v",
+"shape": [
+128,
+128,
+11
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.0.bias",
+"key": "dec.resblocks.6.convs1.0.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.0.weight_g",
+"key": "dec.resblocks.6.convs1.0.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.0.weight_v",
+"key": "dec.resblocks.6.convs1.0.weight_v",
+"shape": [
+64,
+64,
+3
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.1.bias",
+"key": "dec.resblocks.6.convs1.1.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.1.weight_g",
+"key": "dec.resblocks.6.convs1.1.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.1.weight_v",
+"key": "dec.resblocks.6.convs1.1.weight_v",
+"shape": [
+64,
+64,
+3
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.2.bias",
+"key": "dec.resblocks.6.convs1.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.2.weight_g",
+"key": "dec.resblocks.6.convs1.2.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.6.convs1.2.weight_v",
+"key": "dec.resblocks.6.convs1.2.weight_v",
+"shape": [
+64,
+64,
+3
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.0.bias",
+"key": "dec.resblocks.6.convs2.0.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.0.weight_g",
+"key": "dec.resblocks.6.convs2.0.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.0.weight_v",
+"key": "dec.resblocks.6.convs2.0.weight_v",
+"shape": [
+64,
+64,
+3
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.1.bias",
+"key": "dec.resblocks.6.convs2.1.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.1.weight_g",
+"key": "dec.resblocks.6.convs2.1.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.1.weight_v",
+"key": "dec.resblocks.6.convs2.1.weight_v",
+"shape": [
+64,
+64,
+3
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.2.bias",
+"key": "dec.resblocks.6.convs2.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.2.weight_g",
+"key": "dec.resblocks.6.convs2.2.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.6.convs2.2.weight_v",
+"key": "dec.resblocks.6.convs2.2.weight_v",
+"shape": [
+64,
+64,
+3
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.0.bias",
+"key": "dec.resblocks.7.convs1.0.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.0.weight_g",
+"key": "dec.resblocks.7.convs1.0.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.0.weight_v",
+"key": "dec.resblocks.7.convs1.0.weight_v",
+"shape": [
+64,
+64,
+7
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.1.bias",
+"key": "dec.resblocks.7.convs1.1.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.1.weight_g",
+"key": "dec.resblocks.7.convs1.1.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.1.weight_v",
+"key": "dec.resblocks.7.convs1.1.weight_v",
+"shape": [
+64,
+64,
+7
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.2.bias",
+"key": "dec.resblocks.7.convs1.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.2.weight_g",
+"key": "dec.resblocks.7.convs1.2.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.7.convs1.2.weight_v",
+"key": "dec.resblocks.7.convs1.2.weight_v",
+"shape": [
+64,
+64,
+7
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.0.bias",
+"key": "dec.resblocks.7.convs2.0.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.0.weight_g",
+"key": "dec.resblocks.7.convs2.0.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.0.weight_v",
+"key": "dec.resblocks.7.convs2.0.weight_v",
+"shape": [
+64,
+64,
+7
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.1.bias",
+"key": "dec.resblocks.7.convs2.1.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.1.weight_g",
+"key": "dec.resblocks.7.convs2.1.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.1.weight_v",
+"key": "dec.resblocks.7.convs2.1.weight_v",
+"shape": [
+64,
+64,
+7
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.2.bias",
+"key": "dec.resblocks.7.convs2.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.2.weight_g",
+"key": "dec.resblocks.7.convs2.2.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.7.convs2.2.weight_v",
+"key": "dec.resblocks.7.convs2.2.weight_v",
+"shape": [
+64,
+64,
+7
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.0.bias",
+"key": "dec.resblocks.8.convs1.0.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.0.weight_g",
+"key": "dec.resblocks.8.convs1.0.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.0.weight_v",
+"key": "dec.resblocks.8.convs1.0.weight_v",
+"shape": [
+64,
+64,
+11
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.1.bias",
+"key": "dec.resblocks.8.convs1.1.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.1.weight_g",
+"key": "dec.resblocks.8.convs1.1.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.1.weight_v",
+"key": "dec.resblocks.8.convs1.1.weight_v",
+"shape": [
+64,
+64,
+11
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.2.bias",
+"key": "dec.resblocks.8.convs1.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.2.weight_g",
+"key": "dec.resblocks.8.convs1.2.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.8.convs1.2.weight_v",
+"key": "dec.resblocks.8.convs1.2.weight_v",
+"shape": [
+64,
+64,
+11
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.0.bias",
+"key": "dec.resblocks.8.convs2.0.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.0.weight_g",
+"key": "dec.resblocks.8.convs2.0.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.0.weight_v",
+"key": "dec.resblocks.8.convs2.0.weight_v",
+"shape": [
+64,
+64,
+11
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.1.bias",
+"key": "dec.resblocks.8.convs2.1.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.1.weight_g",
+"key": "dec.resblocks.8.convs2.1.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.1.weight_v",
+"key": "dec.resblocks.8.convs2.1.weight_v",
+"shape": [
+64,
+64,
+11
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.2.bias",
+"key": "dec.resblocks.8.convs2.2.bias",
+"shape": [
+64
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.2.weight_g",
+"key": "dec.resblocks.8.convs2.2.weight_g",
+"shape": [
+64,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.8.convs2.2.weight_v",
+"key": "dec.resblocks.8.convs2.2.weight_v",
+"shape": [
+64,
+64,
+11
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.0.bias",
+"key": "dec.resblocks.9.convs1.0.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.0.weight_g",
+"key": "dec.resblocks.9.convs1.0.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.0.weight_v",
+"key": "dec.resblocks.9.convs1.0.weight_v",
+"shape": [
+32,
+32,
+3
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.1.bias",
+"key": "dec.resblocks.9.convs1.1.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.1.weight_g",
+"key": "dec.resblocks.9.convs1.1.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.1.weight_v",
+"key": "dec.resblocks.9.convs1.1.weight_v",
+"shape": [
+32,
+32,
+3
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.2.bias",
+"key": "dec.resblocks.9.convs1.2.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.2.weight_g",
+"key": "dec.resblocks.9.convs1.2.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.9.convs1.2.weight_v",
+"key": "dec.resblocks.9.convs1.2.weight_v",
+"shape": [
+32,
+32,
+3
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.0.bias",
+"key": "dec.resblocks.9.convs2.0.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.0.weight_g",
+"key": "dec.resblocks.9.convs2.0.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.0.weight_v",
+"key": "dec.resblocks.9.convs2.0.weight_v",
+"shape": [
+32,
+32,
+3
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.1.bias",
+"key": "dec.resblocks.9.convs2.1.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.1.weight_g",
+"key": "dec.resblocks.9.convs2.1.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.1.weight_v",
+"key": "dec.resblocks.9.convs2.1.weight_v",
+"shape": [
+32,
+32,
+3
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.2.bias",
+"key": "dec.resblocks.9.convs2.2.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.2.weight_g",
+"key": "dec.resblocks.9.convs2.2.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.9.convs2.2.weight_v",
+"key": "dec.resblocks.9.convs2.2.weight_v",
+"shape": [
+32,
+32,
+3
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.0.bias",
+"key": "dec.resblocks.10.convs1.0.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.0.weight_g",
+"key": "dec.resblocks.10.convs1.0.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.0.weight_v",
+"key": "dec.resblocks.10.convs1.0.weight_v",
+"shape": [
+32,
+32,
+7
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.1.bias",
+"key": "dec.resblocks.10.convs1.1.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.1.weight_g",
+"key": "dec.resblocks.10.convs1.1.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.1.weight_v",
+"key": "dec.resblocks.10.convs1.1.weight_v",
+"shape": [
+32,
+32,
+7
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.2.bias",
+"key": "dec.resblocks.10.convs1.2.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.2.weight_g",
+"key": "dec.resblocks.10.convs1.2.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.10.convs1.2.weight_v",
+"key": "dec.resblocks.10.convs1.2.weight_v",
+"shape": [
+32,
+32,
+7
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.0.bias",
+"key": "dec.resblocks.10.convs2.0.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.0.weight_g",
+"key": "dec.resblocks.10.convs2.0.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.0.weight_v",
+"key": "dec.resblocks.10.convs2.0.weight_v",
+"shape": [
+32,
+32,
+7
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.1.bias",
+"key": "dec.resblocks.10.convs2.1.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.1.weight_g",
+"key": "dec.resblocks.10.convs2.1.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.1.weight_v",
+"key": "dec.resblocks.10.convs2.1.weight_v",
+"shape": [
+32,
+32,
+7
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.2.bias",
+"key": "dec.resblocks.10.convs2.2.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.2.weight_g",
+"key": "dec.resblocks.10.convs2.2.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.10.convs2.2.weight_v",
+"key": "dec.resblocks.10.convs2.2.weight_v",
+"shape": [
+32,
+32,
+7
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.0.bias",
+"key": "dec.resblocks.11.convs1.0.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.0.weight_g",
+"key": "dec.resblocks.11.convs1.0.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.0.weight_v",
+"key": "dec.resblocks.11.convs1.0.weight_v",
+"shape": [
+32,
+32,
+11
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.1.bias",
+"key": "dec.resblocks.11.convs1.1.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.1.weight_g",
+"key": "dec.resblocks.11.convs1.1.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.1.weight_v",
+"key": "dec.resblocks.11.convs1.1.weight_v",
+"shape": [
+32,
+32,
+11
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.2.bias",
+"key": "dec.resblocks.11.convs1.2.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.2.weight_g",
+"key": "dec.resblocks.11.convs1.2.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.11.convs1.2.weight_v",
+"key": "dec.resblocks.11.convs1.2.weight_v",
+"shape": [
+32,
+32,
+11
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.0.bias",
+"key": "dec.resblocks.11.convs2.0.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.0.weight_g",
+"key": "dec.resblocks.11.convs2.0.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.0.weight_v",
+"key": "dec.resblocks.11.convs2.0.weight_v",
+"shape": [
+32,
+32,
+11
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.1.bias",
+"key": "dec.resblocks.11.convs2.1.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.1.weight_g",
+"key": "dec.resblocks.11.convs2.1.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.1.weight_v",
+"key": "dec.resblocks.11.convs2.1.weight_v",
+"shape": [
+32,
+32,
+11
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.2.bias",
+"key": "dec.resblocks.11.convs2.2.bias",
+"shape": [
+32
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.2.weight_g",
+"key": "dec.resblocks.11.convs2.2.weight_g",
+"shape": [
+32,
+1,
+1
+]
+},
+{
+"name": "net.dec.resblocks.11.convs2.2.weight_v",
+"key": "dec.resblocks.11.convs2.2.weight_v",
+"shape": [
+32,
+32,
+11
+]
+},
+{
+"name": "net.dec.conv_post.weight",
+"key": "dec.conv_post.weight",
+"shape": [
+1,
+32,
+7
+]
+},
+{
+"name": "net.dec.cond.weight",
+"key": "dec.cond.weight",
+"shape": [
+512,
+256,
+1
+]
+},
+{
+"name": "net.dec.cond.bias",
+"key": "dec.cond.bias",
+"shape": [
+512
+]
+},
+{
+"name": "net.flow.flows.0.pre.weight",
+"key": "flow.flows.0.pre.weight",
+"shape": [
+192,
+96,
+1
+]
+},
+{
+"name": "net.flow.flows.0.pre.bias",
+"key": "flow.flows.0.pre.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.0.bias",
+"key": "flow.flows.0.enc.in_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.0.weight_g",
+"key": "flow.flows.0.enc.in_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.0.weight_v",
+"key": "flow.flows.0.enc.in_layers.0.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.1.bias",
+"key": "flow.flows.0.enc.in_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.1.weight_g",
+"key": "flow.flows.0.enc.in_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.1.weight_v",
+"key": "flow.flows.0.enc.in_layers.1.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.2.bias",
+"key": "flow.flows.0.enc.in_layers.2.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.2.weight_g",
+"key": "flow.flows.0.enc.in_layers.2.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.in_layers.2.weight_v",
+"key": "flow.flows.0.enc.in_layers.2.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.0.bias",
+"key": "flow.flows.0.enc.res_skip_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.0.weight_g",
+"key": "flow.flows.0.enc.res_skip_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.0.weight_v",
+"key": "flow.flows.0.enc.res_skip_layers.0.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.1.bias",
+"key": "flow.flows.0.enc.res_skip_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.1.weight_g",
+"key": "flow.flows.0.enc.res_skip_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.1.weight_v",
+"key": "flow.flows.0.enc.res_skip_layers.1.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.2.bias",
+"key": "flow.flows.0.enc.res_skip_layers.2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.2.weight_g",
+"key": "flow.flows.0.enc.res_skip_layers.2.weight_g",
+"shape": [
+192,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.res_skip_layers.2.weight_v",
+"key": "flow.flows.0.enc.res_skip_layers.2.weight_v",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.cond_layer.bias",
+"key": "flow.flows.0.enc.cond_layer.bias",
+"shape": [
+1152
+]
+},
+{
+"name": "net.flow.flows.0.enc.cond_layer.weight_g",
+"key": "flow.flows.0.enc.cond_layer.weight_g",
+"shape": [
+1152,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.0.enc.cond_layer.weight_v",
+"key": "flow.flows.0.enc.cond_layer.weight_v",
+"shape": [
+1152,
+256,
+1
+]
+},
+{
+"name": "net.flow.flows.0.post.weight",
+"key": "flow.flows.0.post.weight",
+"shape": [
+96,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.0.post.bias",
+"key": "flow.flows.0.post.bias",
+"shape": [
+96
+]
+},
+{
+"name": "net.flow.flows.2.pre.weight",
+"key": "flow.flows.2.pre.weight",
+"shape": [
+192,
+96,
+1
+]
+},
+{
+"name": "net.flow.flows.2.pre.bias",
+"key": "flow.flows.2.pre.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.0.bias",
+"key": "flow.flows.2.enc.in_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.0.weight_g",
+"key": "flow.flows.2.enc.in_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.0.weight_v",
+"key": "flow.flows.2.enc.in_layers.0.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.1.bias",
+"key": "flow.flows.2.enc.in_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.1.weight_g",
+"key": "flow.flows.2.enc.in_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.1.weight_v",
+"key": "flow.flows.2.enc.in_layers.1.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.2.bias",
+"key": "flow.flows.2.enc.in_layers.2.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.2.weight_g",
+"key": "flow.flows.2.enc.in_layers.2.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.in_layers.2.weight_v",
+"key": "flow.flows.2.enc.in_layers.2.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.0.bias",
+"key": "flow.flows.2.enc.res_skip_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.0.weight_g",
+"key": "flow.flows.2.enc.res_skip_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.0.weight_v",
+"key": "flow.flows.2.enc.res_skip_layers.0.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.1.bias",
+"key": "flow.flows.2.enc.res_skip_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.1.weight_g",
+"key": "flow.flows.2.enc.res_skip_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.1.weight_v",
+"key": "flow.flows.2.enc.res_skip_layers.1.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.2.bias",
+"key": "flow.flows.2.enc.res_skip_layers.2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.2.weight_g",
+"key": "flow.flows.2.enc.res_skip_layers.2.weight_g",
+"shape": [
+192,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.res_skip_layers.2.weight_v",
+"key": "flow.flows.2.enc.res_skip_layers.2.weight_v",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.cond_layer.bias",
+"key": "flow.flows.2.enc.cond_layer.bias",
+"shape": [
+1152
+]
+},
+{
+"name": "net.flow.flows.2.enc.cond_layer.weight_g",
+"key": "flow.flows.2.enc.cond_layer.weight_g",
+"shape": [
+1152,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.2.enc.cond_layer.weight_v",
+"key": "flow.flows.2.enc.cond_layer.weight_v",
+"shape": [
+1152,
+256,
+1
+]
+},
+{
+"name": "net.flow.flows.2.post.weight",
+"key": "flow.flows.2.post.weight",
+"shape": [
+96,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.2.post.bias",
+"key": "flow.flows.2.post.bias",
+"shape": [
+96
+]
+},
+{
+"name": "net.flow.flows.4.pre.weight",
+"key": "flow.flows.4.pre.weight",
+"shape": [
+192,
+96,
+1
+]
+},
+{
+"name": "net.flow.flows.4.pre.bias",
+"key": "flow.flows.4.pre.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.0.bias",
+"key": "flow.flows.4.enc.in_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.0.weight_g",
+"key": "flow.flows.4.enc.in_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.0.weight_v",
+"key": "flow.flows.4.enc.in_layers.0.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.1.bias",
+"key": "flow.flows.4.enc.in_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.1.weight_g",
+"key": "flow.flows.4.enc.in_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.1.weight_v",
+"key": "flow.flows.4.enc.in_layers.1.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.2.bias",
+"key": "flow.flows.4.enc.in_layers.2.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.2.weight_g",
+"key": "flow.flows.4.enc.in_layers.2.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.in_layers.2.weight_v",
+"key": "flow.flows.4.enc.in_layers.2.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.0.bias",
+"key": "flow.flows.4.enc.res_skip_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.0.weight_g",
+"key": "flow.flows.4.enc.res_skip_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.0.weight_v",
+"key": "flow.flows.4.enc.res_skip_layers.0.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.1.bias",
+"key": "flow.flows.4.enc.res_skip_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.1.weight_g",
+"key": "flow.flows.4.enc.res_skip_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.1.weight_v",
+"key": "flow.flows.4.enc.res_skip_layers.1.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.2.bias",
+"key": "flow.flows.4.enc.res_skip_layers.2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.2.weight_g",
+"key": "flow.flows.4.enc.res_skip_layers.2.weight_g",
+"shape": [
+192,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.res_skip_layers.2.weight_v",
+"key": "flow.flows.4.enc.res_skip_layers.2.weight_v",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.cond_layer.bias",
+"key": "flow.flows.4.enc.cond_layer.bias",
+"shape": [
+1152
+]
+},
+{
+"name": "net.flow.flows.4.enc.cond_layer.weight_g",
+"key": "flow.flows.4.enc.cond_layer.weight_g",
+"shape": [
+1152,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.4.enc.cond_layer.weight_v",
+"key": "flow.flows.4.enc.cond_layer.weight_v",
+"shape": [
+1152,
+256,
+1
+]
+},
+{
+"name": "net.flow.flows.4.post.weight",
+"key": "flow.flows.4.post.weight",
+"shape": [
+96,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.4.post.bias",
+"key": "flow.flows.4.post.bias",
+"shape": [
+96
+]
+},
+{
+"name": "net.flow.flows.6.pre.weight",
+"key": "flow.flows.6.pre.weight",
+"shape": [
+192,
+96,
+1
+]
+},
+{
+"name": "net.flow.flows.6.pre.bias",
+"key": "flow.flows.6.pre.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.0.bias",
+"key": "flow.flows.6.enc.in_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.0.weight_g",
+"key": "flow.flows.6.enc.in_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.0.weight_v",
+"key": "flow.flows.6.enc.in_layers.0.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.1.bias",
+"key": "flow.flows.6.enc.in_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.1.weight_g",
+"key": "flow.flows.6.enc.in_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.1.weight_v",
+"key": "flow.flows.6.enc.in_layers.1.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.2.bias",
+"key": "flow.flows.6.enc.in_layers.2.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.2.weight_g",
+"key": "flow.flows.6.enc.in_layers.2.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.in_layers.2.weight_v",
+"key": "flow.flows.6.enc.in_layers.2.weight_v",
+"shape": [
+384,
+192,
+5
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.0.bias",
+"key": "flow.flows.6.enc.res_skip_layers.0.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.0.weight_g",
+"key": "flow.flows.6.enc.res_skip_layers.0.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.0.weight_v",
+"key": "flow.flows.6.enc.res_skip_layers.0.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.1.bias",
+"key": "flow.flows.6.enc.res_skip_layers.1.bias",
+"shape": [
+384
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.1.weight_g",
+"key": "flow.flows.6.enc.res_skip_layers.1.weight_g",
+"shape": [
+384,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.1.weight_v",
+"key": "flow.flows.6.enc.res_skip_layers.1.weight_v",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.2.bias",
+"key": "flow.flows.6.enc.res_skip_layers.2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.2.weight_g",
+"key": "flow.flows.6.enc.res_skip_layers.2.weight_g",
+"shape": [
+192,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.res_skip_layers.2.weight_v",
+"key": "flow.flows.6.enc.res_skip_layers.2.weight_v",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.cond_layer.bias",
+"key": "flow.flows.6.enc.cond_layer.bias",
+"shape": [
+1152
+]
+},
+{
+"name": "net.flow.flows.6.enc.cond_layer.weight_g",
+"key": "flow.flows.6.enc.cond_layer.weight_g",
+"shape": [
+1152,
+1,
+1
+]
+},
+{
+"name": "net.flow.flows.6.enc.cond_layer.weight_v",
+"key": "flow.flows.6.enc.cond_layer.weight_v",
+"shape": [
+1152,
+256,
+1
+]
+},
+{
+"name": "net.flow.flows.6.post.weight",
+"key": "flow.flows.6.post.weight",
+"shape": [
+96,
+192,
+1
+]
+},
+{
+"name": "net.flow.flows.6.post.bias",
+"key": "flow.flows.6.post.bias",
+"shape": [
+96
+]
+},
+{
+"name": "net.emb_g.weight",
+"key": "emb_g.weight",
+"shape": [
+109,
+256
+]
+},
+{
+"name": "net.enc_p.emb_phone.weight",
+"key": "enc_p.emb_phone.weight",
+"shape": [
+192,
+768
+]
+},
+{
+"name": "net.enc_p.emb_phone.bias",
+"key": "enc_p.emb_phone.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.emb_rel_k",
+"key": "enc_p.encoder.attn_layers.0.emb_rel_k",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.emb_rel_v",
+"key": "enc_p.encoder.attn_layers.0.emb_rel_v",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_q.weight",
+"key": "enc_p.encoder.attn_layers.0.conv_q.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_q.bias",
+"key": "enc_p.encoder.attn_layers.0.conv_q.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_k.weight",
+"key": "enc_p.encoder.attn_layers.0.conv_k.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_k.bias",
+"key": "enc_p.encoder.attn_layers.0.conv_k.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_v.weight",
+"key": "enc_p.encoder.attn_layers.0.conv_v.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_v.bias",
+"key": "enc_p.encoder.attn_layers.0.conv_v.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_o.weight",
+"key": "enc_p.encoder.attn_layers.0.conv_o.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.0.conv_o.bias",
+"key": "enc_p.encoder.attn_layers.0.conv_o.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.emb_rel_k",
+"key": "enc_p.encoder.attn_layers.1.emb_rel_k",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.emb_rel_v",
+"key": "enc_p.encoder.attn_layers.1.emb_rel_v",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_q.weight",
+"key": "enc_p.encoder.attn_layers.1.conv_q.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_q.bias",
+"key": "enc_p.encoder.attn_layers.1.conv_q.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_k.weight",
+"key": "enc_p.encoder.attn_layers.1.conv_k.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_k.bias",
+"key": "enc_p.encoder.attn_layers.1.conv_k.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_v.weight",
+"key": "enc_p.encoder.attn_layers.1.conv_v.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_v.bias",
+"key": "enc_p.encoder.attn_layers.1.conv_v.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_o.weight",
+"key": "enc_p.encoder.attn_layers.1.conv_o.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.1.conv_o.bias",
+"key": "enc_p.encoder.attn_layers.1.conv_o.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.emb_rel_k",
+"key": "enc_p.encoder.attn_layers.2.emb_rel_k",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.emb_rel_v",
+"key": "enc_p.encoder.attn_layers.2.emb_rel_v",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_q.weight",
+"key": "enc_p.encoder.attn_layers.2.conv_q.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_q.bias",
+"key": "enc_p.encoder.attn_layers.2.conv_q.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_k.weight",
+"key": "enc_p.encoder.attn_layers.2.conv_k.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_k.bias",
+"key": "enc_p.encoder.attn_layers.2.conv_k.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_v.weight",
+"key": "enc_p.encoder.attn_layers.2.conv_v.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_v.bias",
+"key": "enc_p.encoder.attn_layers.2.conv_v.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_o.weight",
+"key": "enc_p.encoder.attn_layers.2.conv_o.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.2.conv_o.bias",
+"key": "enc_p.encoder.attn_layers.2.conv_o.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.emb_rel_k",
+"key": "enc_p.encoder.attn_layers.3.emb_rel_k",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.emb_rel_v",
+"key": "enc_p.encoder.attn_layers.3.emb_rel_v",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_q.weight",
+"key": "enc_p.encoder.attn_layers.3.conv_q.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_q.bias",
+"key": "enc_p.encoder.attn_layers.3.conv_q.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_k.weight",
+"key": "enc_p.encoder.attn_layers.3.conv_k.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_k.bias",
+"key": "enc_p.encoder.attn_layers.3.conv_k.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_v.weight",
+"key": "enc_p.encoder.attn_layers.3.conv_v.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_v.bias",
+"key": "enc_p.encoder.attn_layers.3.conv_v.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_o.weight",
+"key": "enc_p.encoder.attn_layers.3.conv_o.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.3.conv_o.bias",
+"key": "enc_p.encoder.attn_layers.3.conv_o.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.emb_rel_k",
+"key": "enc_p.encoder.attn_layers.4.emb_rel_k",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.emb_rel_v",
+"key": "enc_p.encoder.attn_layers.4.emb_rel_v",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_q.weight",
+"key": "enc_p.encoder.attn_layers.4.conv_q.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_q.bias",
+"key": "enc_p.encoder.attn_layers.4.conv_q.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_k.weight",
+"key": "enc_p.encoder.attn_layers.4.conv_k.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_k.bias",
+"key": "enc_p.encoder.attn_layers.4.conv_k.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_v.weight",
+"key": "enc_p.encoder.attn_layers.4.conv_v.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_v.bias",
+"key": "enc_p.encoder.attn_layers.4.conv_v.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_o.weight",
+"key": "enc_p.encoder.attn_layers.4.conv_o.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.4.conv_o.bias",
+"key": "enc_p.encoder.attn_layers.4.conv_o.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.emb_rel_k",
+"key": "enc_p.encoder.attn_layers.5.emb_rel_k",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.emb_rel_v",
+"key": "enc_p.encoder.attn_layers.5.emb_rel_v",
+"shape": [
+1,
+21,
+96
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_q.weight",
+"key": "enc_p.encoder.attn_layers.5.conv_q.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_q.bias",
+"key": "enc_p.encoder.attn_layers.5.conv_q.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_k.weight",
+"key": "enc_p.encoder.attn_layers.5.conv_k.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_k.bias",
+"key": "enc_p.encoder.attn_layers.5.conv_k.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_v.weight",
+"key": "enc_p.encoder.attn_layers.5.conv_v.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_v.bias",
+"key": "enc_p.encoder.attn_layers.5.conv_v.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_o.weight",
+"key": "enc_p.encoder.attn_layers.5.conv_o.weight",
+"shape": [
+192,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.encoder.attn_layers.5.conv_o.bias",
+"key": "enc_p.encoder.attn_layers.5.conv_o.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.0.gamma",
+"key": "enc_p.encoder.norm_layers_1.0.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.0.beta",
+"key": "enc_p.encoder.norm_layers_1.0.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.1.gamma",
+"key": "enc_p.encoder.norm_layers_1.1.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.1.beta",
+"key": "enc_p.encoder.norm_layers_1.1.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.2.gamma",
+"key": "enc_p.encoder.norm_layers_1.2.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.2.beta",
+"key": "enc_p.encoder.norm_layers_1.2.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.3.gamma",
+"key": "enc_p.encoder.norm_layers_1.3.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.3.beta",
+"key": "enc_p.encoder.norm_layers_1.3.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.4.gamma",
+"key": "enc_p.encoder.norm_layers_1.4.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.4.beta",
+"key": "enc_p.encoder.norm_layers_1.4.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.5.gamma",
+"key": "enc_p.encoder.norm_layers_1.5.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_1.5.beta",
+"key": "enc_p.encoder.norm_layers_1.5.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.0.conv_1.weight",
+"key": "enc_p.encoder.ffn_layers.0.conv_1.weight",
+"shape": [
+768,
+192,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.0.conv_1.bias",
+"key": "enc_p.encoder.ffn_layers.0.conv_1.bias",
+"shape": [
+768
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.0.conv_2.weight",
+"key": "enc_p.encoder.ffn_layers.0.conv_2.weight",
+"shape": [
+192,
+768,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.0.conv_2.bias",
+"key": "enc_p.encoder.ffn_layers.0.conv_2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.1.conv_1.weight",
+"key": "enc_p.encoder.ffn_layers.1.conv_1.weight",
+"shape": [
+768,
+192,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.1.conv_1.bias",
+"key": "enc_p.encoder.ffn_layers.1.conv_1.bias",
+"shape": [
+768
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.1.conv_2.weight",
+"key": "enc_p.encoder.ffn_layers.1.conv_2.weight",
+"shape": [
+192,
+768,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.1.conv_2.bias",
+"key": "enc_p.encoder.ffn_layers.1.conv_2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.2.conv_1.weight",
+"key": "enc_p.encoder.ffn_layers.2.conv_1.weight",
+"shape": [
+768,
+192,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.2.conv_1.bias",
+"key": "enc_p.encoder.ffn_layers.2.conv_1.bias",
+"shape": [
+768
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.2.conv_2.weight",
+"key": "enc_p.encoder.ffn_layers.2.conv_2.weight",
+"shape": [
+192,
+768,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.2.conv_2.bias",
+"key": "enc_p.encoder.ffn_layers.2.conv_2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.3.conv_1.weight",
+"key": "enc_p.encoder.ffn_layers.3.conv_1.weight",
+"shape": [
+768,
+192,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.3.conv_1.bias",
+"key": "enc_p.encoder.ffn_layers.3.conv_1.bias",
+"shape": [
+768
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.3.conv_2.weight",
+"key": "enc_p.encoder.ffn_layers.3.conv_2.weight",
+"shape": [
+192,
+768,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.3.conv_2.bias",
+"key": "enc_p.encoder.ffn_layers.3.conv_2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.4.conv_1.weight",
+"key": "enc_p.encoder.ffn_layers.4.conv_1.weight",
+"shape": [
+768,
+192,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.4.conv_1.bias",
+"key": "enc_p.encoder.ffn_layers.4.conv_1.bias",
+"shape": [
+768
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.4.conv_2.weight",
+"key": "enc_p.encoder.ffn_layers.4.conv_2.weight",
+"shape": [
+192,
+768,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.4.conv_2.bias",
+"key": "enc_p.encoder.ffn_layers.4.conv_2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.5.conv_1.weight",
+"key": "enc_p.encoder.ffn_layers.5.conv_1.weight",
+"shape": [
+768,
+192,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.5.conv_1.bias",
+"key": "enc_p.encoder.ffn_layers.5.conv_1.bias",
+"shape": [
+768
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.5.conv_2.weight",
+"key": "enc_p.encoder.ffn_layers.5.conv_2.weight",
+"shape": [
+192,
+768,
+3
+]
+},
+{
+"name": "net.enc_p.encoder.ffn_layers.5.conv_2.bias",
+"key": "enc_p.encoder.ffn_layers.5.conv_2.bias",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.0.gamma",
+"key": "enc_p.encoder.norm_layers_2.0.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.0.beta",
+"key": "enc_p.encoder.norm_layers_2.0.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.1.gamma",
+"key": "enc_p.encoder.norm_layers_2.1.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.1.beta",
+"key": "enc_p.encoder.norm_layers_2.1.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.2.gamma",
+"key": "enc_p.encoder.norm_layers_2.2.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.2.beta",
+"key": "enc_p.encoder.norm_layers_2.2.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.3.gamma",
+"key": "enc_p.encoder.norm_layers_2.3.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.3.beta",
+"key": "enc_p.encoder.norm_layers_2.3.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.4.gamma",
+"key": "enc_p.encoder.norm_layers_2.4.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.4.beta",
+"key": "enc_p.encoder.norm_layers_2.4.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.5.gamma",
+"key": "enc_p.encoder.norm_layers_2.5.gamma",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.encoder.norm_layers_2.5.beta",
+"key": "enc_p.encoder.norm_layers_2.5.beta",
+"shape": [
+192
+]
+},
+{
+"name": "net.enc_p.proj.weight",
+"key": "enc_p.proj.weight",
+"shape": [
+384,
+192,
+1
+]
+},
+{
+"name": "net.enc_p.proj.bias",
+"key": "enc_p.proj.bias",
+"shape": [
+384
+]
+}
+],
+"unusedWeights": []
+}

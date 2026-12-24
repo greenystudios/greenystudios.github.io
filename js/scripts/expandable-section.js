@@ -1,4 +1,3 @@
-console.log("Expandable script loaded!");
 
 /* -------------------------------------------------------------
    expandable-sections + lazy code‑snippet loader + line nums

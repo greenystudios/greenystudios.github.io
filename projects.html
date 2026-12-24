@@ -3,72 +3,64 @@
 
 <head>
     <script>
-        if (localStorage.getItem("theme") === "dark") {
-            document.documentElement.classList.add("dark-mode");
-        }
-        let animStart = sessionStorage.getItem("animationStartTime");
-        if (!animStart) {
-            animStart = Date.now();
-            sessionStorage.setItem("animationStartTime", animStart);
-        }
-        const elapsed = (Date.now() - animStart) / 1000;
-        const offset = elapsed % 20;
-        document.write(`<style>header.index-header { animation-delay: -${offset}s !important; }</style>`);
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <meta name="description" content="Projects by Jibbe Wieman">
-    <title>Projects | Jibbe Wieman</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/icons/JBW.svg">
-    <link rel="canonical" href="https://greenystudios.github.io/projects.html" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Our Work | Greeny Studios</title>
+    <meta name="description" content="Games and apps made in-house by Greeny Studios, including Project Parasite and Greeny's Creator Toolkit.">
+    <meta property="og:title" content="Our Work | Greeny Studios">
+    <meta property="og:description" content="Games and apps made in-house by Greeny Studios, including Project Parasite and Greeny's Creator Toolkit.">
+    <meta property="og:image" content="https://greenystudios.github.io/assets/images/Greeny-Studios.png">
+    <link rel="canonical" href="https://greenystudios.github.io/projects.html">
+    <link rel="icon" type="image/png" href="assets/images/Greeny150x150Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/base/variables.css">
     <link rel="stylesheet" href="css/base/global.css">
     <link rel="stylesheet" href="css/components/buttons.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/components/mascot.css">
+    <link rel="stylesheet" href="css/components/card.css">
     <link rel="stylesheet" href="css/pages/projects.css">
-        <script type="module" src="/js/scripts/main.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="/js/scripts/main.js"></script>
 </head>
 
 <body>
     <div id="nav-placeholder"></div>
 
-    <header class="index-header">
-        <h1>My Projects</h1>
-        <p>Explore my work!</p>
-    </header>
-
-    <div class="main-wrapper">
-        <section class="tags-container" aria-label="Filter projects by tags">
-            <button class="tag active" data-tag="all">All</button>
-            <button class="tag" data-tag="2D">2D</button>
-            <button class="tag" data-tag="3D">3D</button>
-            <button class="tag" data-tag="Artist">Artist</button>
-            <button class="tag" data-tag="Client">Client</button>
-            <button class="tag" data-tag="GameDesigner">Game Designer</button>
-            <button class="tag" data-tag="GameJam">GameJam</button>
-            <button class="tag" data-tag="GameMaker">GameMaker</button>
-            <button class="tag" data-tag="Personal">Personal</button>
-            <button class="tag" data-tag="Programmer">Programmer</button>
-            <button class="tag" data-tag="Unity">Unity</button>
-            <button class="tag" data-tag="University">University</button>
-            <button class="tag" data-tag="VR">VR</button>
-        </section>
-
-        <section class="projects">
-            <h2>My Projects</h2>
-            <div class="projects-container">
-                <!-- Project panels will dynamically be added here -->
+    <main>
+        <div class="wrap">
+            <header class="page-head">
+                <h1>Our Work</h1>
+                <p class="lead">The games and apps we're building in-house.</p>
+            </header>
+            <section class="tags-container" aria-label="Filter projects">
+                <button class="tag active" data-tag="all" aria-pressed="true">All</button>
+                <button class="tag" data-tag="GameJam" aria-pressed="false">Game Jam</button>
+                <button class="tag" data-tag="Personal" aria-pressed="false">In-House</button>
+                <button class="tag" data-tag="Client" aria-pressed="false">Client</button>
+                <button class="tag" data-tag="App" aria-pressed="false">App</button>
+                <button class="tag" data-tag="2D" aria-pressed="false">2D</button>
+                <button class="tag" data-tag="3D" aria-pressed="false">3D</button>
+                <button class="tag" data-tag="VR" aria-pressed="false">VR</button>
+                <button class="tag" data-tag="Unity" aria-pressed="false">Unity</button>
+            </section>
+            <div class="projects-container projects-grid" data-peek></div>
+        </div>
+        <section class="section">
+            <div class="wrap">
+                <div class="cta" data-peek>
+                    <div><h2>Want to see more?</h2><p>Our playable builds are on itch.io.</p></div>
+                    <a href="https://greenygamedev.itch.io/" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Visit itch.io <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <div id="footer-placeholder"></div>
-
-    </body>
+</body>
 
 </html>

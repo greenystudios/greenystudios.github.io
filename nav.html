@@ -1,36 +1,28 @@
-<nav>
-    <a href="index.html" class="logo">
-        <img src="assets/images/personalLogo.svg" alt="JBWIEMAN" />
+<nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="logo" aria-label="Greeny Studios home">
+        <img class="logo-light" src="assets/images/Greeny-Studios.webp" width="121" height="46" alt="Greeny Studios">
+        <img class="logo-dark" src="assets/images/Greeny-Studios_Dark-Mode.webp" width="121" height="46" alt="Greeny Studios">
     </a>
-    <!-- Desktop Navigation -->
     <ul class="desktop-nav">
-        <li><a href="./index.html"><img src="assets/images/icons/home.png" alt="Home Icon"> Home</a></li>
-        <li><a href="./projects.html"><img src="assets/images/icons/folder.png" alt="Folder Icon"> Projects</a></li>
-        <li><a href="./about.html"><img src="assets/images/icons/user.png" alt="About Icon"> About</a></li>
-        <li><a href="assets/images/Jibbe Wieman - Resume.pdf" target="_blank"><img src="assets/images/icons/file.png" alt="Resume Icon"> Resume</a></li>
-        <li><a href="./contact.html"><img src="assets/images/icons/chat.png" alt="Contact Icon"> Contact</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Our Work</a></li>
+        <li><a href="contact.html">Contact</a></li>
     </ul>
-
-    <!-- Mobile Navigation -->
-    <button class="hamburger-menu" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
+    <a href="contact.html" class="btn btn-purple">Let's Talk <span class="arrow" aria-hidden="true">→</span></a>
+    <button id="theme-toggle" aria-label="Switch between light and dark mode">
+        <img class="theme-icon-light" src="assets/images/icons/sun.svg" alt="">
+        <img class="theme-icon-dark" src="assets/images/icons/moon-stars.svg" alt="">
     </button>
-    <div class="overlay">
-        <ul>
-            <li><a href="./index.html"><img src="assets/images/icons/home.png" alt="Home Icon"> Home</a></li>
-             <li><a href="./projects.html"><img src="assets/images/icons/folder.png" alt="Folder Icon"> Projects</a></li>
-            <li><a href="./about.html"><img src="assets/images/icons/user.png" alt="About Icon"> About</a></li>
-            <li><a href="assets/images/Jibbe Wieman - Resume.pdf" target="_blank"><img src="assets/images/icons/file.png" alt="Resume Icon"> Resume</a></li>
-            <li><a href="./contact.html"><img src="assets/images/icons/chat.png" alt="Contact Icon"> Contact</a></li>
-        </ul>
-    </div>
-
-    <button id="theme-toggle">
-        <img class="theme-icon-light" src="assets/images/icons/sun.svg" alt="Toggle Theme" title="Switch to Dark Mode">
-        <img class="theme-icon-dark" src="assets/images/icons/moon-stars.svg" alt="Toggle Theme" title="Switch to Light Mode">
+    <button class="hamburger-menu" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
     </button>
 </nav>
-
-<!--<li><a href="./honours.html"><img src="assets/images/icons/mortarboard.png" alt="Honours Icon"> Honours</a></li>
+<div class="overlay">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Our Work</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</div>

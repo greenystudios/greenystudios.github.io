@@ -3,81 +3,89 @@
 
 <head>
     <script>
-        if (localStorage.getItem("theme") === "dark") {
-            document.documentElement.classList.add("dark-mode");
-        }
-        let animStart = sessionStorage.getItem("animationStartTime");
-        if (!animStart) {
-            animStart = Date.now();
-            sessionStorage.setItem("animationStartTime", animStart);
-        }
-        const elapsed = (Date.now() - animStart) / 1000;
-        const offset = elapsed % 20;
-        document.write(`<style>header.index-header { animation-delay: -${offset}s !important; }</style>`);
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <meta name="description" content="About Jibbe Wieman, game developer and designer">
-    <title>About | Jibbe Wieman</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/icons/JBW.svg">
-    <link rel="canonical" href="https://greenystudios.github.io/about.html" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>About | Greeny Studios</title>
+    <meta name="description" content="Greeny Studios is an indie studio from the Netherlands making playful games and content about game development.">
+    <meta property="og:title" content="About | Greeny Studios">
+    <meta property="og:description" content="Greeny Studios is an indie studio from the Netherlands making playful games and content about game development.">
+    <meta property="og:image" content="https://greenystudios.github.io/assets/images/Greeny-Studios.png">
+    <link rel="canonical" href="https://greenystudios.github.io/about.html">
+    <link rel="icon" type="image/png" href="assets/images/Greeny150x150Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/base/variables.css">
     <link rel="stylesheet" href="css/base/global.css">
     <link rel="stylesheet" href="css/components/buttons.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components/navigation.css">
-    <link rel="stylesheet" href="css/pages/about.css">
-        <script type="module" src="/js/scripts/main.js"></script>
+    <link rel="stylesheet" href="css/components/mascot.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="/js/scripts/main.js"></script>
 </head>
 
 <body>
     <div id="nav-placeholder"></div>
 
-    <header class="index-header">
-        <h1>About Me</h1>
-        <!--<p>Greetings stranger!</p>-->
-    </header>
-    <div class="main-wrapper">
-        <main>
-            <section class="section about-me">
-                <div class="text">
-                    <h2 style="margin-top: 0;">Hey Hi Hello, I'm Jibbe!</h2>
-                    <p>
-                        A cum laude <a
-                            href="https://www.hanze.nl/en/programmes/full-time/bachelor/creative-media-and-game-technologies"
-                            target="_blank">Creative Media & Game Technologies</a> and <a
-                            href="https://www.hanze.nl/en/study/studying-at-hanze/honours-programme" target="_blank"
-                            rel="noopener noreferrer">Honours Talent Programme</a> student from the Netherlands,
-                        specializing in game programming—but my skills go far beyond that. I also have experience in 2D
-                        and 3D art, game design, and content creation.
-                        <br /><br />
-                        I love taking on challenges, learning new things, and always strive to go <strong>*PLUS
-                            ULTRA*</strong> with my creations.
-                        <br /> Programming-wise I aim to write highly optmized, clean, and reusable code.
-                        <br /><br />
-                        Feel free to get in touch if you'd like to collaborate or learn more about my work.
-                    </p>
-
-                    <div id="distinctions-placeholder"></div>
+    <main>
+        <div class="wrap">
+            <section class="hero hero-small">
+                <div class="hero-copy">
+                    <h1>About Greeny Studios</h1>
+                    <p class="lead">We're an indie studio from the Netherlands. We love making games, and we love showing people how they come together.</p>
                 </div>
-                <div class="about-image-wrapper">
-                    <img src="assets/images/sexy-man.jpg" alt="Sexy Man" class="about-image">
+                <div class="hero-art">
+                    <p class="bubble">Just one more bug&hellip;</p>
+                    <img src="assets/images/mascot_laptop.webp" width="980" height="1046" alt="Greeny working on a laptop">
                 </div>
             </section>
+        </div>
 
-            <br />
-            <section id="technical-experience">
-                <!-- Technical experience will dynamically be added here -->
-            </section>
-        </main>
-    </div>
+        <section class="section band">
+            <div class="wrap split">
+                <div class="split-text">
+                    <h2>Our story</h2>
+                    <p>Greeny Studios grew out of university projects and game jams: a puzzle game about facing your fears, a VR newsroom, and a stealth game that was voted Jury's Favourite.</p>
+                    <p>Right now we're working on Project Parasite, a reverse-horror game in which you are the thing that escaped from the lab.</p>
+                    <div class="button-row"><a href="project.html?id=project-parasite" class="btn btn-green">See Project Parasite <span class="arrow" aria-hidden="true">→</span></a></div>
+                </div>
+                <img src="assets/images/project-parasite/banner.webp" width="1280" height="717" alt="Key art of Project Parasite" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <h2 style="margin-bottom: 28px">What we care about</h2>
+            <div class="features" data-peek>
+                <div class="feature">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z"/></svg></div>
+                    <div><h3>Fun first</h3><p>If it is not fun to play, we keep working on it.</p></div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></div>
+                    <div><h3>Curiosity</h3><p>Every project is a chance to try something we have not done before.</p></div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.800 3.500 2.700 3.500 5.500"/></svg></div>
+                    <div><h3>Openness</h3><p>We share our process, including the parts that went wrong.</p></div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="cta" data-peek>
+                    <div><h2>Let's build something great together.</h2><p>Tell us what you have in mind.</p></div>
+                    <a href="contact.html" class="btn btn-purple">Let's Talk <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <div id="footer-placeholder"></div>
-
 </body>
 
 </html>

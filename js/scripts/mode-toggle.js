@@ -1,5 +1,4 @@
 export function initThemeToggle() {
-    console.log("📢 Init Theme Toggle");
 
     const setupButton = (toggleButton) => {
         toggleButton.addEventListener("click", () => {
