@@ -1,0 +1,121 @@
+<div class="text-wrapper">
+    <p>Wie een video maakt of een stream draait, heeft meestal een hele stapel losse programma's open staan. <strong>Greeny's Creator Toolkit</strong> brengt al dat werk samen in <strong>één Windows-app</strong>, van de eerste regel van je script tot de cijfers na het publiceren.</p>
+    <p>De toolkit is een verzameling van <strong>16 tools</strong>. Je voegt toe wat je nodig hebt en laat de rest weg, en alle tools werken met dezelfde projectmappen. We zijn er nog mee bezig, en delen de voortgang op onze Discord.</p>
+</div>
+
+<div class="contributions">
+    <h2>Wat zit erin?</h2>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Plannen &amp; schrijven
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Script Workspace:</strong> schrijf en orden het script van elk project, zie hoelang het duurt om elk deel uit te spreken en exporteer naar Word, PDF, Markdown of tekst.</p>
+                <p><strong>Creator Handbook:</strong> een doorzoekbaar boek over verhaalstructuren, hooks, muziek, montage en thumbnails. Je kunt het openhouden boven elke andere tool.</p>
+                <p><strong>Folder Templates:</strong> begin elke video met dezelfde nette projectmappen, inclusief eigen pictogrammen.</p>
+                <p><strong>Upload Scheduler:</strong> raadt de beste dag en het beste uur aan om te publiceren, en zet je planning met herinneringen in de agenda.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Monteren &amp; ordenen
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Media Tools:</strong> download, knip, repareer, converteer, comprimeer en verklein mediabestanden in één wachtrij.</p>
+                <p><strong>Clip Organizer:</strong> luistert naar je clips, zoekt de bijbehorende tekst in je script en hernoemt ze in de volgorde van het script. Je ziet eerst een voorbeeld en kunt alles ongedaan maken.</p>
+                <p><strong>Stem Splitter:</strong> splitst een nummer in zang, drums, bas, gitaar, piano en de rest, en exporteert losse sporen of je eigen mix.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Publiceren &amp; groeien
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Thumbnail Tester:</strong> toont je thumbnail en titel zoals kijkers ze zien: op desktop en mobiel, licht en donker, tussen andere video's.</p>
+                <p><strong>Platform Analytics:</strong> je YouTube-statistieken in de toolkit, met vergelijkingen tussen video's.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Live gaan
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Stream Manager:</strong> één pagina met je kijkers, meldingen en chats van Twitch en YouTube. Pas je titel overal tegelijk aan, markeer momenten en wissel van scène in OBS.</p>
+                <p><strong>Stream Overlays:</strong> ontwerp meldingen, chatvensters, doelbalken en eigen widgets, en zet ze met één klik in OBS.</p>
+                <p><strong>Soundboard:</strong> speel je geluiden af met een klik of sneltoets, ook midden in een game.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Stem
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p><strong>Auto-Tune:</strong> live toonhoogtecorrectie, van natuurlijk tot complete robot. De tool kan de melodie volgen van het nummer dat je zingt.</p>
+                <p><strong>Voice Changer:</strong> verander live je toonhoogte, klank en effecten, en wissel met een sneltoets tussen voorinstellingen.</p>
+                <p><strong>Text to Speech:</strong> zet tekst om in spraak voor een video, een gesprek of de meldingen in je stream.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                AI-assistent
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>Chat met een gratis AI-model dat op je eigen pc draait om scripts, titels en beschrijvingen te verbeteren. Je hebt geen account of abonnement nodig, en je werk blijft op je eigen apparaat.</p>
+            </div>
+        </div>
+
+    <h2>Hoe we het hebben gebouwd</h2>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Eén app, losse tools
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>Elke tool is een eigen module met dezelfde basisafspraken: een naam, een pictogram, een scherm en een controle of alles wat nodig is geïnstalleerd is. De app bouwt de zijbalk, startpagina en marketplace op uit die lijst, dus voor een nieuwe tool hoeft de rest niet op de schop.</p>
+                <p>Tools blijven actief als je van pagina wisselt, dus een taak die bezig is loopt gewoon door. Je kunt ook twee tools naast elkaar zetten of er een in een eigen venster openen.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                AI op je eigen pc
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>Clip Organizer zet spraak om in tekst met whisper.cpp, de AI-assistent draait taalmodellen met llama.cpp, en Stem Splitter gebruikt Demucs via ONNX Runtime. Alle drie doen ze hun werk op je eigen pc in plaats van in de cloud.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                De scripteditor
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>De editor is een webpagina in de desktop-app, gebouwd met TipTap en getoond via WebView2. Er zit ook een storyboardweergave in, en een teleprompter die je stem kan volgen.</p>
+            </div>
+        </div>
+
+        <div class="expandable-container">
+            <button class="expandable-button" onclick="toggleContent(this)">
+                Overlays voor OBS
+                <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+            </button>
+            <div class="expandable-content">
+                <p>De app draait een kleine webserver die alleen je eigen pc kan bereiken. OBS laadt de overlays daarvandaan als browserbron, dus je hoeft niets te uploaden.</p>
+            </div>
+        </div>
+</div>

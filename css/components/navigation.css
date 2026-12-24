@@ -124,6 +124,28 @@ nav.site-nav {
 @keyframes smoke-rise { 0% { opacity: 0; transform: translateY(12px); } 20%, 55% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -16px); } }
 @keyframes smoke-curl { to { stroke-dashoffset: -40; } }
 
+/* The flag, above the lantern: --lamp-x is where that hangs. See js/scripts/language-menu.js */
+.language { position: absolute; top: 50%; left: var(--lamp-x); z-index: 2; }
+.language-button { display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; }
+.language img { display: block; flex: none; width: 30px; height: 20px; border-radius: 4px 3px 5px 3px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-color) 28%, transparent); transition: transform .2s ease; }
+.language-button:hover img { transform: rotate(-4deg) scale(1.08); }
+.language-menu {
+    position: absolute;
+    top: calc(var(--nav-height) / 2 + 8px);
+    right: -26px;
+    width: max-content;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-hand);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.language-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 12px; color: var(--text-color); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.language-menu a:hover { background: var(--green-soft); }
+.language-menu a[aria-current] { color: var(--green-text); font-weight: 700; }
+
 .hamburger-menu {
     display: none;
     flex-direction: column;

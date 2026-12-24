@@ -2,18 +2,18 @@
   "studio": {
     "zip": "assets/press/greeny-studios-press-kit.zip",
     "assets": [
-      { "group": "Logos", "label": "Logo for light backgrounds", "file": "assets/images/brand/Greeny-Studios.png" },
-      { "group": "Logos", "label": "Logo for dark backgrounds", "file": "assets/images/brand/Greeny-Studios_Dark-Mode.png", "dark": true },
-      { "group": "Mascot", "label": "Greeny with a play button", "file": "assets/images/mascot/mascot_play-button.png" },
-      { "group": "Mascot", "label": "Greeny on a laptop", "file": "assets/images/mascot/mascot_laptop.png" }
+      { "group": "Logos", "label": "Logo for light backgrounds", "file": "assets/images/brand/Greeny-Studios.png", "nl": { "label": "Logo voor lichte achtergronden", "group": "Logo's" } },
+      { "group": "Logos", "label": "Logo for dark backgrounds", "file": "assets/images/brand/Greeny-Studios_Dark-Mode.png", "dark": true, "nl": { "label": "Logo voor donkere achtergronden", "group": "Logo's" } },
+      { "group": "Mascot", "label": "Greeny with a play button", "file": "assets/images/mascot/mascot_play-button.png", "nl": { "label": "Greeny met een afspeelknop", "group": "Mascotte" } },
+      { "group": "Mascot", "label": "Greeny on a laptop", "file": "assets/images/mascot/mascot_laptop.png", "nl": { "label": "Greeny achter een laptop", "group": "Mascotte" } }
     ]
   },
   "project-parasite": {
     "zip": "assets/press/project-parasite-press-kit.zip",
     "screenshots": "assets/images/project-parasite/screenshots",
     "assets": [
-      { "group": "Logo", "label": "Logo for dark backgrounds", "file": "assets/images/project-parasite/logo-2026.png", "dark": true },
-      { "group": "Cover", "label": "Game cover", "file": "assets/images/project-parasite/cover.png" }
+      { "group": "Logo", "label": "Logo for dark backgrounds", "file": "assets/images/project-parasite/logo-2026.png", "dark": true, "nl": { "label": "Logo voor donkere achtergronden" } },
+      { "group": "Cover", "label": "Game cover", "file": "assets/images/project-parasite/cover.png", "nl": { "label": "Cover van de game" } }
     ]
   }
 }

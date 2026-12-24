@@ -1,3 +1,5 @@
+import { initLanguageMenu } from './language-menu.js';
+
 /**
  * Initializes the hamburger menu functionality.
  */
@@ -30,8 +32,7 @@ export function initNav() {
     }
 
     // Set active class on the current page link
-    const currentPath = window.location.pathname.replace(/\/$/, "");
-    const currentPathEnd = currentPath.split('/').pop() || 'index.html';
+    const currentPathEnd = window.location.pathname.split('/').pop() || 'index.html';
 
     const allNavLinks = document.querySelectorAll('.desktop-nav a, .overlay a');
     allNavLinks.forEach(link => {
@@ -43,4 +44,6 @@ export function initNav() {
             link.setAttribute('aria-current', 'page');
         }
     });
+
+    initLanguageMenu();
 }

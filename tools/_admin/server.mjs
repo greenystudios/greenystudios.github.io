@@ -68,11 +68,11 @@ async function readState(root) {
     const content = {};
     const hashes = {};
     for (const [key, file] of Object.entries(FILES)) hashes[file] = hash(sources[key].raw);
-    for (const { slug } of data.projects) {
-        const file = contentFile(slug);
+    for (const key of data.projects.flatMap(({ slug }) => [slug, `nl/${slug}`])) {
+        const file = contentFile(key);
         if (!existsSync(join(root, file))) continue;
         const { raw, text } = await readText(root, file);
-        content[slug] = text;
+        content[key] = text;
         hashes[file] = hash(raw);
     }
     return { data, content, hashes, images: await listImages(root) };
@@ -102,9 +102,10 @@ async function save(root, { hashes, data, content = {}, uploads = {} }) {
 
     // 1. Nothing may have changed since the editor read the files
     const pages = {};
-    for (const [slug, html] of Object.entries(content)) {
-        if (!slugs.has(slug) || !/^[a-z0-9-]+$/.test(slug) || typeof html !== 'string') throw new Refused(400, `Unknown page: ${slug}`);
-        const file = contentFile(slug);
+    for (const [key, html] of Object.entries(content)) {
+        const slug = key.replace(/^nl\//, '');
+        if (!slugs.has(slug) || !/^[a-z0-9-]+$/.test(slug) || typeof html !== 'string') throw new Refused(400, `Unknown page: ${key}`);
+        const file = contentFile(key);
         pages[file] = { html, source: existsSync(join(root, file)) ? await readText(root, file) : null };
     }
     const changedElsewhere = [
@@ -134,7 +135,7 @@ async function save(root, { hashes, data, content = {}, uploads = {} }) {
     }
 
     // The zip tool packs the whole screenshots folder, so removed ones have to leave it
-    const allPages = await Promise.all(before.projects.map(p => content[p.slug] ?? readText(root, contentFile(p.slug)).then(({ text }) => text, () => '')));
+    const allPages = await Promise.all(before.projects.flatMap(p => [p.slug, `nl/${p.slug}`]).map(key => content[key] ?? readText(root, contentFile(key)).then(({ text }) => text, () => '')));
     const inUse = everything + allPages.join('\n');
     const removed = before.projects.flatMap(p => (p.screenshots ?? []).flatMap(s => [s.image, s.original])
         .filter(path => path?.startsWith(`assets/images/${p.slug}/screenshots/`) && !path.includes('..') && !inUse.includes(path) && existsSync(join(root, path))));

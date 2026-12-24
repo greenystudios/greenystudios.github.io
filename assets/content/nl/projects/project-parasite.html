@@ -1,0 +1,158 @@
+<div class="text-wrapper">
+                    <p>In een topgeheim overheidscomplex nemen onethische experimenten op levende wezens een duistere wending als een plotselinge stroomstoring de beveiliging uitschakelt. Een van de proefdieren, een genetisch gemodificeerde <strong>haakworm</strong> (de speler), grijpt zijn kans en ontsnapt voordat alles weer op slot gaat. Nu moet de parasiet vechten om te overleven.
+                    </p>
+                    <p>Dankzij het unieke vermogen om <strong>bezit te nemen van levende gastheren</strong> dringt de parasiet steeds dieper door in het complex. Via personeel en proefdieren bereikt hij zwaarbeveiligde gebieden, schakelt hij de verdediging uit en is hij zijn vijanden te slim af. Elke confrontatie vraagt om een mix van <strong>sluipen, vechten en puzzelen</strong>, waarbij je strategisch moet denken en je snel moet aanpassen.</p>
+                </div> <!--text wrapper-->
+
+                <div class="contributions">
+                    <details class="making-of">
+                    <summary>
+                        <h2>Hoe we het hebben gemaakt</h2>
+                        <span>Voor ontwikkelaars: de systemen achter de game, met code.</span>
+                    </summary>
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            Actorsysteem: wisselen van gastheer
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <p>De belangrijkste mechaniek van Project Parasite is dat de parasiet andere wezens kan infecteren en overnemen.</p>
+                            <br />
+                            <p>Daarvoor hebben we een actorsysteem opgezet: elk speelbaar object heeft een Actor-script met een eigen id en een eigen kant waar het bij hoort.</p>
+                            <br />
+                            <p>Om ze te beheren hebben we een ActorManager gemaakt, waarmee we bij al deze actors kunnen.</p>
+                            <p>Daarnaast is er een ActorFacade-script, dat alle belangrijke variabelen verzamelt en de logica start waarmee de parasiet van actor wisselt.</p>
+
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/actor-facade.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - ActorFacade
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+                        </div> <!-- expandable-content -->
+                    </div> <!-- expandable-container -->
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            Scènes los laden (Additive Scene Loading)
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <p>Project Parasite gebruikt Additive Scene Loading, zodat actors op hun plek blijven als er een ander level wordt geladen. Welke levels worden geladen en weer verwijderd, hangt af van het level waarin de speler is. Zo staan er minder assets in het geheugen en draait de game beter.</p>
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/scene-load-trigger.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - SceneLoadTrigger
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+                        </div> <!-- expandable-content -->
+                    </div> <!-- expandable-container -->
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            Camerasysteem
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <p>Voor de third-person camera van de parasiet en de gastheren gebruikten we Cinemachine 2.0, de nieuwste versie toen we aan het project begonnen.</p>
+                            <p>Dat systeem hebben we uitgebreid met onze eigen Camera Switcher, die de prioriteit van de camera's instelt en ze in- of uitschakelt, afhankelijk van welk personage geïnfecteerd is.</p>
+                        </div>
+                    </div>
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            Dingen kapotmaken
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <p>Dingen kapotmaken is een groot deel van de game: de speler kan ventilatieroosters slopen en broedcapsules stukslaan, en zo wegen openen naar plekken die eerst onbereikbaar waren.</p>
+                            <p>We hebben een modulair script met een eigen editor gemaakt, waarmee je de instellingen makkelijk aanpast in de inspector. Bijvoorbeeld of de losse onderdelen van een kapot object daarna vanzelf verdwijnen. </p>
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/destructible-object.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - DestructibleObject
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+                        </div> <!-- expandable-content -->
+                    </div> <!-- expandable-container -->
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            Deuren
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <p>Deuren zijn een van de puzzelelementen in de game: voor sommige heb je iemand met een toegangspas nodig.</p>
+                            <p>De deuren schuiven met een mooie animatie open en dicht. Voor de liftdeur is er een afgeleid script met voorwaarden waaraan eerst voldaan moet zijn. Die lees je in de tekst naast de deur.</p>
+                        </div>
+                    </div>
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            AI van de vijanden
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <!--<p>The Enemy AI plays a very important part in the game, as they should act naturally like an enemy, but should also be controllable.</p>-->
+                            <!--Enemy AI Script-->
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/enemy-ai.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - EnemyAI
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+
+                            <!--PatrolAgent Script-->
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/patrol-agent.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - Patrol Agent
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+
+                            <!--PatrolPath Script-->
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/patrol-path.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - Patrol Path
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+                        </div>
+                    </div>
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            Beveiligingscamera's
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <p>Voor extra spanning bij het sluipen, en als extra puzzelelement, hebben we beveiligingscamera's toegevoegd die heen en weer draaien. Komt de speler in hun kegelvormige zicht, dan gaat er een alarm af en gaan bewapende vijanden naar de plek waar de speler het laatst is gezien.</p>
+                            <!--PatrolPath Script-->
+                            <button class="expandable-button"
+                                onclick="toggleContent(this,'project-parasite/security-camera.cs')">
+                                <img class="snippet-icon" src="assets/images/icons/code.png" alt="">
+                                CODEFRAGMENT - Security Camera
+                                <img src="assets/images/icons/arrow-down.png" class="expand-icon" alt="">
+                            </button>
+                            <div class="expandable-content"></div>
+                        </div>
+                    </div>
+
+                    <div class="expandable-container">
+                        <button class="expandable-button" onclick="toggleContent(this)">
+                            3D-modellen
+                            <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="">
+                        </button>
+                        <div class="expandable-content">
+                            <a href="https://www.artstation.com/jibbew" target="_blank" rel="noopener noreferrer">Komt binnenkort op ArtStation.</a>
+                        </div>
+                    </div>
+                    </details>
+                </div> <!-- contributions -->

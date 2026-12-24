@@ -4,6 +4,9 @@
 //
 // After changing this file, run: node tools/build-pages.mjs   (it makes each project's own page and the sitemap)
 //
+// Dutch: every item with texts can have an nl: { ... } with the same fields in Dutch. What is not in there shows in
+// English. The Dutch project text is in assets/content/nl/projects.
+//
 // Optional fields:
 //   featured: true    the big spotlight at the top of the homepage (the first one found is used)
 //   tagline           short line under the title
@@ -47,7 +50,13 @@ const projectsData = [
         itchLink: "",
         gddLink: "",
         discordLink: "https://discord.gg/ePzPrk7P5m",
-        techIcons: ["c-sharp.png", "html.svg"]
+        techIcons: ["c-sharp.png", "html.svg"],
+        nl: {
+            blurb: "Eén Windows-app voor alles wat je als maker doet: schrijven, monteren, streamen en zien hoe je video's presteren.",
+            genre: "Desktop-app voor makers",
+            duration: "aug 2026 - heden",
+            role: "Programmeur, ontwerper"
+        }
     },
     {
         title: "Phobophobia",
@@ -204,26 +213,26 @@ const projectsData = [
         tagline: "Escape. Infect. Adapt.",
         playLabel: "Play the demo",
         videoLabel: "Watch the devlog",
-        joinImage: { image: "assets/images/project-parasite/greeny-hug.webp", alt: "Greeny hugging the parasite" },
+        joinImage: { image: "assets/images/project-parasite/greeny-hug.webp", alt: "Greeny hugging the parasite", nl: { alt: "Greeny knuffelt de parasiet" } },
         features: [
-            { title: "Take over living hosts", text: "Possess staff and lab creatures, and use them to reach places a parasite can't." },
-            { title: "Stealth, combat and puzzles", text: "Every encounter mixes them, so think before you strike." },
-            { title: "Break your way through", text: "Destroy vents and shatter incubation pods to open up new paths." },
-            { title: "Stay out of sight", text: "Security cameras sweep the facility. Get caught and guards head for the spot where you were last seen." }
+            { title: "Take over living hosts", text: "Possess staff and lab creatures, and use them to reach places a parasite can't.", nl: { title: "Neem levende gastheren over", text: "Neem bezit van personeel en labdieren en kom op plekken waar een parasiet niet bij kan." } },
+            { title: "Stealth, combat and puzzles", text: "Every encounter mixes them, so think before you strike.", nl: { title: "Sluipen, vechten en puzzelen", text: "Elke confrontatie combineert ze alle drie, dus denk na voordat je toeslaat." } },
+            { title: "Break your way through", text: "Destroy vents and shatter incubation pods to open up new paths.", nl: { title: "Breek je een weg", text: "Sloop ventilatieroosters en sla broedcapsules stuk om nieuwe routes te openen." } },
+            { title: "Stay out of sight", text: "Security cameras sweep the facility. Get caught and guards head for the spot where you were last seen.", nl: { title: "Blijf uit het zicht", text: "Beveiligingscamera's houden het complex in de gaten. Word je betrapt, dan gaan bewakers af op de plek waar je het laatst bent gezien." } }
         ],
         screenshots: [
-            { image: "assets/images/project-parasite/screenshots/web/01-spawn.webp", original: "assets/images/project-parasite/screenshots/01-spawn.png", alt: "The parasite escapes from the incubation room" },
-            { image: "assets/images/project-parasite/screenshots/web/02-multi-wield.webp", original: "assets/images/project-parasite/screenshots/02-multi-wield.png", alt: "Fighting with several weapons at once" },
-            { image: "assets/images/project-parasite/screenshots/web/03-ceiling-mutant.webp", original: "assets/images/project-parasite/screenshots/03-ceiling-mutant.png", alt: "A mutated host on the ceiling" },
-            { image: "assets/images/project-parasite/screenshots/web/04-level-one.webp", original: "assets/images/project-parasite/screenshots/04-level-one.png", alt: "The first level" },
-            { image: "assets/images/project-parasite/screenshots/web/05-interact.webp", original: "assets/images/project-parasite/screenshots/05-interact.png", alt: "Using a host to grab things" },
-            { image: "assets/images/project-parasite/screenshots/web/06-eating.webp", original: "assets/images/project-parasite/screenshots/06-eating.png", alt: "Feeding on a host, up close" }
+            { image: "assets/images/project-parasite/screenshots/web/01-spawn.webp", original: "assets/images/project-parasite/screenshots/01-spawn.png", alt: "The parasite escapes from the incubation room", nl: { alt: "De parasiet ontsnapt uit de broedkamer" } },
+            { image: "assets/images/project-parasite/screenshots/web/02-multi-wield.webp", original: "assets/images/project-parasite/screenshots/02-multi-wield.png", alt: "Fighting with several weapons at once", nl: { alt: "Vechten met meerdere wapens tegelijk" } },
+            { image: "assets/images/project-parasite/screenshots/web/03-ceiling-mutant.webp", original: "assets/images/project-parasite/screenshots/03-ceiling-mutant.png", alt: "A mutated host on the ceiling", nl: { alt: "Een gemuteerde gastheer aan het plafond" } },
+            { image: "assets/images/project-parasite/screenshots/web/04-level-one.webp", original: "assets/images/project-parasite/screenshots/04-level-one.png", alt: "The first level", nl: { alt: "Het eerste level" } },
+            { image: "assets/images/project-parasite/screenshots/web/05-interact.webp", original: "assets/images/project-parasite/screenshots/05-interact.png", alt: "Using a host to grab things", nl: { alt: "Dingen vastpakken met een gastheer" } },
+            { image: "assets/images/project-parasite/screenshots/web/06-eating.webp", original: "assets/images/project-parasite/screenshots/06-eating.png", alt: "Feeding on a host, up close", nl: { alt: "Een gastheer verslinden, van dichtbij" } }
         ],
         colors: [
-            { name: "Blood red", hex: "#c21a1a", use: "button" },
-            { name: "Parasite", hex: "#c6c99f", use: "text" },
-            { name: "Incubation amber", hex: "#f0a04b" },
-            { name: "Facility black", hex: "#0b1016" }
+            { name: "Blood red", hex: "#c21a1a", use: "button", nl: { name: "Bloedrood" } },
+            { name: "Parasite", hex: "#c6c99f", use: "text", nl: { name: "Parasiet" } },
+            { name: "Incubation amber", hex: "#f0a04b", nl: { name: "Broedkamer-amber" } },
+            { name: "Facility black", hex: "#0b1016", nl: { name: "Complexzwart" } }
         ],
         blurb: "A reverse-horror game where you play as a parasite that infects defenceless hosts in a top-secret government facility.",
         genre: "Reverse Horror",
@@ -243,7 +252,16 @@ const projectsData = [
         itchLink: "https://greenygamedev.itch.io/project-parasite",
         gddLink: "assets/images/project-parasite/Project-Parasite_GDD.pdf",
         discordLink: "https://discord.gg/ePzPrk7P5m",
-        techIcons: ["unity.svg", "c-sharp.png", "blender.png", "photoshop.png", "artstation.svg"]
+        techIcons: ["unity.svg", "c-sharp.png", "blender.png", "photoshop.png", "artstation.svg"],
+        nl: {
+            tagline: "Ontsnap. Infecteer. Pas je aan.",
+            playLabel: "Speel de demo",
+            videoLabel: "Bekijk de devlog",
+            blurb: "Een omgekeerde horrorgame waarin je als parasiet weerloze gastheren infecteert in een topgeheim overheidscomplex.",
+            genre: "Omgekeerde horror",
+            duration: "aug 2024 - heden",
+            role: "Programmeur, ontwerper"
+        }
     },
     {
         title: "(Dis)Obey Me",

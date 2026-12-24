@@ -34,6 +34,8 @@ const hamburger = () => document.querySelector('.hamburger-menu');
 
 /** The thing covering the page, if any. While it is open only its own items count. */
 function openLayer() {
+    const languages = document.querySelector('.language-menu:not([hidden])');
+    if (languages) return { type: 'language', el: languages };
     const dialog = document.querySelector('dialog[open]');
     if (dialog) return { type: 'dialog', el: dialog };
     const image = document.getElementById('image-overlay');
@@ -210,7 +212,8 @@ function back() {
     const layer = openLayer();
     if (layer) {
         if (layer.type === 'dialog') return layer.el.close();
-        if (layer.type === 'image') window.closeOverlay();
+        if (layer.type === 'language') document.querySelector('.language-button').click();
+        else if (layer.type === 'image') window.closeOverlay();
         else hamburger().click();
         return restoreOpener();
     }

@@ -10,7 +10,7 @@ let saved;          // what is on disk: { data, content, hashes, images }
 let data;           // the same data, with your changes
 let content;        // page texts by slug
 let uploads = {};   // new images that are not saved yet: { path: { blob, url } }
-let view = { name: 'project', slug: '', tab: 'details' };
+let view = { name: 'project', slug: '', tab: 'details', language: 'en' };
 let busy = false;
 
 const $ = id => document.getElementById(id);
@@ -25,7 +25,7 @@ export function h(tag, properties = {}, ...children) {
         else if (name === 'value' || name === 'checked') element[name] = value;
         else element.setAttribute(name, value === true ? '' : value);
     }
-    element.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+    element.append(...children.flat(Infinity).filter(child => child !== null && child !== undefined && child !== false));
     return element;
 }
 export const button = (label, onclick, properties = {}) => h('button', { type: 'button', class: 'btn btn-plain', onclick, ...properties }, label);
@@ -209,7 +209,7 @@ function imageField(label, { get, add, clear, hint }) {
 
 let fieldCount = 0;
 /** optional: an empty field is left out of the file. parse: turns what you type into what is saved. */
-function field(object, key, label, { long, wide = long, hint, optional, type = 'text', choices, parse = value => value, changed } = {}) {
+function field(object, key, label, { long, wide = long, hint, optional, type = 'text', placeholder, choices, parse = value => value, changed } = {}) {
     const id = `field-${++fieldCount}`;
     const update = event => {
         const value = parse(event.target.value);
@@ -225,12 +225,26 @@ function field(object, key, label, { long, wide = long, hint, optional, type = '
         input = h('select', { id, onchange: update }, Object.entries(all).map(([name, text]) => h('option', { value: name }, text)));
         input.value = value;
     } else {
-        input = h(long ? 'textarea' : 'input', { id, type: long ? null : type, value, oninput: update });
+        input = h(long ? 'textarea' : 'input', { id, type: long ? null : type, value, lang: placeholder && 'nl', placeholder: placeholder?.(), oninput: update });
+        if (placeholder) input.addEventListener('focus', () => { input.placeholder = placeholder(); });
         // Show the id that was found in a pasted link
         input.addEventListener('change', () => { input.value = object[key] ?? ''; });
     }
     return h('div', { class: `field${wide ? ' wide' : ''}` }, h('label', { for: id }, label), input, hint && h('p', { class: 'hint' }, hint));
 }
+
+/** Dutch texts are in object.nl. Empty ones are left out, then the site shows the English text. */
+function setDutch(object, key, value) {
+    const { [key]: old, ...rest } = object.nl ?? {};
+    const nl = value?.length ? { ...object.nl, [key]: value } : rest;
+    if (Object.keys(nl).length) object.nl = nl; else delete object.nl;
+}
+
+const dutch = (object, key, label, { long, wide } = {}) => field({ [key]: object.nl?.[key] }, key, `${label} (Dutch)`, {
+    long, wide, placeholder: () => object[key] ?? '', changed: text => setDutch(object, key, text),
+});
+/** A field with the Dutch one next to it. */
+const both = (object, key, label, options) => [field(object, key, label, options), dutch(object, key, label, options)];
 
 function slider(object, { key, name, hint, min, max, step, unit }, changed) {
     const id = `field-${++fieldCount}`;
@@ -265,10 +279,24 @@ function list(items, name, draw, add) {
 const pairList = (items, name, first, second, hint) => [hint && h('p', { class: 'hint' }, hint),
     list(items, name, pair => [field(pair, 0, first), field(pair, 1, second)], () => { items.push(['', '']); })];
 
-const paragraphs = (object, key, label) => {
-    const holder = { text: object[key].join('\n\n') };
-    return field(holder, 'text', label, { long: true, hint: 'Leave an empty line between paragraphs.', changed: text => { object[key] = text.split(/\n\s*\n/).map(part => part.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean); } });
-};
+/** The Dutch version of such a list. It is a list of its own, so it can also have other facts. */
+function dutchPairs(object, key, name, first, second) {
+    const items = object.nl?.[key];
+    const title = h('h3', {}, 'In Dutch');
+    if (!items) return [title, h('p', { class: 'hint' }, 'The Dutch page shows the English list now.'), button('Translate this list', () => { setDutch(object, key, copy(object[key])); render(); })];
+    const [part] = pairList(items, name, first, second).filter(Boolean);
+    return [title, part, button('Use the English list', () => { setDutch(object, key, null); render(); })];
+}
+
+function paragraphs(object, key, label) {
+    const split = text => text.split(/\n\s*\n/).map(part => part.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    const join = list => (list ?? []).join('\n\n');
+    const hint = 'Leave an empty line between paragraphs.';
+    return [
+        field({ text: join(object[key]) }, 'text', label, { long: true, hint, changed: text => { object[key] = split(text); } }),
+        field({ text: join(object.nl?.[key]) }, 'text', `${label} (Dutch)`, { long: true, hint, placeholder: () => join(object[key]), changed: text => setDutch(object, key, split(text)) }),
+    ];
+}
 
 function chips(label, all, selected, { icon } = {}) {
     const box = h('div', { class: 'chips' });
@@ -321,8 +349,8 @@ function detailsTab(p) {
                 }))),
         group('Main texts', null, fields(
             field(p, 'title', 'Title', { changed: renderMenu }),
-            field(p, 'tagline', 'Tagline', { optional: true, hint: 'Short line under the title.' }),
-            field(p, 'blurb', 'Short description', { long: true, hint: 'On the project cards, the page header and in search results.' }))),
+            both(p, 'tagline', 'Tagline', { optional: true, hint: 'Short line under the title.' }),
+            both(p, 'blurb', 'Short description', { long: true, hint: 'On the project cards, the page header and in search results.' }))),
         group('Images', 'You can also drop an image on these.', fields(
             image('Banner', 'banner'),
             image('Logo', 'logo', { clear: () => delete p.logo, hint: 'Shown instead of the title in the homepage spotlight.' }),
@@ -332,22 +360,22 @@ function detailsTab(p) {
                 hint: 'Shown when someone shares the page. Cut to 1200 x 630. Without one, the banner is used.',
             }))),
         group('Key features', 'Shown on the project page and in the press kit.',
-            watched(p, 'features', features, 'feature', f => [field(f, 'title', 'Title'), field(f, 'text', 'Text', { long: true })], () => { features.push({ title: '', text: '' }); })),
+            watched(p, 'features', features, 'feature', f => [both(f, 'title', 'Title'), both(f, 'text', 'Text', { long: true })], () => { features.push({ title: '', text: '' }); })),
         group('Screenshots', 'The full image goes in the press kit, a lighter copy on the site. These show on the project page when there are key features.',
             watched(p, 'screenshots', shots, 'screenshot', s => [
                 imageField('Image', { get: () => s.image, add: file => useScreenshot(p, s, file) }),
-                field(s, 'alt', 'Description', { wide: true, hint: 'What you see in the image.' }),
+                both(s, 'alt', 'Description', { wide: true, hint: 'What you see in the image.' }),
             ], redraw => { pickImage(file => attempt(async () => { const shot = {}; await useScreenshot(p, shot, file); shots.push(shot); attach(p, 'screenshots', shots); redraw(); touch(); })); })),
         group('Facts', null, fields(
             field(p, 'type', 'Type', { choices: TYPES }), field(p, 'status', 'Status', { choices: STATUSES }),
-            field(p, 'date', 'Date', { type: 'date', hint: 'Only used to sort: newest first.' }), field(p, 'duration', 'Duration'),
-            field(p, 'genre', 'Genre'), field(p, 'platform', 'Platform'), field(p, 'engine', 'Engine'),
-            field(p, 'engineLabel', 'Label for engine', { optional: true, hint: 'For example Framework. Empty shows Engine.' }),
-            field(p, 'language', 'Language'), field(p, 'teamSize', 'Team size'), field(p, 'role', 'Role'),
+            field(p, 'date', 'Date', { type: 'date', hint: 'Only used to sort: newest first.' }), both(p, 'duration', 'Duration'),
+            both(p, 'genre', 'Genre'), both(p, 'platform', 'Platform'), field(p, 'engine', 'Engine'),
+            both(p, 'engineLabel', 'Label for engine', { optional: true, hint: 'For example Framework. Empty shows Engine.' }),
+            field(p, 'language', 'Language'), field(p, 'teamSize', 'Team size'), both(p, 'role', 'Role'),
             chips('Tags', allTags, p.tags), chips('Tech stack', icons, p.techIcons, { icon: true }))),
         group('Links', null, fields(
-            field(p, 'youtubeId', 'YouTube video', { parse: youtubeId, hint: 'Paste the link of the video.' }), field(p, 'videoLabel', 'Text on the video button', { optional: true }),
-            field(p, 'itchLink', 'itch.io'), field(p, 'playLabel', 'Text on the itch.io button', { optional: true }),
+            field(p, 'youtubeId', 'YouTube video', { parse: youtubeId, hint: 'Paste the link of the video.' }), both(p, 'videoLabel', 'Text on the video button', { optional: true }),
+            field(p, 'itchLink', 'itch.io'), both(p, 'playLabel', 'Text on the itch.io button', { optional: true }),
             field(p, 'githubLink', 'GitHub'), field(p, 'discordLink', 'Discord', { optional: true }),
             field(p, 'gddLink', 'Design document (GDD)', { wide: true, hint: 'A link, or the path of a file in assets.' }))),
     ];
@@ -359,21 +387,22 @@ async function useScreenshot(p, shot, file) {
     shot.image = image;
     shot.original = addOriginal(file, folder);
     // Keeps the order the other screenshots in the file have
-    const { alt = '' } = shot;
+    const { alt = '', nl } = shot;
     delete shot.alt;
-    shot.alt = alt;
+    delete shot.nl;
+    Object.assign(shot, { alt, ...(nl && { nl }) });
 }
 
 const downloads = (assets, folder) => group('Downloads', 'Files people can download, also packed in the "Download all" zip. The original file is used.',
     list(assets, 'download', asset => [
         imageField('File', { get: () => asset.file, add: file => { asset.file = addOriginal(file, folder); } }),
-        field(asset, 'label', 'Name'), field(asset, 'group', 'Group', { hint: 'For example Logos.' }),
+        both(asset, 'label', 'Name'), both(asset, 'group', 'Group', { hint: 'For example Logos.' }),
         checkbox('Show on a dark background', asset.dark, on => setFlag(asset, 'dark', on)),
     ], redraw => { pickImage(file => attempt(async () => { assets.push({ group: assets.at(-1)?.group ?? 'Artwork', label: '', file: addOriginal(file, folder) }); redraw(); touch(); })); }));
 
 const pressTexts = block => group('Texts', null, fields(
-    field(block, 'intro', 'Introduction', { long: true, hint: 'Under the title.' }),
-    field(block, 'short', 'Short description', { long: true }),
+    both(block, 'intro', 'Introduction', { long: true, hint: 'Under the title.' }),
+    both(block, 'short', 'Short description', { long: true }),
     paragraphs(block, 'long', 'Long description')));
 
 const LINK_HINT = 'The second box can hold a link: <a href="https://...">text</a>';
@@ -394,12 +423,12 @@ function pressTab(p) {
     const colors = p.colors ?? [];
     return [toggle, pressTexts(game),
         group('Facts', 'Genre, platform, status and features come from Details.', fields(
-            field(game, 'releaseDate', 'Release date'), field(game, 'price', 'Price'),
+            both(game, 'releaseDate', 'Release date'), both(game, 'price', 'Price'),
             p.youtubeId && imageField('Video image', { get: () => game.videoImage, add: async file => { game.videoImage = await addImage(file, `assets/images/${p.slug}`); }, hint: 'The picture of the video before it plays.' }))),
-        group('Credits', null, ...pairList(game.credits, 'credit', 'Name', 'Did what')),
+        group('Credits', null, ...pairList(game.credits, 'credit', 'Name', 'Did what'), ...dutchPairs(game, 'credits', 'Dutch credit', 'Name', 'Did what')),
         group('Colours', 'The colours of the game, for the press page. The homepage spotlight can use them too; without them it is green.',
             watched(p, 'colors', colors, 'colour', color => [
-                field(color, 'name', 'Name'), field(color, 'hex', 'Colour', { type: 'color' }),
+                both(color, 'name', 'Name'), field(color, 'hex', 'Colour', { type: 'color' }),
                 field(color, 'use', 'Use on homepage', { optional: true, choices: { '': 'Nowhere', button: 'Main button', text: 'Small text' } }),
             ], () => { colors.push({ name: '', hex: '#808080' }); })),
         downloads(data.kits[p.slug].assets, `assets/images/${p.slug}`)];
@@ -410,12 +439,20 @@ function projectScreen(p) {
     const body = h('div');
     const isOnline = saved.data.projects.some(project => project.slug === p.slug && !project.hidden);
     const hasPress = saved.data.projects.some(project => project.slug === p.slug && project.pressKit);
-    const target = view.tab === 'press' && hasPress ? `press-${p.slug}.html` : `${p.slug}.html`;
+    const isDutch = view.tab === 'text' && view.language === 'nl';
+    const target = (isDutch ? 'nl/' : '') + (view.tab === 'press' && hasPress ? `press-${p.slug}.html` : `${p.slug}.html`);
     if (view.tab === 'text') {
-        editPage(body, {
-            html: content[p.slug] ?? newPageHTML(p.title),
+        const key = isDutch ? `nl/${p.slug}` : p.slug;
+        const english = content[p.slug] ?? newPageHTML(p.title);
+        body.append(h('div', { class: 'chips languages', role: 'group', 'aria-label': 'Language' }, Object.entries({ en: 'English', nl: 'Nederlands' }).map(([language, label]) =>
+            h('button', { type: 'button', 'aria-pressed': String(view.language === language), onclick: () => go({ ...view, language }) }, label))));
+        if (isDutch && content[key] === undefined) {
+            body.append(h('p', {}, 'There is no Dutch text yet, so the Dutch page shows the English one.'),
+                button('Start with a copy of the English text', () => { content[key] = english; render(); }, { class: 'btn btn-green' }));
+        } else editPage(body, {
+            html: content[key] ?? english,
             folder: `assets/images/${p.slug}`,
-            change: html => { content[p.slug] = html; touch(); },
+            change: html => { content[key] = html; touch(); },
         });
     } else body.append(...(view.tab === 'press' ? pressTab(p) : detailsTab(p)));
     return [
@@ -429,7 +466,7 @@ function projectScreen(p) {
 const studioScreen = () => [
     h('div', { class: 'head' }, h('h1', {}, 'Studio press kit'), h('a', { class: 'btn btn-plain', href: '/press.html', target: '_blank' }, 'View saved page')),
     pressTexts(data.studio),
-    group('Facts', null, ...pairList(data.studio.facts, 'fact', 'Name', 'Value', LINK_HINT)),
+    group('Facts', null, ...pairList(data.studio.facts, 'fact', 'Name', 'Value', LINK_HINT), ...dutchPairs(data.studio, 'facts', 'Dutch fact', 'Name', 'Value')),
     group('Channels', null, ...pairList(data.studio.channels, 'channel', 'Name', 'Link')),
     downloads(data.kits.studio.assets, 'assets/images/press'),
     group('Contact', 'Used on the press pages. The contact page has its own.', fields(field(data, 'email', 'Email'))),
@@ -442,12 +479,12 @@ function homeScreen() {
     return [
         h('div', { class: 'head' }, h('h1', {}, 'Homepage'), h('a', { class: 'btn btn-plain', href: '/index.html#latest', target: '_blank' }, 'View saved page')),
         group('Latest from us', 'The site sorts these by date and shows the newest four.', list(data.posts, 'video', post => [
-            field(post, 'title', 'Title'), field(post, 'date', 'Date', { type: 'date' }),
-            post.type === 'video' ? field(post, 'youtubeId', 'YouTube video', { parse: youtubeId, hint: 'Paste the link of the video.' }) : field(post, 'blurb', 'Text', { optional: true }),
+            both(post, 'title', 'Title'), field(post, 'date', 'Date', { type: 'date' }),
+            post.type === 'video' ? field(post, 'youtubeId', 'YouTube video', { parse: youtubeId, hint: 'Paste the link of the video.' }) : both(post, 'blurb', 'Text', { optional: true }),
             image(post, post.type === 'video' && 'The thumbnail of the video.'), shown(post),
         ], () => { data.posts.unshift({ type: 'video', youtubeId: '', title: '', date: today, image: '' }); })),
         group('Made at Epic Youth', 'The views of new ads start counting after the next daily update.', list(data.ads, 'ad', ad => [
-            field(ad, 'title', 'Title'), field(ad, 'tiktokId', 'TikTok video', { parse: tiktokId, hint: 'Paste the full link of the video.' }), image(ad, 'Upright, like 540 x 960.'), shown(ad),
+            both(ad, 'title', 'Title'), field(ad, 'tiktokId', 'TikTok video', { parse: tiktokId, hint: 'Paste the full link of the video.' }), image(ad, 'Upright, like 540 x 960.'), shown(ad),
         ], () => { data.ads.push({ tiktokId: '', title: '', image: '' }); })),
         group('Worked with', null, list(data.logos, 'logo', logo => [
             field(logo, 'name', 'Name'), field(logo, 'url', 'Website', { optional: true }), image(logo), shown(logo),
@@ -541,7 +578,7 @@ function newProject() {
         });
         content[draft.slug] = newPageHTML(draft.title.trim());
         $('dialog').close();
-        go({ name: 'project', slug: draft.slug, tab: 'details' });
+        go({ name: 'project', slug: draft.slug, tab: 'details', language: 'en' });
     };
     show('New project', fields(title, slug), h('p', { class: 'hint' }, 'It starts hidden, so you can finish it first. It needs a short description and a banner before you can save.'), error,
         h('div', { class: 'button-row' }, button('Cancel', () => $('dialog').close()), button('Create', create, { class: 'btn btn-green' })));
@@ -562,7 +599,7 @@ function renderMenu() {
         item('Homepage', { name: 'home' }), item('Studio press kit', { name: 'studio' }), item('Colours, fonts and grain', { name: 'style' }),
         h('h2', {}, 'Projects'),
         ...[...data.projects].sort((a, b) => Boolean(a.hidden) - Boolean(b.hidden) || b.date.localeCompare(a.date))
-            .map(p => item(p.title || p.slug, { name: 'project', slug: p.slug, tab: view.name === 'project' ? view.tab : 'details' }, p.hidden ? 'Hidden' : '')),
+            .map(p => item(p.title || p.slug, { name: 'project', slug: p.slug, tab: view.name === 'project' ? view.tab : 'details', language: view.language }, p.hidden ? 'Hidden' : '')),
         button('New project', newProject));
 }
 

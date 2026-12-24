@@ -40,6 +40,7 @@ function initTagFiltering() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    if (window.siteLanguage?.leaving) return; // on the way to the other language
     prepareIntro();
     try { sessionStorage.setItem('greeny_visited', '1'); } catch { /* storage is blocked: no intro either */ }
     initAchievements();
