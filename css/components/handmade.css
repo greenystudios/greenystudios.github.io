@@ -172,9 +172,13 @@ body { position: relative; }
 .plant-strelitzia { --shape: url('../../assets/images/ink/plant-strelitzia.svg'); }
 /* Hangs from the menu */
 .plant.plant-pothos { --shape: url('../../assets/images/ink/plant-pothos.svg'); --size: clamp(230px, 24vw, 430px); top: calc(var(--nav-height) - 20px); aspect-ratio: 460 / 740; transform-origin: 50% 0; animation-duration: 21s; }
-/* Someone who is turning into a plant. It has to be recognisable, so all of it is on the screen. */
-.plant.plant-human { --shape: url('../../assets/images/ink/plant-human.svg'); --size: clamp(190px, 19vw, 350px); --reach: 170px; aspect-ratio: 420 / 850; transform-origin: 50% 100%; animation-duration: 24s; }
+/* By day a tree, at night someone who is turning into one. Leans into the page from the edge, with the roots partly off the screen. */
+.plant.plant-human { --shape: url('../../assets/images/ink/plant-tree.svg'); --size: clamp(190px, 19vw, 350px); --edge: -50px; margin-top: 90px; aspect-ratio: 420 / 850; transform: rotate(-9deg); transform-origin: 50% 100%; animation-duration: 24s; }
+.dark-mode .plant.plant-human { --shape: url('../../assets/images/ink/plant-human.svg'); }
 .plant-human i { opacity: calc(var(--plant-strength) * 1.5); }
+/* This one stands on the bottom edge of its section. No parallax, or it would slide off the edge. */
+section[data-plant-slot] { position: relative; }
+section[data-plant-slot] > .plant { top: auto; bottom: 0; z-index: 60; animation-name: sway; }
 @keyframes sway { from { rotate: -.7deg; } to { rotate: .8deg; } }
 
 /* At night a flower opens between the ribs. The picture has its own colour: a coloured box with a mask showed its edges. */
