@@ -1,13 +1,28 @@
-import { projects } from './projects-data.js';
+import { projects, projectUrl, statusLabel } from './projects-data.js';
 import { initExpandables } from './expandable-section.js';
 
 // Not every project has its own itch page; those link to the studio profile.
-const itchLabel = p => /itch\.io\/.+/.test(p.itchLink) ? 'Play on itch.io' : 'Our itch.io page';
+const itchLabel = p => p.playLabel || (/itch\.io\/.+/.test(p.itchLink) ? 'Play on itch.io' : 'Our itch.io page');
+
+/** Key features, screenshots and an invitation. Projects without features skip all of it. */
+function playerHTML(p) {
+    if (!p.features?.length) return '';
+    const shots = p.screenshots || [];
+    return `
+        <h2>Key Features</h2>
+        <ul class="key-features">${p.features.map(f => `<li><h3>${f.title}</h3><p>${f.text}</p></li>`).join('')}</ul>
+        ${shots.length ? `<h2>Screenshots</h2>
+        <div class="shots">${shots.map(s => `<button type="button" onclick="openOverlay(this.firstElementChild)"><img src="${s.image}" alt="${s.alt}" loading="lazy"></button>`).join('')}</div>` : ''}
+        ${p.discordLink ? `<div class="join-box">
+            <div><h2>Help shape ${p.title}</h2><p>Tell us what you think of it and follow the progress on Discord.</p></div>
+            <a href="${p.discordLink}" class="btn btn-purple" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+        </div>` : ''}`;
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
     // 1. Get the project ID from the URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const projectId = urlParams.get('id');
+    // Pages made by tools/build-pages.mjs name their project; older links use project.html?id=
+    const projectId = document.documentElement.dataset.project || new URLSearchParams(window.location.search).get('id');
 
     if (!projectId) {
         document.getElementById('dynamic-content-placeholder').innerHTML = '<p>No project specified.</p>';
@@ -22,6 +37,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
+    // An old address points search engines to the project's own page
+    if (!document.querySelector('link[rel="canonical"]')) {
+        const canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        canonical.href = new URL(projectUrl(project), location.href).href;
+        document.head.append(canonical);
+    }
+
     // 3. Populate Header
     document.title = `${project.title} | Greeny Studios`;
     
@@ -30,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('header-type').textContent = (project.type === 'GameJam' ? 'Jam' : project.type === 'Personal' ? 'In-House' : project.type).toUpperCase() + ' PROJECT';
     document.getElementById('header-title').textContent = project.title;
-    document.getElementById('header-genre').textContent = project.genre || '';
+    document.getElementById('header-genre').textContent = project.tagline || project.genre || '';
     document.getElementById('header-blurb').textContent = project.blurb;
 
     // Header Tags
@@ -50,11 +73,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (project.githubLink) {
         buttonsHtml += `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="assets/images/icons/github.png" alt=""> Source Code</a>`;
     }
-    if (project.gddLink) {
-        buttonsHtml += `<a href="${project.gddLink}" target="_blank" rel="noopener noreferrer" class="btn-source"><img src="assets/images/icons/file.png" alt=""> View GDD</a>`;
-    }
     if (project.discordLink) {
-        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="btn-demo">Follow on Discord <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
+        buttonsHtml += `<a href="${project.discordLink}" target="_blank" rel="noopener noreferrer" class="${project.itchLink ? 'btn-source' : 'btn-demo'}">Follow on Discord <img src="assets/images/icons/arrow-right.png" alt=""></a>`;
     }
     buttonsContainer.innerHTML = buttonsHtml;
 
@@ -79,7 +99,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const detailsList = document.getElementById('sidebar-details');
     detailsList.innerHTML = `
         <dt><img src="assets/images/icons/status.svg" alt="" class="detail-icon">STATUS:</dt>
-        <dd>${project.status || 'Unknown'}</dd>
+        <dd>${statusLabel(project) || 'Unknown'}</dd>
         <dt><img src="assets/images/icons/type.svg" alt="" class="detail-icon">TYPE:</dt>
         <dd>${project.type === 'Personal' ? 'In-House' : project.type || 'Unknown'}</dd>
         <dt><img src="assets/images/icons/duration.svg" alt="" class="detail-icon">DURATION:</dt>
@@ -112,6 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (project.githubLink) sidebarLinksHtml += `<li><a href="${project.githubLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/github.png" alt=""> GitHub Repository <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
     if (project.gddLink) sidebarLinksHtml += `<li><a href="${project.gddLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/file.png" alt=""> GDD Document <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
     if (project.discordLink) sidebarLinksHtml += `<li><a href="${project.discordLink}" target="_blank" rel="noopener noreferrer"><img src="assets/images/icons/chat.png" alt=""> Follow on Discord <img src="assets/images/icons/arrow-right.png" class="external-icon"></a></li>`;
+    if (project.pressKit) sidebarLinksHtml += `<li><a href="press-${project.slug}.html"><img src="assets/images/icons/folder.png" alt=""> Press Kit <img src="assets/images/icons/arrow-right.png" class="external-icon" alt=""></a></li>`;
     linksList.innerHTML = sidebarLinksHtml;
 
     // 5. Fetch and inject dynamic content (About + Contributions)
@@ -121,7 +142,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             throw new Error(`Failed to load content for ${project.slug}`);
         }
         const html = await response.text();
-        document.getElementById('dynamic-content-placeholder').innerHTML = html;
+        const content = document.getElementById('dynamic-content-placeholder');
+        content.innerHTML = html;
+        // What you do in the game comes before how it was made
+        content.querySelector('.contributions')?.insertAdjacentHTML('beforebegin', playerHTML(project));
         
         // Re-initialize code snippets if highlight.js exists
         if (window.hljs) {

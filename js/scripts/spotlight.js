@@ -1,0 +1,28 @@
+import { featuredProject, projectUrl, statusLabel } from './projects-data.js';
+
+/** The big game banner at the top of the homepage. */
+export function renderSpotlight() {
+    const section = document.querySelector('.spotlight');
+    if (!section) return;
+    const p = featuredProject;
+    if (!p) return section.remove();
+
+    section.style.backgroundImage = `url('${p.banner}')`;
+    if (p.spotlightView) {
+        section.style.setProperty('--position', p.spotlightView.position);
+        section.style.setProperty('--size', p.spotlightView.size);
+    }
+    const facts = [statusLabel(p), p.genre, p.platform].filter(Boolean).join(' · ');
+    section.innerHTML = `
+        <div class="wrap">
+            <p class="spotlight-facts">${facts}</p>
+            <h2>${p.logo ? `<img src="${p.logo}" alt="${p.title}">` : p.title}</h2>
+            ${p.tagline ? `<p class="spotlight-tagline">${p.tagline}</p>` : ''}
+            <p class="spotlight-blurb">${p.blurb}</p>
+            <div class="button-row">
+                ${p.itchLink ? `<a href="${p.itchLink}" class="btn btn-green" target="_blank" rel="noopener noreferrer">${p.playLabel || 'Play on itch.io'} <span class="arrow" aria-hidden="true">→</span></a>` : ''}
+                ${p.youtubeId ? `<a href="https://www.youtube.com/watch?v=${p.youtubeId}" class="btn btn-plain" target="_blank" rel="noopener noreferrer" data-youtube="${p.youtubeId}" data-title="${p.title}">${p.videoLabel || 'Watch the video'}</a>` : ''}
+                <a href="${projectUrl(p)}" class="btn btn-plain">About the game</a>
+            </div>
+        </div>`;
+}

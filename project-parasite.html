@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Made by tools/build-pages.mjs, changes here get lost -->
+<html lang="en" data-project="project-parasite">
+
+<head>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Parasite | Greeny Studios</title>
+    <meta name="description" content="A reverse-horror game where you play as a parasite that infects defenceless hosts in a top-secret government facility.">
+    <meta property="og:title" content="Project Parasite | Greeny Studios">
+    <meta property="og:description" content="A reverse-horror game where you play as a parasite that infects defenceless hosts in a top-secret government facility.">
+    <meta property="og:image" content="https://greenystudios.github.io/assets/images/og/project-parasite.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="assets/images/Greeny150x150Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/global.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/components/mascot.css">
+    <link rel="stylesheet" href="css/components/card.css">
+    <link rel="stylesheet" href="css/pages/project-page.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/vs2015.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
+    <script type="module" src="/js/scripts/project-renderer.js"></script>
+    <script type="module" src="/js/scripts/main.js"></script>
+    <meta property="og:url" content="https://greenystudios.github.io/project-parasite.html">
+    <link rel="canonical" href="https://greenystudios.github.io/project-parasite.html">
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+
+    <header class="project-header" id="project-header">
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <div class="header-top">
+                <a class="back-btn" href="projects.html">← Back to Our Work</a>
+            </div>
+            
+            <div class="header-main">
+                <div class="header-text">
+                    <span class="project-type-tag" id="header-type"></span>
+                    <h1 class="project-title" id="header-title"></h1>
+                    <p class="project-genre" id="header-genre"></p>
+                    <p class="project-blurb" id="header-blurb"></p>
+                    
+                    <div class="project-tags-row" id="header-tags-row">
+                        <!-- Tags injected here -->
+                    </div>
+                    
+                    <div class="header-buttons" id="header-buttons">
+                        <!-- Buttons injected here -->
+                    </div>
+                </div>
+                
+                <div class="header-trailer" id="header-trailer-container">
+                    <!-- Trailer injected here -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+            <main class="project-layout">
+            <div class="project-content">
+                <section class="content-section">
+                    <div class="section-title">
+                        <h2>About the Project</h2>
+                    </div>
+                    <div id="dynamic-content-placeholder">
+                        <p>Loading project details...</p>
+                    </div>
+                </section>
+            </div>
+            
+            <aside class="project-sidebar">
+                <section class="sidebar-section">
+                    <div class="section-title">
+                        <h2>Project Details</h2>
+                    </div>
+                    <dl class="details-list" id="sidebar-details">
+                        <!-- Details injected here -->
+                    </dl>
+                </section>
+                
+                <section class="sidebar-section">
+                    <div class="section-title">
+                        <h2>Tech Stack</h2>
+                    </div>
+                    <div class="tech-stack-icons" id="sidebar-tech">
+                        <!-- Tech icons injected here -->
+                    </div>
+                </section>
+                
+                <section class="sidebar-section">
+                    <div class="section-title">
+                        <h2>Links</h2>
+                    </div>
+                    <ul class="links-list" id="sidebar-links">
+                        <!-- Links injected here -->
+                    </ul>
+                </section>
+            </aside>
+        </main>
+
+    <!-- Image Overlay (kept for zoomed images if needed) -->
+    <div id="image-overlay">
+        <div class="overlay-content">
+            <button class="close-button" onclick="closeOverlay()" aria-label="Close">&times;</button>
+            <img id="overlay-image" alt="Enlarged Image">
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+</body>
+
+</html>

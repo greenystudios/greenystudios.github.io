@@ -1,4 +1,22 @@
+// Easiest way to change this: the editor, tools/_admin/Open admin.cmd
+//
 // Projects with "hidden: true" are left out of the whole site, including their own page.
+//
+// After changing this file, run: node tools/build-pages.mjs   (it makes each project's own page and the sitemap)
+//
+// Optional fields:
+//   featured: true    the big spotlight at the top of the homepage (the first one found is used)
+//   tagline           short line under the title
+//   playLabel         text on the itch.io button
+//   videoLabel        text on the spotlight's video button
+//   features          [{ title, text }], shown as "Key features"
+//   spotlightView     { position, size } of the banner in the spotlight on wide screens, to keep the subject
+//                     clear of the text
+//   logo              image shown instead of the title in the spotlight
+//   screenshots       [{ image, original, alt }]: a light version for the site (max 1600 px wide, .webp, in
+//                     assets/images/SLUG/screenshots/web) and the full one for the press kit (in .../screenshots).
+//                     Run python tools/build_press_zips.py after adding some.
+//   pressKit: true    makes press-SLUG.html, its texts are in press-data.js
 const projectsData = [
     {
         title: "Greeny's Creator Toolkit",
@@ -172,7 +190,28 @@ const projectsData = [
     {
         title: "Project Parasite",
         slug: "project-parasite",
-        banner: "assets/images/project-parasite/banner.webp",
+        banner: "assets/images/project-parasite/key-art.webp",
+        spotlightView: { position: "0% 58%", size: "128% auto" },
+        logo: "assets/images/project-parasite/logo.webp",
+        featured: true,
+        pressKit: true,
+        tagline: "Escape. Infect. Adapt.",
+        playLabel: "Play the demo",
+        videoLabel: "Watch the devlog",
+        features: [
+            { title: "Take over living hosts", text: "Possess staff and lab creatures, and use them to reach places a parasite can't." },
+            { title: "Stealth, combat and puzzles", text: "Every encounter mixes them, so think before you strike." },
+            { title: "Break your way through", text: "Destroy vents and shatter incubation pods to open up new paths." },
+            { title: "Stay out of sight", text: "Security cameras sweep the facility. Get caught and guards head for the spot where you were last seen." }
+        ],
+        screenshots: [
+            { image: "assets/images/project-parasite/screenshots/web/01-spawn.webp", original: "assets/images/project-parasite/screenshots/01-spawn.png", alt: "The parasite escapes from the incubation room" },
+            { image: "assets/images/project-parasite/screenshots/web/02-multi-wield.webp", original: "assets/images/project-parasite/screenshots/02-multi-wield.png", alt: "Fighting with several weapons at once" },
+            { image: "assets/images/project-parasite/screenshots/web/03-ceiling-mutant.webp", original: "assets/images/project-parasite/screenshots/03-ceiling-mutant.png", alt: "A mutated host on the ceiling" },
+            { image: "assets/images/project-parasite/screenshots/web/04-level-one.webp", original: "assets/images/project-parasite/screenshots/04-level-one.png", alt: "The first level" },
+            { image: "assets/images/project-parasite/screenshots/web/05-interact.webp", original: "assets/images/project-parasite/screenshots/05-interact.png", alt: "Using a host to grab things" },
+            { image: "assets/images/project-parasite/screenshots/web/06-eating.webp", original: "assets/images/project-parasite/screenshots/06-eating.png", alt: "Feeding on a host, up close" }
+        ],
         blurb: "A reverse-horror game where you play as a parasite that infects defenceless hosts in a top-secret government facility.",
         genre: "Reverse Horror",
         type: "Personal",
@@ -180,7 +219,7 @@ const projectsData = [
         dataTags: "3D Artist GameDesigner Programmer Unity",
         date: "2026-01-01",
         status: "Ongoing",
-        duration: "8 Aug 2024 - 31 Jan 2025",
+        duration: "Aug 2024 - Present",
         engine: "Unity",
         language: "C#",
         teamSize: "1",
@@ -190,6 +229,7 @@ const projectsData = [
         githubLink: "",
         itchLink: "https://greenygamedev.itch.io/project-parasite",
         gddLink: "assets/images/project-parasite/Project-Parasite_GDD.pdf",
+        discordLink: "https://discord.gg/ePzPrk7P5m",
         techIcons: ["unity.svg", "c-sharp.png", "blender.png", "photoshop.png", "artstation.svg"]
     },
     {
@@ -220,3 +260,7 @@ const projectsData = [
 
 // Sort newest to oldest using localeCompare for robust date string comparison
 export const projects = projectsData.filter(p => !p.hidden).sort((a, b) => b.date.localeCompare(a.date));
+
+export const featuredProject = projects.find(p => p.featured);
+export const projectUrl = p => `${p.slug}.html`;
+export const statusLabel = p => p.status === 'Ongoing' ? 'In development' : p.status;

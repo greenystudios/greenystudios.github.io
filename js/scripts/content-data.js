@@ -1,3 +1,5 @@
+// Easiest way to change this: the editor, tools/_admin/Open admin.cmd
+//
 // Everything in "Latest from us", "Made at Epic Youth" and "Worked with" on the homepage.
 //
 // Add a video:    copy a video block, change youtubeId, title and date, and save its thumbnail

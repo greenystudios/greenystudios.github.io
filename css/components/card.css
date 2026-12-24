@@ -39,6 +39,7 @@
 
 .project-card .project-type-tag { margin-top: -14px; transform: translateZ(16px); }
 .project-card h3 { margin: 12px 0 6px; font-size: 1.2rem; transform: translateZ(12px); }
+.card-facts { margin-bottom: 8px; color: var(--green-text); font-size: .9rem; font-weight: 600; line-height: 1.4; transform: translateZ(10px); }
 .project-card p { color: var(--muted); font-size: .97rem; line-height: 1.5; transform: translateZ(8px); }
 .project-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
 .project-card .tags span { padding: 2px 10px; border-radius: 7px; background: var(--tag-color); font-size: .82rem; font-weight: 500; }
