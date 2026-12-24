@@ -1,0 +1,50 @@
+<!-- Made by tools/build-pages.mjs, changes here get lost -->
+<nav class="site-nav" aria-label="Hoofdmenu">
+    <a href="index.html" class="logo" aria-label="Naar de homepage van Greeny Studios">
+        <img class="logo-light" src="/assets/images/brand/Greeny-Studios.webp" width="121" height="46" alt="Greeny Studios">
+        <img class="logo-dark" src="/assets/images/brand/Greeny-Studios_Dark-Mode.webp" width="121" height="46" alt="Greeny Studios">
+    </a>
+    <ul class="desktop-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Over ons</a></li>
+        <li><a href="projects.html">Ons werk</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-purple">Neem contact op <span class="arrow" aria-hidden="true">→</span></a>
+    <!-- A lantern on a chain: dark mode lights it. See js/scripts/lantern.js -->
+    <div class="lantern">
+        <svg class="lantern-chain" aria-hidden="true"></svg>
+        <button id="theme-toggle" aria-label="Donkere modus" aria-pressed="false" data-flame="out">
+            <svg viewBox="0 0 64 90" aria-hidden="true">
+                <g class="smoke"><path d="M37 14c13-5 2-12 11-19s-1-12 8-19 1-10 6-15"/><path d="M39 17c18-3 9-12 18-17s2-13 10-18 2-9 7-13"/></g>
+                <path class="glass" d="M17 29h30l4 40H13z"/>
+                <path class="metal" d="M27 57.5h10V69H27z"/>
+                <path d="M32 57v-4"/>
+                <g class="flame"><path d="M32 31c7.5 8.5 9 12.5 9 16a9 9 0 0 1-18 0c0-3.5 1.5-7.5 9-16z"/><path class="core" d="M32 41c3.5 4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1-4.5 4.5-8.5z"/></g>
+                <path class="sparks" d="M32 46v-7M26 48l-5-5M38 48l5-5M25 54h-6M39 54h6"/>
+                <path class="shine" d="M21.5 35l-2 20"/>
+                <circle class="ring" cx="32" cy="6" r="4.5"/>
+                <path class="metal" d="M27 11h10v5H27zM12 29c2-9 9-13 20-13s18 4 20 13zM11 69h42v6H11zM16 75h32l3 9H13z"/>
+            </svg>
+        </button>
+    </div>
+    <!-- The flags and addresses come from js/scripts/language-menu.js -->
+    <div class="language">
+        <button type="button" class="language-button" aria-label="Taal" aria-expanded="false" aria-controls="language-menu"><img width="30" height="20" alt=""></button>
+        <ul class="language-menu" id="language-menu" hidden>
+            <li><a href="/nl/" hreflang="nl" lang="nl"><img width="30" height="20" alt="">Nederlands</a></li>
+            <li><a href="/" hreflang="en" lang="en"><img width="30" height="20" alt="">English</a></li>
+        </ul>
+    </div>
+    <button class="hamburger-menu" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<div class="overlay">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Over ons</a></li>
+        <li><a href="projects.html">Ons werk</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</div>

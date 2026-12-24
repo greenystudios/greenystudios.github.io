@@ -13,13 +13,14 @@ export const FILES = {
     style: 'css/base/variables.css',
     fonts: 'css/base/fonts.css',
 };
-export const contentFile = slug => `assets/content/projects/${slug}.html`;
+/** The page text of a project. The Dutch one has "nl/" before its slug. */
+export const contentFile = key => key.startsWith('nl/') ? `assets/content/nl/projects/${key.slice(3)}.html` : `assets/content/projects/${key}.html`;
 export const hash = text => createHash('sha256').update(text).digest('hex');
 
 // A new field gets the place it has in the other projects
 const PROJECT_FIELDS = ['title', 'slug', 'hidden', 'banner', 'spotlightView', 'logo', 'featured', 'pressKit', 'tagline', 'playLabel',
-    'videoLabel', 'features', 'screenshots', 'colors', 'blurb', 'genre', 'type', 'tags', 'dataTags', 'date', 'status', 'duration', 'engineLabel',
-    'engine', 'language', 'teamSize', 'role', 'platform', 'youtubeId', 'githubLink', 'itchLink', 'gddLink', 'discordLink', 'techIcons'];
+    'videoLabel', 'gameplay', 'joinImage', 'features', 'screenshots', 'colors', 'blurb', 'genre', 'type', 'tags', 'dataTags', 'date', 'status', 'duration', 'engineLabel',
+    'engine', 'language', 'teamSize', 'role', 'platform', 'youtubeId', 'githubLink', 'itchLink', 'gddLink', 'discordLink', 'techIcons', 'nl'];
 
 const place = key => (PROJECT_FIELDS.indexOf(key) + 1) || PROJECT_FIELDS.length + 1;
 const orderProject = project => Object.fromEntries(Object.entries(project).sort(([a], [b]) => place(a) - place(b)));
@@ -46,10 +47,10 @@ function format(value, style, path = [], indent = '') {
     return isList ? `[${items.join(', ')}]` : `{ ${items.join(', ')} }`;
 }
 
-const projectStyle = { mark: '"', indent: '    ', spread: path => path.length < 2 || (path.length === 2 && ['features', 'screenshots', 'colors'].includes(path[1])) };
+const projectStyle = { mark: '"', indent: '    ', spread: path => path.length < 2 || (path.length === 2 && ['features', 'screenshots', 'colors', 'nl'].includes(path[1])) };
 const contentStyle = { mark: '"', indent: '    ', spread: path => path.length < 2 };
-const studioStyle = { mark: "'", indent: '    ', trailingComma: true, spread: path => path.length < 2 };
-const gamesStyle = { mark: "'", indent: '    ', trailingComma: true, spread: (path, value) => path.length < 2 || path[1] === 'long' && path.length === 2 || path.length === 2 && value.length > 1 };
+const studioStyle = { mark: "'", indent: '    ', trailingComma: true, spread: path => path.length < 2 || path[0] === 'nl' && path.length === 2 };
+const gamesStyle = { mark: "'", indent: '    ', trailingComma: true, spread: (path, value) => path.length < 2 || path.length === 2 && (path[1] === 'nl' || path[1] === 'long' || value.length > 1) || path[1] === 'nl' && path.length === 3 };
 const kitsStyle = { mark: '"', indent: '  ', quoteKeys: true, spread: path => path.length < 3 };
 
 /** The part of the file between `NAME = ` and the `;` that ends it. */

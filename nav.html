@@ -1,7 +1,7 @@
 <nav class="site-nav" aria-label="Main">
     <a href="index.html" class="logo" aria-label="Greeny Studios home">
-        <img class="logo-light" src="assets/images/Greeny-Studios.webp" width="121" height="46" alt="Greeny Studios">
-        <img class="logo-dark" src="assets/images/Greeny-Studios_Dark-Mode.webp" width="121" height="46" alt="Greeny Studios">
+        <img class="logo-light" src="/assets/images/brand/Greeny-Studios.webp" width="121" height="46" alt="Greeny Studios">
+        <img class="logo-dark" src="/assets/images/brand/Greeny-Studios_Dark-Mode.webp" width="121" height="46" alt="Greeny Studios">
     </a>
     <ul class="desktop-nav">
         <li><a href="index.html">Home</a></li>
@@ -26,6 +26,14 @@
                 <path class="metal" d="M27 11h10v5H27zM12 29c2-9 9-13 20-13s18 4 20 13zM11 69h42v6H11zM16 75h32l3 9H13z"/>
             </svg>
         </button>
+    </div>
+    <!-- The flags and addresses come from js/scripts/language-menu.js -->
+    <div class="language">
+        <button type="button" class="language-button" aria-label="Language" aria-expanded="false" aria-controls="language-menu"><img width="30" height="20" alt=""></button>
+        <ul class="language-menu" id="language-menu" hidden>
+            <li><a href="/nl/" hreflang="nl" lang="nl"><img width="30" height="20" alt="">Nederlands</a></li>
+            <li><a href="/" hreflang="en" lang="en"><img width="30" height="20" alt="">English</a></li>
+        </ul>
     </div>
     <button class="hamburger-menu" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>

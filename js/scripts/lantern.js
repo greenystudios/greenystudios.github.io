@@ -3,6 +3,7 @@
 //
 // The chain is a row of points at fixed distances (Verlet integration). The last one is the weight of the lantern.
 import { scrollWind } from './scroll-wind.js';
+import { unlock } from './achievements.js';
 
 const STEP = 1 / 120;          // seconds, the same on every screen
 const PASSES = 16;             // more makes the chain stiffer
@@ -14,6 +15,8 @@ const LINK_LENGTH = 11.5;      // px, about
 const LANTERN_WEIGHT = 8;      // a link is 1
 const MIDDLE = 0.55;           // where the weight is in the lantern, from the top
 const MAX_THROW = 2200;        // px per second
+const THROW_FROM = 500;        // px per second
+const PULL_FROM = 0.4;         // share of the chain, pulled this far aside it swings without a throw
 const DRAG_FROM = 6;           // px, less is a click
 const BUMP_FROM = 500;         // px per second, slower cursors go for a click
 const BUMP_PAUSE = 150;        // ms
@@ -217,9 +220,11 @@ export function initLantern() {
     }, { signal });
     const release = event => {
         if (event.pointerId !== grab?.id) return;
+        const wasDrag = Boolean(grab.offset);
         grab = null;
         lamp.classList.remove('is-dragged');
         const speed = Math.hypot(body().x - body().px, body().y - body().py) / STEP;
+        if (wasDrag && (speed > THROW_FROM || Math.abs(body().x) > reach * PULL_FROM)) unlock('let-it-swing');
         if (speed > MAX_THROW) {
             body().px = body().x - (body().x - body().px) * MAX_THROW / speed;
             body().py = body().y - (body().y - body().py) * MAX_THROW / speed;

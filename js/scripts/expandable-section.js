@@ -4,6 +4,8 @@
    ----------------------------------------------------------- */
 
 /* ---------- lazy snippet fetcher -------------------------------- */
+import { t } from './i18n.js';
+
 async function loadSnippet(container, file) {
     // Only load once
     if (container.dataset.loaded) return;
@@ -39,7 +41,7 @@ async function loadSnippet(container, file) {
         addLineNumbers(container.querySelector(".code-container"));
     }
     catch (err) {
-        container.textContent = "Could not load snippet 😞";
+        container.textContent = `${t('Could not load snippet')} 😞`;
         console.error(`Error loading snippet [${file}]:`, err);
     }
 }
@@ -169,12 +171,49 @@ function createExpandableSection(parentId, buttonText, contentText, imageUrl) {
 }
 
 
+// The images you can browse together: all screenshots, or those in one expandable section
+const IMAGE_GROUP = ".shots, .expandable-content";
+let openedImage = null;
+
+function imageGroup(imgElement) {
+    const group = imgElement.closest(IMAGE_GROUP);
+    if (!group) return [imgElement];
+    return [...group.querySelectorAll(".shots img, img[onclick]")].filter(img => img.closest(IMAGE_GROUP) === group);
+}
+
+// Show the previous (-1) or next (1) image of the group
+function stepOverlay(step) {
+    if (!openedImage) return;
+    const images = imageGroup(openedImage);
+    if (images.length < 2) return;
+    window.openOverlay(images[(images.indexOf(openedImage) + step + images.length) % images.length]);
+}
+window.stepOverlay = stepOverlay;
+
+function updateArrows(overlay, visible) {
+    if (!overlay.querySelector(".overlay-arrow")) {
+        [[-1, "previous", "Previous image", "\u2039"], [1, "next", "Next image", "\u203A"]].forEach(([step, name, label, symbol]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `overlay-arrow ${name}`;
+            button.setAttribute("aria-label", t(label));
+            button.textContent = symbol;
+            button.onclick = () => stepOverlay(step);
+            overlay.querySelector(".overlay-content").append(button);
+        });
+    }
+    overlay.querySelectorAll(".overlay-arrow").forEach(button => (button.hidden = !visible));
+}
+
 // Image enlargement overlay for expandable sections
 window.openOverlay = function (imgElement) {
     const overlay = document.getElementById("image-overlay");
     const overlayImg = document.getElementById("overlay-image");
 
+    openedImage = imgElement;
     overlayImg.src = imgElement.src;
+    overlayImg.alt = imgElement.alt;
+    updateArrows(overlay, imageGroup(imgElement).length > 1);
     overlay.style.display = "flex";
 
     // Lock page scrolling
@@ -214,10 +253,14 @@ window.openOverlay = function (imgElement) {
         }
     };
 
-    // Close on Escape key
+    // Close on Escape, browse with the arrow keys
     document.onkeydown = function (event) {
         if (event.key === "Escape") {
             closeOverlay();
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            if (event.altKey || event.ctrlKey || event.metaKey) return; // Alt + arrow is the browser's back
+            event.preventDefault();
+            stepOverlay(event.key === "ArrowLeft" ? -1 : 1);
         }
     };
 
@@ -303,6 +346,8 @@ function closeOverlay() {
     const overlay = document.getElementById("image-overlay");
     resetZoom();
     overlay.style.display = "none";
+    openedImage = null;
+    document.onkeydown = null;
 
     // Restore page scrolling
     document.body.style.overflow = "";

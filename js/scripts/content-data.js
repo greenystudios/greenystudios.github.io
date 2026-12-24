@@ -9,6 +9,8 @@
 // Add an ad:      copy a block in epicYouthAds. Also add its id to tools/update-stats.mjs so its views count.
 // Add a logo:     { name, image, url }. The bar starts scrolling by itself from four logos on.
 //
+// Dutch: add nl: { title: "..." } to an item, and write a Dutch article in assets/content/nl/posts.
+//
 // "hidden: true" leaves an item out of the site. The newest four posts are shown.
 const postsData = [
     {
@@ -45,17 +47,20 @@ const epicYouthAdsData = [
     {
         tiktokId: "7696120811987422486",
         title: "Minecraft community",
-        image: "assets/images/content/tiktok-7696120811987422486.jpg"
+        image: "assets/images/content/tiktok-7696120811987422486.jpg",
+        nl: { title: "Minecraft-community" }
     },
     {
         tiktokId: "7718890387611389206",
         title: "Fortnite duo tournament",
-        image: "assets/images/content/tiktok-7718890387611389206.jpg"
+        image: "assets/images/content/tiktok-7718890387611389206.jpg",
+        nl: { title: "Fortnite-duotoernooi" }
     },
     {
         tiktokId: "7573699629447990561",
         title: "Minecraft server",
-        image: "assets/images/content/tiktok-7573699629447990561.jpg"
+        image: "assets/images/content/tiktok-7573699629447990561.jpg",
+        nl: { title: "Minecraft-server" }
     }
 ];
 
@@ -73,5 +78,5 @@ export const posts = postsData.filter(visible).sort((a, b) => b.date.localeCompa
 export const epicYouthAds = epicYouthAdsData.filter(visible);
 export const logos = logosData.filter(visible);
 
-export const formatDate = date =>
-    new Date(`${date}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+export const formatDate = (date, locale = 'en-GB') =>
+    new Date(`${date}T00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });

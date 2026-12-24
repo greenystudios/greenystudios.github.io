@@ -1,4 +1,7 @@
-import { posts, formatDate } from './content-data.js';
+import { posts as allPosts, formatDate } from './content-data.js';
+import { fetchContent, locale, localize, t } from './i18n.js';
+
+const posts = localize(allPosts);
 
 document.addEventListener('DOMContentLoaded', async () => {
     const id = new URLSearchParams(location.search).get('id');
@@ -7,9 +10,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const content = document.getElementById('post-content');
 
     if (!post) {
-        document.title = 'Article not found | Greeny Studios';
-        title.textContent = 'Article not found';
-        content.innerHTML = '<p>This article does not exist, or it has moved. The newest ones are on the <a href="index.html#latest">homepage</a>.</p>';
+        document.title = `${t('Article not found')} | Greeny Studios`;
+        title.textContent = t('Article not found');
+        content.innerHTML = `<p>${t('This article does not exist, or it has moved. The newest ones are on the <a href="index.html#latest">homepage</a>.')}</p>`;
         return;
     }
 
@@ -18,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     title.textContent = post.title;
     const date = document.getElementById('post-date');
     date.dateTime = post.date;
-    date.textContent = formatDate(post.date);
+    date.textContent = formatDate(post.date, locale);
     if (post.image) {
         const image = document.getElementById('post-image');
         image.src = post.image;
@@ -26,11 +29,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     try {
-        const response = await fetch(`assets/content/posts/${post.slug}.html`);
-        if (!response.ok) throw new Error(`Failed to load article ${post.slug}: ${response.status}`);
-        content.innerHTML = await response.text();
+        content.innerHTML = await fetchContent(`posts/${post.slug}.html`);
     } catch (error) {
         console.error(error);
-        content.innerHTML = '<p>This article could not be loaded. Please try again later.</p>';
+        content.innerHTML = `<p>${t('This article could not be loaded. Please try again later.')}</p>`;
     }
 });

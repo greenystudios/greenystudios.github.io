@@ -168,6 +168,7 @@ try {
             d => { d.projects[0].slug = '../x'; },
             d => { d.projects[0].discordLink = 'javascript:alert(1)'; },
             d => { d.projects[0].banner = 'assets/nope.webp'; },
+            d => { d.projects[0].gameplay = { video: 'assets/nope.mp4', poster: d.projects[0].banner }; },
             d => { d.projects[0].pressKit = true; },
             d => { d.projects.pop(); },
             d => { d.kits.studio.zip = 'index.html'; },
@@ -265,6 +266,56 @@ try {
         assert.equal((await save({ hashes, data })).status, 409, 'an old copy can\'t overwrite newer files');
     });
 
+    await test('Dutch texts are saved next to the English ones', async () => {
+        const { hashes, data, content } = await getState();
+        const p = data.projects.find(project => project.slug === 'project-parasite');
+        const key = `nl/${p.slug}`;
+        const file = 'assets/content/nl/projects/project-parasite.html';
+        const old = await read(file);
+        const english = await read('project-parasite.html');
+        p.nl.blurb = 'Een nieuwe tekst.';
+        data.ads[0].nl = { title: 'Nieuwe advertentie' };
+        data.studio.nl.facts.push(['Test', '<strong>Ja</strong>']);
+        const html = content[key].replace('haakworm', 'lintworm');
+        const result = await save({ hashes, data, content: { [key]: html, 'nl/skill-tree': edit.newPageHTML('Skill tree') } });
+        assert.equal(result.status, 200, JSON.stringify(result));
+        assert.ok(result.changed.includes('nl/project-parasite.html'), JSON.stringify(result.changed));
+        assert.ok((await read('nl/project-parasite.html')).includes('content="Een nieuwe tekst."'));
+        assert.equal(await read('project-parasite.html'), english);
+        assert.ok((await read(file)).includes('lintworm') && existsSync(join(root, 'assets/content/nl/projects/skill-tree.html')));
+        assert.equal(await read(`${result.backup}/${file}`), old);
+        assert.deepEqual((await load(root)).data, result.state.data);
+        assert.deepEqual(result.state.data.studio.nl, data.studio.nl);
+    });
+
+    await test('mistakes in Dutch texts are explained', async () => {
+        const { hashes, data } = await getState();
+        const before = await read('js/scripts/projects-data.js');
+        const p = d => d.projects.find(project => project.slug === 'project-parasite');
+        const breaks = [
+            d => { p(d).nl.blurb = '<script>alert(1)</script>'; },
+            d => { p(d).nl.slug = 'iets-anders'; },
+            d => { p(d).nl = 'tekst'; },
+            d => { p(d).features[0].nl = { title: '<b>x</b>' }; },
+            d => { p(d).screenshots[0].nl = { alt: '" onload="x' }; },
+            d => { p(d).colors[0].nl = { hex: 'x' }; },
+            d => { d.studio.nl.facts = [['x', '<img src=x>']]; },
+            d => { d.studio.nl.long = 'tekst'; },
+            d => { d.games['project-parasite'].nl.credits = 'x'; },
+            d => { d.kits.studio.assets[0].nl = { file: 'index.html' }; },
+            d => { d.ads[0].nl = { title: '"' }; },
+        ];
+        for (const change of breaks) {
+            const broken = clone(data);
+            change(broken);
+            const result = await save({ hashes, data: broken });
+            assert.equal(result.status, 422, String(change));
+            assert.equal(result.problems.length, 1, `${change} ${result.problems}`);
+        }
+        for (const key of ['nl/../x', 'nl/nl/skill-tree', 'nl/unknown']) assert.equal((await save({ hashes, data, content: { [key]: 'x' } })).status, 400, key);
+        assert.equal(await read('js/scripts/projects-data.js'), before);
+    });
+
     await test('removed screenshots leave the zip', async () => {
         const { hashes, data } = await getState();
         const p = data.projects.find(project => project.slug === 'project-parasite');
@@ -286,15 +337,15 @@ try {
         data.kits['test-game'] = { zip: 'assets/press/test-game-press-kit.zip', screenshots: 'assets/images/test-game/screenshots', assets: [] };
         const first = await save({ hashes, data, content: { 'test-game': edit.newPageHTML('Test Game') } });
         assert.equal(first.status, 200, JSON.stringify(first));
-        for (const file of ['test-game.html', 'press-test-game.html', 'assets/content/projects/test-game.html', 'assets/press/test-game-press-kit.zip']) assert.ok(existsSync(join(root, file)), file);
+        for (const file of ['test-game.html', 'press-test-game.html', 'assets/content/projects/test-game.html', 'assets/press/test-game-press-kit.zip', 'nl/test-game.html', 'nl/press-test-game.html']) assert.ok(existsSync(join(root, file)), file);
 
         const next = first.state;
         next.data.projects.find(project => project.slug === 'test-game').hidden = true;
         const second = await save({ hashes: next.hashes, data: next.data });
         assert.equal(second.status, 200, JSON.stringify(second));
-        for (const file of ['test-game.html', 'press-test-game.html']) assert.ok(!existsSync(join(root, file)), file);
+        for (const file of ['test-game.html', 'press-test-game.html', 'nl/test-game.html', 'nl/press-test-game.html']) assert.ok(!existsSync(join(root, file)), file);
         assert.ok(!(await read('sitemap.xml')).includes('test-game'));
-        for (const file of ['project.html', 'press.html', 'index.html', '404.html', 'project-parasite.html']) assert.ok(existsSync(join(root, file)), file);
+        for (const file of ['project.html', 'press.html', 'index.html', '404.html', 'project-parasite.html', 'nl/index.html', 'nl/nav.html', 'nl/project-parasite.html']) assert.ok(existsSync(join(root, file)), file);
     });
 } finally {
     server?.close();

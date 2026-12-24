@@ -1,0 +1,55 @@
+/* Achievements: the button in the footer, the pop-up and the list. See js/scripts/achievements.js */
+.achievements-button { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 13px 10px 14px 9px / 10px 14px 9px 13px; background: none; color: var(--ink-text); font-size: 1rem; font-weight: 600; line-height: 1.3; transition: background-color .2s ease; }
+.achievements-button:hover { background: rgba(255, 255, 255, .08); }
+.achievements-button svg { width: 22px; height: 22px; color: var(--ink-green); }
+.achievements-button span { color: var(--ink-green); font-variant-numeric: tabular-nums; }
+.achievements-button svg, .achievement-icon svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Icon in a circle of ink */
+.achievement-icon { position: relative; display: grid; flex: none; place-items: center; width: 56px; height: 56px; color: var(--green-text); }
+.achievement-icon svg { width: 27px; height: 27px; }
+.achievement-icon::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: .8; -webkit-mask: url('../../assets/images/ink/circle.svg') center / contain no-repeat; mask: url('../../assets/images/ink/circle.svg') center / contain no-repeat; }
+
+/* Pop-up. It is a popover, so the browser's own place, border and colours have to go. */
+.achievement-pop { position: fixed; inset: auto 20px 20px auto; z-index: 1100; display: flex; align-items: center; gap: 16px; width: min(370px, 100% - 40px); height: auto; margin: 0; padding: 16px 20px 16px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-hand); background: var(--surface); color: var(--text-color); font-family: var(--font-body); font-size: 1rem; line-height: 1.35; text-align: left; box-shadow: var(--shadow); animation: achievement-in .45s cubic-bezier(.2, .8, .3, 1.1) both; transition: transform .3s ease-in, opacity .3s ease-in; }
+.achievement-pop.is-leaving { opacity: 0; transform: translateY(calc(100% + 24px)); animation: none; }
+.achievement-pop > span:last-child { display: grid; min-width: 0; }
+.achievement-pop strong { font-family: var(--font-heading); font-size: 1.2rem; font-weight: var(--header-font-weight); }
+.achievement-label { color: var(--purple-text); font-family: var(--font-hand); font-size: .9rem; }
+.achievement-text { color: var(--muted); }
+.achievement-pop .achievement-icon { animation: achievement-icon .6s cubic-bezier(.3, 1.6, .5, 1) .3s backwards; }
+.achievement-status { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes achievement-in { from { transform: translateY(calc(100% + 24px)); } }
+@keyframes achievement-icon { from { transform: scale(0) rotate(-60deg); } }
+
+/* List. The panel fills the dialog, so a click on the dialog itself is a click beside it. */
+html:has(.achievements[open]) { overflow: hidden; }
+.achievements { width: min(620px, 100% - 32px); max-width: none; max-height: none; margin: auto; padding: 0; overflow: visible; border: 0; background: none; color: var(--text-color); }
+.achievements::backdrop { background: rgba(var(--night, 18, 13, 23), .7); }
+.achievements-panel { display: flex; flex-direction: column; max-height: min(760px, 100dvh - 48px); overflow: hidden; border: 1px solid var(--border-color); border-radius: var(--radius-hand); background: var(--surface); box-shadow: var(--shadow); }
+.achievements header { position: relative; flex: none; padding: 26px 28px 20px; border-bottom: 1px solid var(--divider-color); }
+.achievements h2 { padding-right: 48px; }
+.achievements-count { margin-top: 6px; color: var(--muted); }
+.achievements-bar { height: 10px; margin-top: 12px; overflow: hidden; border-radius: 6px 5px 7px 4px; background: var(--tag-color); }
+.achievements-bar::before { content: ''; display: block; width: calc(var(--done, 0) * 100%); height: 100%; border-radius: inherit; background: var(--green); }
+.achievements-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 1.8rem; line-height: 1; }
+.achievements-close:hover { background: var(--tag-color); }
+.achievements ul { min-height: 0; padding: 6px 28px 14px; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.achievements ul:focus-visible { outline-offset: -4px; }
+.achievements li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 12px 0; }
+.achievements li + li { border-top: 1px solid var(--divider-color); }
+.achievements li p { color: var(--muted); font-size: 1rem; line-height: 1.4; }
+.achievements .is-locked :is(h3, .achievement-icon) { color: var(--muted); }
+.achievements .is-locked .achievement-icon svg, .achievements .is-locked .achievement-icon::before { opacity: .5; }
+.achievements .is-locked p { font-style: italic; }
+.achievement-date { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+
+@media (max-width: 520px) {
+    .footer-brand, .footer-mascot { grid-column: 1 / -1; }   /* the button is too wide for half the footer */
+    .achievement-pop { inset: auto 14px 14px; width: auto; }
+    .achievements header { padding: 20px 20px 16px; }
+    .achievements ul { padding-inline: 20px; }
+    .achievements li { grid-template-columns: 48px 1fr; gap: 2px 14px; }
+    .achievements .achievement-icon { grid-row: span 2; width: 48px; height: 48px; }
+    .achievement-date { grid-column: 2; }
+}

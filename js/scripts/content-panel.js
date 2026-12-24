@@ -1,4 +1,7 @@
-import { posts, epicYouthAds, logos, formatDate } from './content-data.js';
+import { posts as allPosts, epicYouthAds as allAds, logos as allLogos, formatDate } from './content-data.js';
+import { locale, localize, t } from './i18n.js';
+
+const [posts, epicYouthAds, logos] = localize([allPosts, allAds, allLogos]);
 
 const SHOWN_POSTS = 4;
 const SCROLL_FROM = 4;    // logos needed before the bar starts moving
@@ -13,7 +16,7 @@ let dialog = null;
 function createDialog() {
     dialog = document.createElement('dialog');
     dialog.className = 'player';
-    dialog.innerHTML = '<button type="button" class="player-close" aria-label="Close video">&times;</button><div class="player-frame"></div>';
+    dialog.innerHTML = `<button type="button" class="player-close" aria-label="${t('Close video')}">&times;</button><div class="player-frame"></div>`;
     dialog.addEventListener('click', event => {
         if (event.target === dialog || event.target.closest('.player-close')) dialog.close();
     });
@@ -65,7 +68,7 @@ function postHTML(post, index) {
         <a class="post-link" data-tilt ${link}>
             <span class="post-image"><img src="${post.image}" width="960" height="540" alt="" loading="lazy">${video ? PLAY : ''}</span>
             <span class="post-text">
-                <span class="post-meta"><span class="post-label${video ? '' : ' post-label-article'}">${video ? 'Video' : 'Article'}</span> <time datetime="${post.date}">${formatDate(post.date)}</time></span>
+                <span class="post-meta"><span class="post-label${video ? '' : ' post-label-article'}">${t(video ? 'Video' : 'Article')}</span> <time datetime="${post.date}">${formatDate(post.date, locale)}</time></span>
                 <span class="post-title">${post.title}</span>
                 ${post.blurb ? `<span class="post-blurb">${post.blurb}</span>` : ''}
             </span>
@@ -75,7 +78,7 @@ function postHTML(post, index) {
 
 const adHTML = ad => `
     <li>
-        <a class="ad" data-tilt href="https://www.tiktok.com/@epicyouthnl/video/${ad.tiktokId}" target="_blank" rel="noopener noreferrer" data-tiktok="${ad.tiktokId}" data-title="Epic Youth ad: ${ad.title}">
+        <a class="ad" data-tilt href="https://www.tiktok.com/@epicyouthnl/video/${ad.tiktokId}" target="_blank" rel="noopener noreferrer" data-tiktok="${ad.tiktokId}" data-title="${t('Epic Youth ad: {title}', { title: ad.title })}">
             <img src="${ad.image}" width="540" height="960" alt="" loading="lazy">${PLAY}
             <span class="ad-title">${ad.title}</span>
         </a>
@@ -108,18 +111,18 @@ function renderLogos() {
     list?.style.setProperty('--lap', `${total * 2}s`);
 }
 
-/** 2711148 -> 2.7M, 94766 -> 94K, 136 -> 136. Rounds down, so it never claims too much. */
+/** 2711148 -> 2.7M (2,7M in Dutch), 94766 -> 94K, 136 -> 136. Rounds down, so it never claims too much. */
 function compact(number) {
     const [size, unit] = number >= 1e6 ? [1e6, 'M'] : number >= 1e3 ? [1e3, 'K'] : [1, ''];
     const value = number / size;
-    return (value < 10 ? Math.floor(value * 10) / 10 : Math.floor(value)) + unit;
+    return (value < 10 ? Math.floor(value * 10) / 10 : Math.floor(value)).toLocaleString(locale) + unit;
 }
 
 async function renderStats() {
     const strips = document.querySelectorAll('[data-stats]');
     if (!strips.length) return;
     try {
-        const response = await fetch('assets/data/stats.json');
+        const response = await fetch('/assets/data/stats.json');
         if (!response.ok) throw new Error(`stats.json: ${response.status}`);
         const { views, followers } = await response.json();
         const epic = Object.values(views.tiktok).reduce((sum, count) => sum + count, 0);

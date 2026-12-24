@@ -5,42 +5,62 @@
     user-select: none;
 }
 
+/* A poster: the art on top fades into the night colour, in light mode too. --accent is the project's own colour, it only
+   shows on hover. */
 .card-tilt {
+    --glow: var(--accent, var(--green));
     height: 100%;
+    min-height: 480px;
     border-radius: var(--radius);
-    background: var(--card-color);
+    background: rgb(var(--night));
     box-shadow:
-        calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(42, 31, 51, calc(.10 + var(--lit) * .12)),
-        0 0 0 1px var(--border-color);
+        calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(42, 31, 51, calc(.16 + var(--lit) * .12)),
+        0 0 calc(var(--lit) * 40px) color-mix(in srgb, var(--glow) calc(var(--lit) * 45%), transparent),
+        0 0 0 1px color-mix(in srgb, var(--glow) calc(var(--lit) * 80%), var(--border-color));
 }
 .dark-mode .card-tilt {
     box-shadow:
         calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(0, 0, 0, .45),
-        0 0 calc(var(--lit) * 40px) rgba(242, 184, 102, calc(var(--lit) * .16)),
-        0 0 0 1px var(--border-color);
+        0 0 calc(var(--lit) * 40px) color-mix(in srgb, var(--glow) calc(var(--lit) * 45%), transparent),
+        0 0 0 1px color-mix(in srgb, var(--glow) calc(var(--lit) * 80%), var(--border-color));
 }
+/* The card is always dark, so its glass is too */
+.card-tilt > .glass {
+    --shine-edge: rgba(242, 184, 102, .12);
+    --shine-edge-2: rgba(242, 184, 102, .07);
+    --corner: 242, 184, 102;
+    --corner-2: 150, 92, 176;
+    --corner-strength: .14;
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .22), inset 1px 0 0 rgba(255, 255, 255, .08), inset 0 0 calc(var(--lit) * 26px) rgba(255, 255, 255, .06);
+}
+.card-tilt > .glass::before { opacity: calc(.12 + var(--lit) * .38); }
 
 .card-link {
     display: flex;
     flex-direction: column;
     height: 100%;
-    color: var(--text-color);
+    min-height: inherit;
+    color: var(--ink-text);
     text-decoration: none;
     transform-style: preserve-3d;
     border-radius: var(--radius);
 }
-.card-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; display: block; -webkit-user-drag: none; }
-.card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 0 20px 20px; transform-style: preserve-3d; }
+.card-art { flex: none; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
+.card-image { display: block; width: 100%; min-height: 300px; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s ease; -webkit-user-drag: none; }
+.card-link:is(:hover, :focus-visible) .card-image { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .card-link .card-image { transform: none !important; transition: none; } }
+.card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; margin-top: -26px; padding: 0 22px 22px; transform-style: preserve-3d; }
 
-.project-card .project-type-tag { margin-top: -14px; transform: translateZ(16px); }
-.project-card h3 { margin: 12px 0 6px; font-size: 1.2rem; transform: translateZ(12px); }
-.card-facts { margin-bottom: 8px; color: var(--green-text); font-size: .9rem; font-weight: 600; line-height: 1.4; transform: translateZ(10px); }
-.project-card p { color: var(--muted); font-size: .97rem; line-height: 1.5; transform: translateZ(8px); }
-.project-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
-.project-card .tags span { padding: 2px 10px; border-radius: 7px; background: var(--tag-color); font-size: .82rem; font-weight: 500; }
-.view-project-link { margin-top: auto; color: var(--green-text); font-weight: 600; transform: translateZ(12px); }
+.project-card h3 { margin: 0 0 4px; font-size: 1.4rem; line-height: 1.2; transform: translateZ(12px); }
+.card-facts { margin-bottom: 10px; color: var(--ink-muted); font-size: .88rem; font-weight: 500; line-height: 1.4; transform: translateZ(10px); }
+.project-card p { margin-bottom: 18px; color: var(--ink-text); font-size: .97rem; line-height: 1.5; transform: translateZ(8px); }
+.view-project-link { margin-top: auto; color: var(--ink-green); font-weight: 600; transform: translateZ(12px); }
 .view-project-link span { display: inline-block; transition: transform .2s ease; }
 .project-card:hover .view-project-link span { transform: translateX(4px); }
+
+.card-status { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 8px; padding: 4px 12px; background: rgba(var(--night), .78); color: var(--ink-text); font-size: .82rem; font-weight: 600; transform: translateZ(16px); }
+.card-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-muted); }
+.card-status.is-ongoing::before { background: var(--ink-green); }
 
 .project-type-tag {
     display: inline-block;
@@ -58,5 +78,5 @@
 .carousel.is-panning { display: block; position: relative; overflow: hidden; scroll-snap-type: none; margin: 0; padding: 0; cursor: grab;
     -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .carousel.is-panning:active { cursor: grabbing; }
-.carousel.is-panning .project-card { position: absolute; top: 28px; width: 280px; height: 474px; }
+.carousel.is-panning .project-card { position: absolute; top: 28px; width: 280px; height: 500px; }
 @media (max-width: 760px) { .carousel:not(.is-panning) { margin: 0 -18px; padding: 24px 18px; } }

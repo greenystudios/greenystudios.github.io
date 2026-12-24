@@ -1,7 +1,7 @@
 // Browse the site with a controller.
 //   D-pad / left stick  move the highlight      A  select
 //   Right stick         scroll                  B  close what is open, or go back
-//   LB / RB             previous / next main page
+//   LB / RB             previous / next main page, or image while one is enlarged
 // The highlight is ordinary keyboard focus, so everything clickable works without extra code.
 
 const SELECT = 0, BACK = 1, PREV_PAGE = 4, NEXT_PAGE = 5;
@@ -34,6 +34,8 @@ const hamburger = () => document.querySelector('.hamburger-menu');
 
 /** The thing covering the page, if any. While it is open only its own items count. */
 function openLayer() {
+    const languages = document.querySelector('.language-menu:not([hidden])');
+    if (languages) return { type: 'language', el: languages };
     const dialog = document.querySelector('dialog[open]');
     if (dialog) return { type: 'dialog', el: dialog };
     const image = document.getElementById('image-overlay');
@@ -61,11 +63,12 @@ function isCutOff(el, box, current) {
 }
 
 function candidates(layer, current) {
-    const found = [...(layer?.el || document).querySelectorAll('a[href], button:not(:disabled), img[onclick], #overlay-image')];
+    const found = [...(layer?.el || document).querySelectorAll('a[href], button:not(:disabled), summary, img[onclick], #overlay-image')];
     if (layer?.type === 'menu') found.push(hamburger());
     return found.filter(el => {
         if (el.tagName === 'IMG') el.tabIndex = -1; // makes focus() work without adding a Tab stop
         else if (el.tabIndex < 0) return false;
+        if (el.checkVisibility?.() === false) return false; // in a closed <details>
         const box = el.getBoundingClientRect();
         return box.width && box.height && !isCutOff(el, box, current);
     });
@@ -209,7 +212,8 @@ function back() {
     const layer = openLayer();
     if (layer) {
         if (layer.type === 'dialog') return layer.el.close();
-        if (layer.type === 'image') window.closeOverlay();
+        if (layer.type === 'language') document.querySelector('.language-button').click();
+        else if (layer.type === 'image') window.closeOverlay();
         else hamburger().click();
         return restoreOpener();
     }
@@ -219,7 +223,9 @@ function back() {
 }
 
 function switchPage(step) {
-    if (openLayer()) return;
+    const layer = openLayer();
+    if (layer?.type === 'image') return window.stepOverlay(step);
+    if (layer) return;
     const links = [...document.querySelectorAll('.desktop-nav a')];
     if (!links.length) return;
     const page = root.dataset.project ? 'project' : pageName(location.pathname);

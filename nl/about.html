@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Made by tools/build-pages.mjs, changes here get lost -->
+<html lang="nl">
+
+<head>
+    <script src="/js/scripts/language-redirect.js"></script>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Over ons | Greeny Studios</title>
+    <meta property="og:locale" content="nl_NL">
+    <meta name="description" content="Greeny Studios is een Nederlandse indiestudio die speelse games maakt, en content over het ontwikkelen van games.">
+    <meta property="og:title" content="Over ons | Greeny Studios">
+    <meta property="og:description" content="Greeny Studios is een Nederlandse indiestudio die speelse games maakt, en content over het ontwikkelen van games.">
+    <meta property="og:image" content="https://greenystudios.github.io/assets/images/og/greeny-studios.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://greenystudios.github.io/nl/about.html">
+    <link rel="icon" type="image/png" href="/assets/images/brand/Greeny150x150Logo.png">
+    <link rel="stylesheet" href="/css/base/fonts.css">
+    <link rel="stylesheet" href="/css/base/variables.css">
+    <link rel="stylesheet" href="/css/base/global.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/navigation.css">
+    <link rel="stylesheet" href="/css/components/mascot.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components/handmade.css">
+    <link rel="stylesheet" href="/css/components/team.css">
+    <link rel="stylesheet" href="/css/components/achievements.css">
+    <link rel="stylesheet" href="/css/components/scroll-effects.css">
+    <script type="module" src="/js/scripts/main.js"></script>
+</head>
+
+<body data-plants="pothos human strelitzia" data-scroll-effects>
+    <div id="nav-placeholder"></div>
+
+    <main>
+        <div class="wrap">
+            <section class="hero hero-small">
+                <div class="hero-copy">
+                    <h1>Over Greeny Studios</h1>
+                    <p class="lead">We zijn een indiestudio uit Nederland. We maken ontzettend graag games, en laten net zo graag zien hoe ze ontstaan.</p>
+                </div>
+                <div class="hero-art">
+                    <p class="bubble">Nog één bug&hellip;</p>
+                    <img src="/assets/images/mascot/mascot_laptop.webp" width="980" height="1046" alt="Greeny aan het werk op een laptop">
+                </div>
+            </section>
+        </div>
+
+        <section class="section band">
+            <div class="wrap split">
+                <div class="split-text">
+                    <h2>Ons verhaal</h2>
+                    <p>Greeny Studios is ontstaan uit studieprojecten en gamejams: een puzzelgame over het overwinnen van je angsten, een nieuwsredactie in VR en een stealthgame die werd uitgeroepen tot favoriet van de jury.</p>
+                    <p>Op dit moment werken we aan Project Parasite, een omgekeerde horrorgame waarin jij het wezen bent dat uit het lab is ontsnapt.</p>
+                    <div class="button-row"><a href="project-parasite.html" class="btn btn-green" data-collect>Bekijk Project Parasite <span class="arrow" aria-hidden="true">→</span></a></div>
+                </div>
+                <img src="/assets/images/project-parasite/key-art.webp" width="1920" height="1073" alt="De parasiet op de vloer van de broedkamer in Project Parasite" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section team-section">
+            <div class="wrap">
+                <h2>Het team</h2>
+                <p class="lead">Klein team, grote plannen.</p>
+            </div>
+            <!-- New member: copy the first <li>. Both pictures are square: the front first, then the photo behind it. -->
+            <ul class="team">
+                <li class="member">
+                    <div class="hang">
+                        <button type="button" class="photo" aria-pressed="false">
+                            <span class="photo-card">
+                                <span class="photo-side">
+                                    <img src="/assets/images/brand/Greeny_Logo-Square.png" width="798" height="798" alt="Het logo van Greeny, een lachend groen gezicht." loading="lazy">
+                                    <span class="photo-name">Greeny</span>
+                                    <span class="photo-hint">draai me om!</span>
+                                </span>
+                                <span class="photo-side is-back" aria-hidden="true">
+                                    <img src="/assets/images/team/jibbe.jpg" width="416" height="416" alt="Jibbe, lachend, in overhemd en stropdas met een zonnebril." loading="lazy">
+                                    <span class="photo-name">Jibbe</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="member-text">
+                        <h3>Greeny</h3>
+                        <p class="member-role">Oprichter &amp; ontwikkelaar</p>
+                        <p>Maakt de games, de tools en de video's over hoe het allemaal ontstaat.</p>
+                    </div>
+                </li>
+                <li class="member">
+                    <div class="hang">
+                        <a class="photo is-empty" href="contact.html" aria-label="Jij? Neem contact op">
+                            <span class="photo-side">
+                                <span class="photo-blank" aria-hidden="true">?</span>
+                                <span class="photo-name">Jij?</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="member-text">
+                        <h3>Jij?</h3>
+                        <p class="member-role">Dit kun jij zijn</p>
+                        <p>Zin om samen iets te maken? Laat van je horen.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <h2 style="margin-bottom: 28px">Wat we belangrijk vinden</h2>
+            <div class="features" data-peek>
+                <div class="feature">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z"/></svg></div>
+                    <div><h3>Plezier voorop</h3><p>Is het niet leuk om te spelen? Dan werken we eraan door.</p></div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></div>
+                    <div><h3>Nieuwsgierigheid</h3><p>Elk project is een kans om iets te proberen wat we nog nooit hebben gedaan.</p></div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.800 3.500 2.700 3.500 5.500"/></svg></div>
+                    <div><h3>Openheid</h3><p>We laten zien hoe we werken, ook als er iets misgaat.</p></div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="cta" data-peek>
+                    <div><h2>Laten we samen iets moois maken.</h2><p>Vertel ons wat je in gedachten hebt.</p></div>
+                    <a href="contact.html" class="btn btn-purple">Neem contact op <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+
+</html>

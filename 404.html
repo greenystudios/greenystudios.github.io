@@ -2,26 +2,43 @@
 <html lang="en">
 
 <head>
+    <script src="/js/scripts/language-redirect.js"></script>
     <script>
         if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
     </script>
     <meta charset="UTF-8">
-    <!-- GitHub shows this page at any address, so every relative link starts at the root -->
+    <!-- GitHub shows this page at any address, so every relative link starts at the root of its language.
+         It is the only page with both languages in it: everything between lang="..." is hidden in the other one. -->
     <base href="/">
+    <style>html[lang="en"] body [lang="nl"]:not(nav *), html[lang="nl"] body [lang="en"]:not(nav *) { display: none; }</style>
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page not found | Greeny Studios</title>
+    <script>
+        if (window.siteLanguage?.current === "nl") {
+            document.documentElement.lang = "nl";
+            document.querySelector("base").href = "/nl/";
+            document.title = "Pagina niet gevonden | Greeny Studios";
+        }
+    </script>
     <meta name="description" content="This page does not exist.">
-    <link rel="icon" type="image/png" href="assets/images/Greeny150x150Logo.png">
-    <link rel="stylesheet" href="css/base/fonts.css">
-    <link rel="stylesheet" href="css/base/variables.css">
-    <link rel="stylesheet" href="css/base/global.css">
-    <link rel="stylesheet" href="css/components/buttons.css">
-    <link rel="stylesheet" href="css/components/navigation.css">
-    <link rel="stylesheet" href="css/components/mascot.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/components/handmade.css">
+    <link rel="icon" type="image/png" href="/assets/images/brand/Greeny150x150Logo.png">
+    <link rel="stylesheet" href="/css/base/fonts.css">
+    <link rel="stylesheet" href="/css/base/variables.css">
+    <link rel="stylesheet" href="/css/base/global.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/navigation.css">
+    <link rel="stylesheet" href="/css/components/mascot.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components/handmade.css">
+    <link rel="stylesheet" href="/css/components/achievements.css">
     <script type="module" src="/js/scripts/main.js"></script>
+    <script type="module">
+        document.querySelector(".vent").addEventListener("click", async () => {
+            const { openGame } = await import("/js/scripts/parasite-game.js");
+            openGame();
+        });
+    </script>
 </head>
 
 <body data-plants="monstera pothos">
@@ -31,18 +48,25 @@
         <div class="wrap">
             <section class="hero hero-small lost">
                 <div class="hero-copy">
-                    <h1>Nothing here</h1>
-                    <p class="lead">This page doesn't exist, or it has moved.</p>
+                    <h1 lang="en">Nothing here</h1>
+                    <h1 lang="nl">Hier is niets</h1>
+                    <p class="lead" lang="en">This page doesn't exist, or it has moved.</p>
+                    <p class="lead" lang="nl">Deze pagina bestaat niet, of is verhuisd.</p>
                     <div class="button-row">
-                        <a href="index.html" class="btn btn-green">Go to the homepage</a>
-                        <a href="projects.html" class="btn btn-plain">See our work</a>
+                        <a href="index.html" class="btn btn-green"><span lang="en">Go to the homepage</span><span lang="nl">Naar de homepage</span></a>
+                        <a href="projects.html" class="btn btn-plain"><span lang="en">See our work</span><span lang="nl">Bekijk ons werk</span></a>
                     </div>
                 </div>
                 <div class="hero-art">
-                    <p class="bubble">Just one more bug&hellip;</p>
-                    <img src="assets/images/mascot_laptop.webp" width="980" height="1046" alt="Greeny working on a laptop">
-                    <img class="ghoul-eye" src="assets/images/ink/ghoul-eye.svg" width="980" height="1046" alt="" aria-hidden="true">
+                    <p class="bubble"><span lang="en">Just one more bug&hellip;</span><span lang="nl">Nog één bug&hellip;</span></p>
+                    <img src="/assets/images/mascot/mascot_laptop.webp" width="980" height="1046" alt="Greeny working on a laptop">
+                    <img class="ghoul-eye" src="/assets/images/ink/ghoul-eye.svg" width="980" height="1046" alt="" aria-hidden="true">
                 </div>
+                <!-- Opens a small game, see js/scripts/parasite-game.js -->
+                <button type="button" class="vent">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><path class="vent-hole" d="M3 5 61 3l1 41-59 1z"/><g class="vent-worm"><path d="M12 45c2-13 7-20 13-17s3 11 9 11 6-12 14-13"/><path class="vent-hook" d="m48 26 6-3M48 26l6 2"/></g><path class="vent-bars" d="M16 4v10M27 4v7M38 3v10M49 3v6"/></svg>
+                    <span lang="en">Did something just move?</span><span lang="nl">Bewoog daar iets?</span>
+                </button>
             </section>
             <p class="end-card">See you, space cowboy&hellip;</p>
         </div>

@@ -12,7 +12,11 @@
                 </div> <!--text wrapper-->
 
                 <div class="contributions">
-                    <h2>How We Made It</h2>
+                    <details class="making-of">
+                    <summary>
+                        <h2>How We Made It</h2>
+                        <span>For developers: the systems behind the game, with code.</span>
+                    </summary>
 
                     <div class="expandable-container">
                         <button class="expandable-button" onclick="toggleContent(this)">
@@ -20,15 +24,15 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <p>The main mechanic of Project Parasite is the parasite's ability to infect and posses
+                            <p>The main mechanic of Project Parasite is the parasite's ability to infect and possess
                                 other creatures.</p>
                             <br />
-                            <p>To achieve this we setup an actor system which has an Actor script on each playable
-                                object, which all have their own id and afiliation.</p>
+                            <p>To achieve this, we set up an actor system with an Actor script on each playable
+                                object, each with its own id and affiliation.</p>
                             <br />
-                            <p>To manage these we setup an ActorManager, which we can use to access these actors.</p>
-                            <p>Besides this we made an ActorFacade script which takes in all the important variables and
-                                triggers the logic for the parasite swapping an actor.</p>
+                            <p>To manage these, we set up an ActorManager, which we can use to access the actors.</p>
+                            <p>Besides this, we made an ActorFacade script, which takes in all the important variables and
+                                triggers the logic for the parasite switching actors.</p>
 
                             <button class="expandable-button"
                                 onclick="toggleContent(this,'project-parasite/actor-facade.cs')">
@@ -46,9 +50,9 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <p>Project Parasite uses Additive Scene Loading for making sure the actors stay in their
-                                respective spot when loading another level, and deloads and loads levels depending on
-                                which level the player is in to limit the assets to load, thus boosting performance.</p>
+                            <p>Project Parasite uses Additive Scene Loading to make sure the actors stay in their
+                                spots when another level loads. It loads and unloads levels depending on
+                                which one the player is in, which limits the assets in memory and boosts performance.</p>
                             <button class="expandable-button"
                                 onclick="toggleContent(this,'project-parasite/scene-load-trigger.cs')">
                                 <img class="snippet-icon" src="assets/images/icons/code.png" alt="Code Snippet">
@@ -65,10 +69,10 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <p>We used Cinemachine 2.0 (the newest version at the time of starting the project), to set
+                            <p>We used Cinemachine 2.0 (the newest version when we started the project) to set
                                 up the third-person camera for the parasite and hosts.</p>
-                            <p>And extended on this system with our own Camera Switcher code, which sets the camera's
-                                priority and enables/disables based on the which character is currently infected.</p>
+                            <p>We extended this system with our own Camera Switcher code, which sets the cameras'
+                                priority and turns them on or off based on which character is currently infected.</p>
                         </div>
                     </div>
 
@@ -78,11 +82,11 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <p>The desctruction logic plays a big part in the game as the player can destroy vents, and
+                            <p>The destruction logic plays a big part in the game, as the player can destroy vents and
                                 shatter incubation pods, creating new paths to areas previously inaccessible.</p>
-                            <p>We made a modular script, with custom editor, which lets you easily adjust the parameters
-                                in the inspector (e.g. Do you want the children of the instantiated destroyedObject to
-                                self destruct). </p>
+                            <p>We made a modular script with a custom editor, which lets you easily adjust the parameters
+                                in the inspector (e.g. whether the children of the instantiated destroyedObject should
+                                self-destruct).</p>
                             <button class="expandable-button"
                                 onclick="toggleContent(this,'project-parasite/destructible-object.cs')">
                                 <img class="snippet-icon" src="assets/images/icons/code.png" alt="Code Snippet">
@@ -99,10 +103,10 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <p>One of the puzzle components of the game comes down to the doors of which some needs a
-                                person with a keycard to open it.</p>
-                            <p>It has a nice animation of the doors slide out and inwards. And there is a child script
-                                for the elevator door which has prerequisites for it to be able to open, displayed by
+                            <p>Doors are one of the puzzle elements of the game: some need a
+                                person with a keycard to open them.</p>
+                            <p>The doors slide open and closed with a nice animation. The elevator door has a child script
+                                with prerequisites that have to be met before it opens, shown in
                                 the text outside the door.</p>
                         </div>
                     </div>
@@ -149,9 +153,9 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <p>To add a layer of stealth and another puzzle element we added security camera's, which pan
-                                around and when the player comes into its cone shape, an alarm gets set trigger the
-                                geared Enemy AI to patrol to the player's last seen location.</p>
+                            <p>To add a layer of stealth and another puzzle element we added security cameras that pan
+                                around. When the player enters a camera's cone of vision, an alarm goes off and sends the
+                                armed Enemy AI to the player's last seen location.</p>
                             <!--PatrolPath Script-->
                             <button class="expandable-button"
                                 onclick="toggleContent(this,'project-parasite/security-camera.cs')">
@@ -169,8 +173,9 @@
                             <img class="expand-icon" src="assets/images/icons/arrow-down.png" alt="Expand">
                         </button>
                         <div class="expandable-content">
-                            <a href="https://www.artstation.com/jibbew" target="_blank" rel="noopener noreferrer">To Be
-                                Added On ArtStation.</a>
+                            <a href="https://www.artstation.com/jibbew" target="_blank" rel="noopener noreferrer">Coming
+                                soon to ArtStation.</a>
                         </div>
                     </div>
+                    </details>
                 </div> <!-- contributions -->

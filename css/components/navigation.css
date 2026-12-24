@@ -53,7 +53,14 @@ nav.site-nav {
 }
 .lantern { position: absolute; top: 100%; left: var(--lamp-x); width: var(--lantern-width); height: 0; margin-left: calc(var(--lantern-width) / -2); pointer-events: none; }
 .lantern::before { content: ''; position: absolute; top: 0; left: 50%; width: 22px; height: 5px; border-radius: 0 0 6px 6px; background: var(--text-color); transform: translateX(-50%); }
-.lantern-chain { position: absolute; top: 0; left: 50%; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--text-color); stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 .7px var(--surface)) drop-shadow(0 0 .7px var(--surface)); }   /* the edge keeps it visible on pictures */
+.lantern-chain { position: absolute; top: 0; left: 50%; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--text-color); stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 .7px var(--surface)) drop-shadow(0 0 .7px var(--surface)); transition: stroke .6s ease; }   /* the edge keeps it visible on pictures */
+
+/* While the page changes, the lantern hangs above it and keeps moving, see handmade.css.
+   Its two parts have their own name: .lantern itself has no height, and would be invisible. */
+:is(.to-dark, .to-light) .lantern-chain { view-transition-name: lantern-chain; }
+:is(.to-dark, .to-light) #theme-toggle { view-transition-name: lantern; }
+::view-transition-group(lantern-chain), ::view-transition-group(lantern), ::view-transition-new(lantern-chain), ::view-transition-new(lantern) { animation: none; }
+::view-transition-old(lantern-chain), ::view-transition-old(lantern) { display: none; }
 
 #theme-toggle {
     --light: var(--lamp, #F2B866);   /* --lamp only exists in dark mode, the flame is there a bit earlier */
@@ -65,7 +72,6 @@ nav.site-nav {
     border: 0;
     background: none;
     color: var(--text-color);
-    cursor: pointer;
     pointer-events: auto;
     touch-action: none;
     transform: translateY(var(--chain-length));
@@ -73,6 +79,7 @@ nav.site-nav {
     -webkit-user-select: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    transition: color .6s ease;
 }
 #theme-toggle.is-dragged { cursor: grabbing; }
 #theme-toggle::before {   /* the glow that swings along */
@@ -89,7 +96,7 @@ nav.site-nav {
     pointer-events: none;
 }
 #theme-toggle svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-#theme-toggle .metal { fill: var(--surface); }
+#theme-toggle .metal { fill: var(--surface); transition: fill .6s ease; }
 #theme-toggle .glass { fill: color-mix(in srgb, var(--surface) 72%, transparent); transition: fill .3s ease; }
 #theme-toggle .shine { opacity: .35; }
 #theme-toggle .flame { fill: var(--light); stroke: none; opacity: 0; transform-origin: 32px 56px; }
@@ -116,6 +123,28 @@ nav.site-nav {
 @keyframes flame-out { 0% { opacity: 1; transform: none; } 45% { opacity: 1; transform: skewX(-38deg) scale(.9, .75); } 65% { opacity: 1; transform: skewX(-24deg) scale(.7, .7); } 100% { opacity: 0; transform: skewX(-50deg) scale(.3, .15); } }
 @keyframes smoke-rise { 0% { opacity: 0; transform: translateY(12px); } 20%, 55% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -16px); } }
 @keyframes smoke-curl { to { stroke-dashoffset: -40; } }
+
+/* The flag, above the lantern: --lamp-x is where that hangs. See js/scripts/language-menu.js */
+.language { position: absolute; top: 50%; left: var(--lamp-x); z-index: 2; }
+.language-button { display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; }
+.language img { display: block; flex: none; width: 30px; height: 20px; border-radius: 4px 3px 5px 3px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-color) 28%, transparent); transition: transform .2s ease; }
+.language-button:hover img { transform: rotate(-4deg) scale(1.08); }
+.language-menu {
+    position: absolute;
+    top: calc(var(--nav-height) / 2 + 8px);
+    right: -26px;
+    width: max-content;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-hand);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.language-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 12px; color: var(--text-color); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.language-menu a:hover { background: var(--green-soft); }
+.language-menu a[aria-current] { color: var(--green-text); font-weight: 700; }
 
 .hamburger-menu {
     display: none;

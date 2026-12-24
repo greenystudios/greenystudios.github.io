@@ -1,0 +1,42 @@
+/* What moves while you scroll, see js/scripts/scroll-effects.js. Loaded last, only on pages with data-scroll-effects. */
+.stats-views strong { font-variant-numeric: tabular-nums; }   /* no jitter while it counts */
+
+/* How much of the circle around an icon is there */
+@property --drawn { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Paper that is not on the desk yet. Never invisible with the focus in it. */
+    .is-waiting:not(:focus, :focus-within) { opacity: 0; }
+
+    /* Ink lines from handmade.css are drawn from left to right, after the intro */
+    .hero h1 [class^="text-"]::after, .logo-bar h2::after { animation: ink-draw .7s cubic-bezier(.5, 0, .3, 1) .3s backwards; }
+    .hero h1 .text-purple::after { animation-delay: .8s; }
+    .ink-waiting.ink-waiting::after, html[data-intro] .hero h1 [class^="text-"]::after { animation: none; clip-path: inset(-50% 100% -50% 0); }
+    @keyframes ink-draw { from { clip-path: inset(-50% 100% -50% 0); } to { clip-path: inset(-50% 0 -50% 0); } }
+
+    /* The circles around the icons are drawn clockwise, one after the other */
+    .feature-icon::before { background: conic-gradient(currentColor var(--drawn, 360deg), transparent 0); animation: circle-draw .9s cubic-bezier(.5, 0, .3, 1) .3s backwards; }
+    .feature:nth-child(2) .feature-icon::before { animation-delay: .5s; }
+    .feature:nth-child(3) .feature-icon::before { animation-delay: .7s; }
+    .feature .feature-icon.ink-waiting::before { --drawn: 0deg; animation: none; }
+    @keyframes circle-draw { from { --drawn: 0deg; } to { --drawn: 360deg; } }
+
+    /* Parallax. Browsers without scroll timelines keep everything still. */
+    @supports (animation-timeline: view()) {
+        /* The plants stand a bit further away than the page. Pothos hangs from the menu, so it stays there. */
+        .plant:not(.plant-pothos) {
+            animation-name: sway, drift;
+            animation-timing-function: ease-in-out, linear;
+            animation-iteration-count: infinite, 1;
+            animation-direction: alternate, normal;
+            animation-fill-mode: none, both;
+            animation-timeline: auto, view();
+        }
+        @keyframes drift { from { translate: 0 -50px; } to { translate: 0 50px; } }
+
+        /* A copy of the background, below the dark layer. The gap it leaves at the top is off screen by then. */
+        .spotlight { isolation: isolate; overflow: clip; }
+        .spotlight::after { content: ''; position: absolute; inset: 0; z-index: -1; background: inherit; animation: sink linear both; animation-timeline: view(); animation-range: exit; }
+        @keyframes sink { to { transform: translateY(25%); } }
+    }
+}

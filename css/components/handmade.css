@@ -1,17 +1,24 @@
 /* The hand-made layer: ink lines, uneven corners, paper grain and lamplight. Loaded after all other styles.
    The drawings are in assets/images/ink. To use a scan instead, replace the file: only its shape counts (black on
-   transparent), the colour comes from here. Only floor.svg and grain.svg keep their own colours. */
+   transparent), the colour comes from here. Only floor.svg, grain.svg and the cursors keep their own colours. */
+
+/* Cursor: an arrow cut from paper, green on what you can click. 4 3 is its tip.
+   :where() lets the zoom and grab cursors of other files win in dark mode too. */
+html { cursor: url('../../assets/images/ink/cursor.svg') 4 3, auto; }
+a, button { cursor: url('../../assets/images/ink/cursor-link.svg') 4 3, pointer; }
+.dark-mode { cursor: url('../../assets/images/ink/cursor-dark.svg') 4 3, auto; }
+:where(.dark-mode) :is(a, button) { cursor: url('../../assets/images/ink/cursor-link-dark.svg') 4 3, pointer; }
 
 /* Uneven corners */
 .btn, .header-buttons a { border-radius: 13px 10px 14px 9px / 10px 14px 9px 13px; }
 .bubble { border-radius: 19px 15px 20px 14px / 15px 20px 14px 18px; }
 .card-tilt, .card-link, .post-link, .channel, .ad, .cta, .split img, .key-features li, .join-box, .project-sidebar,
 .press-copy, .press-asset, .press-kits a, .press-color, .trailer-link { border-radius: var(--radius-hand); }
-.card-image { border-radius: 20px 15px 0 0 / 15px 21px 0 0; }
-.tag, .project-type-tag, .post-label { border-radius: 9px 7px 10px 6px / 7px 10px 6px 9px; }
+.card-art { border-radius: 20px 15px 0 0 / 15px 21px 0 0; }
+.tag, .project-type-tag, .card-status, .post-label { border-radius: 9px 7px 10px 6px / 7px 10px 6px 9px; }
 
 /* Handwriting: only for short texts */
-.bubble, .project-type-tag, .post-label { font-family: var(--font-hand); }
+.bubble, .project-type-tag, .card-status, .post-label { font-family: var(--font-hand); }
 
 /* Ink lines */
 .hero h1 [class^="text-"] { position: relative; display: inline-block; }
@@ -73,9 +80,30 @@
 body::before, .dark-mode body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
 body::before { background: url('../../assets/images/ink/grain.svg') 0 0 / calc(var(--grain-size) * 256px); opacity: var(--grain-strength); }
 .dark-mode body::after { background: radial-gradient(circle at var(--lamp-x, 90%) var(--lamp-y, 38px), color-mix(in srgb, var(--lamp) 17%, transparent), color-mix(in srgb, var(--lamp) 5%, transparent) 38%, transparent 68%); }
-/* Once, right after switching the lamp on */
-.lamp-lit body::after { animation: lamp .7s linear; }
-@keyframes lamp { 0% { opacity: 0; } 14% { opacity: 1; } 24% { opacity: .25; } 42% { opacity: .9; } 54% { opacity: .55; } 100% { opacity: 1; } }
+
+/* Switching between light and dark, started by js/scripts/mode-toggle.js. The light page lies on top as a pool of light
+   around the lantern: it shrinks when night falls and grows when the day comes back. The dark page is below it. */
+@property --pool { syntax: '<length>'; inherits: false; initial-value: 0px; }   /* radius of the light */
+::view-transition { pointer-events: none; }
+:is(.to-dark, .to-light)::view-transition-old(root), :is(.to-dark, .to-light)::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.to-dark::view-transition-old(root), .to-light::view-transition-new(root) {
+    z-index: 1;
+    -webkit-mask: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 calc(var(--pool) * .5), transparent var(--pool));
+    mask: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 calc(var(--pool) * .5), transparent var(--pool));
+}
+.to-dark::view-transition-old(root) { animation: pool-close .9s cubic-bezier(.2, .6, .35, 1) both; }
+.to-light::view-transition-new(root) { animation: pool-open 1s cubic-bezier(.6, 0, .75, .4) both; }
+@keyframes pool-close { from { --pool: calc((100vw + 100vh) * 2.05); } to { --pool: 0px; } }
+@keyframes pool-open { from { --pool: 0px; } to { --pool: calc((100vw + 100vh) * 2.05); } }
+/* What falls in a season keeps moving above both pages, or it would stand still in the picture of the old one.
+   Not over the menu bar, and not over the opened menu. See js/scripts/seasonal-overlay.js. */
+:is(.to-dark, .to-light):not(:has(.overlay.active)) .seasonal-overlay { view-transition-name: season; }
+::view-transition-group(season) { animation: none; clip-path: inset(var(--nav-height) 0 0); }
+::view-transition-new(season) { animation: none; }
+::view-transition-old(season) { display: none; }
+/* The page itself changes at once below the mask, only the lantern fades */
+:is(.to-dark, .to-light) :not(.lantern, .lantern *), :is(.to-dark, .to-light) :not(.lantern, .lantern *)::before, :is(.to-dark, .to-light) :not(.lantern, .lantern *)::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; } }
 
 /* Someone is offering you something. ::after is him, ::before the gold in his hands: the same box, a bit later. */
 .cta::before, .cta::after {
@@ -95,6 +123,10 @@ body::before { background: url('../../assets/images/ink/grain.svg') 0 0 / calc(v
 .cta::before { z-index: 1; background-image: url('../../assets/images/ink/no-face-gold.svg'); transform: none; clip-path: none; transition: opacity .2s ease; }
 .cta:hover::after, .cta:focus-within::after { opacity: 1; transform: none; clip-path: inset(0); }
 .cta:hover::before, .cta:focus-within::before { opacity: 1; transition: opacity .6s ease 1.3s; }
+
+/* What the season leaves on top of buttons, cards and panels, see js/scripts/seasonal-pile.js */
+[data-collect] > .season-pile { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
+[data-tilt="deep"] > .season-pile { transform: translateZ(19px) scale(.98); transform-origin: 50% 100%; }
 
 /* 404: Greeny keeps working */
 .lost .hero-art { isolation: isolate; padding-bottom: 40px; }
@@ -140,9 +172,13 @@ body { position: relative; }
 .plant-strelitzia { --shape: url('../../assets/images/ink/plant-strelitzia.svg'); }
 /* Hangs from the menu */
 .plant.plant-pothos { --shape: url('../../assets/images/ink/plant-pothos.svg'); --size: clamp(230px, 24vw, 430px); top: calc(var(--nav-height) - 20px); aspect-ratio: 460 / 740; transform-origin: 50% 0; animation-duration: 21s; }
-/* Someone who is turning into a plant. It has to be recognisable, so all of it is on the screen. */
-.plant.plant-human { --shape: url('../../assets/images/ink/plant-human.svg'); --size: clamp(190px, 19vw, 350px); --reach: 170px; aspect-ratio: 420 / 850; transform-origin: 50% 100%; animation-duration: 24s; }
+/* By day a tree, at night someone who is turning into one. Leans into the page from the edge, with the roots partly off the screen. */
+.plant.plant-human { --shape: url('../../assets/images/ink/plant-tree.svg'); --size: clamp(190px, 19vw, 350px); --edge: -50px; margin-top: 90px; aspect-ratio: 420 / 850; transform: rotate(-9deg); transform-origin: 50% 100%; animation-duration: 24s; }
+.dark-mode .plant.plant-human { --shape: url('../../assets/images/ink/plant-human.svg'); }
 .plant-human i { opacity: calc(var(--plant-strength) * 1.5); }
+/* This one stands on the bottom edge of its section. No parallax, or it would slide off the edge. */
+section[data-plant-slot] { position: relative; }
+section[data-plant-slot] > .plant { top: auto; bottom: 0; z-index: 60; animation-name: sway; }
 @keyframes sway { from { rotate: -.7deg; } to { rotate: .8deg; } }
 
 /* At night a flower opens between the ribs. The picture has its own colour: a coloured box with a mask showed its edges. */
@@ -170,10 +206,12 @@ body { position: relative; }
 
 /* Poking Greeny, see js/scripts/easter-eggs.js */
 .hero-art img, .footer-mascot img { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-.is-menacing { filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); animation: menace-greeny var(--time) linear; }
+.is-menacing { position: relative; filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); animation: menace-greeny var(--time) linear; }
 .menace-shade { position: fixed; inset: 0; z-index: 74; background: radial-gradient(ellipse at center, transparent 35%, rgba(52, 12, 78, .72)); pointer-events: none; animation: menace-shade var(--time) ease both; }
-.menace { position: absolute; z-index: 75; pointer-events: none; }
-.menace i { position: absolute; aspect-ratio: 136 / 130; rotate: var(--turn); filter: drop-shadow(3px 3px 0 #1B0B28); animation: menace-sign calc(var(--time) - 1.3s) ease-out var(--wait) both; }
+.is-menacing ~ .ghoul-eye { position: relative; }
+.menace { position: absolute; pointer-events: none; }
+.menace.is-front { z-index: 75; }
+.menace i { position: absolute; aspect-ratio: 136 / 130; filter: drop-shadow(3px 3px 0 #1B0B28); }
 .menace i::before {
     content: '';
     position: absolute;
@@ -181,13 +219,10 @@ body { position: relative; }
     background: linear-gradient(160deg, #D77BEE, #8E35B8);
     -webkit-mask: url('../../assets/images/ink/menacing.svg') center / contain no-repeat;
     mask: url('../../assets/images/ink/menacing.svg') center / contain no-repeat;
-    animation: menace-shake .28s steps(1) infinite;
 }
 @keyframes menace-greeny { 0%, 100% { filter: none; } 8%, 88% { filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); } }
 @keyframes menace-shade { 0%, 100% { opacity: 0; } 12%, 85% { opacity: 1; } }
-@keyframes menace-sign { 0% { opacity: 0; transform: translateY(34px) scale(.6); } 14% { opacity: 1; transform: scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-38px) scale(1.12); } }
-@keyframes menace-shake { 0% { transform: none; } 25% { transform: translate(2px, -2px) rotate(1.5deg); } 50% { transform: translate(-2px, 1px); } 75% { transform: translate(1px, 2px) rotate(-1.5deg); } }
-@media (prefers-reduced-motion: reduce) { .is-menacing, .menace-shade, .menace i, .menace i::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .is-menacing, .menace-shade { animation: none !important; } }
 
 /* Soot on the edge of the footer. It turns to dust when the cursor touches it, see js/scripts/easter-eggs.js.
    A <b> in one is the coal that it carries, and gives it arms. Now and then it is a flower. */
@@ -222,6 +257,25 @@ body { position: relative; }
 .hero-art .ghoul-eye, .footer-mascot .ghoul-eye { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 .dark-mode .lost .hero-art:hover .ghoul-eye, .dark-mode .footer-mascot:hover .ghoul-eye { opacity: 1; animation: ghoul-eye 1.8s ease-in-out .5s infinite alternate; }
 @keyframes ghoul-eye { to { filter: brightness(1.35) saturate(1.2); } }
+
+.lost { position: relative; }
+/* Something lives in the vent of the 404 page. It opens a game, see js/scripts/parasite-game.js */
+.vent { position: absolute; right: 0; bottom: 0; z-index: 2; display: grid; justify-items: center; gap: 6px; width: 132px; padding: 0; border: 0; background: none; color: var(--text-color); font: 1rem/1.25 var(--font-hand); }
+.vent svg { width: 92px; height: auto; overflow: hidden; }
+.vent-hole { fill: #000; stroke: var(--muted); stroke-width: 2.5; stroke-linejoin: round; }
+.vent-worm, .vent-bars { fill: none; stroke: #fff; stroke-linecap: round; }
+.vent-worm { stroke-width: 6; }
+.vent-hook { stroke-width: 2; }
+.vent-bars { stroke: var(--muted); stroke-width: 2.5; }
+.vent span { opacity: 0; transition: opacity .3s ease; }
+.vent:is(:hover, :focus-visible) span { opacity: 1; }
+@media (max-width: 900px) { .vent { bottom: -12px; width: 104px; } .vent svg { width: 66px; } .lost + .end-card { padding-top: 24px; } }
+@media (hover: none) { .vent span { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+    .vent-worm { animation: vent-worm 6s ease-in-out infinite; }
+    .vent:is(:hover, :focus-visible) .vent-worm { animation-duration: 1.6s; }
+}
+@keyframes vent-worm { 0%, 55%, 100% { transform: translate(-14px, 30px); } 65%, 90% { transform: none; } 77% { transform: translate(3px, 3px); } }
 
 /* The end card of the 404 page */
 .end-card { padding-bottom: 32px; color: var(--muted); font-family: var(--font-heading); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-style: italic; text-align: right; animation: end-card 2.5s ease 1.8s backwards; }

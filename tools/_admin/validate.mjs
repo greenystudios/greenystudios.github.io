@@ -2,7 +2,7 @@
 import { COLORS, GRAIN, PLANTS, contrast, isColor, isGrain, readable, weightsOf } from './style-data.mjs';
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'press', 'post', 'nav', 'footer', '404', 'content', 'og', 'icons']);
+const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'press', 'post', 'nav', 'footer', '404', 'content', 'og', 'icons', 'brand', 'ink', 'mascot', 'team', 'flags', 'nl']);
 
 const isDate = text => DATE.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
 const isWeb = text => /^https:\/\/[^\s"<>]+$/.test(text);
@@ -26,6 +26,18 @@ export function validate(data, before, exists) {
         if (typeof value !== 'string') return say(where, 'is not text');
         const rest = value.replace(/<a href="(https:\/\/[^\s"<>]+|mailto:[^\s"<>]+|[\w/-]+\.html(#[\w-]+)?)">|<\/a>|<\/?(strong|em)>/g, '');
         if (/[<>]/.test(rest)) say(where, 'only links like <a href="https://...">text</a>, <strong> and <em> are possible');
+    };
+    /** The Dutch texts of an item: { field: [name, options for text()] }. A function checks a field that is not one text. */
+    const dutch = (where, item, allowed) => {
+        const nl = item?.nl;
+        if (nl === undefined) return;
+        if (typeof nl !== 'object' || nl === null || Array.isArray(nl)) return say(`${where} (Dutch)`, 'is not a list of texts');
+        for (const [key, value] of Object.entries(nl)) {
+            const rule = Object.hasOwn(allowed, key) && allowed[key];
+            if (!rule) say(`${where} (Dutch)`, `"${key}" can't be translated`);
+            else if (typeof rule === 'function') rule(value);
+            else text(`${where} > ${rule[0]} (Dutch)`, value, rule[1]);
+        }
     };
     const link = (where, value, needed) => {
         if (!value) return needed && say(where, 'is empty');
@@ -54,6 +66,11 @@ export function validate(data, before, exists) {
         text(at('Short description'), p.blurb, { needed: true });
         for (const [name, key] of [['Tagline', 'tagline'], ['itch.io button', 'playLabel'], ['Genre', 'genre'], ['Duration', 'duration'], ['Engine', 'engine'], ['Engine label', 'engineLabel'], ['Language', 'language'], ['Team size', 'teamSize'], ['Role', 'role'], ['Platform', 'platform']]) text(at(name), p[key]);
         text(at('Video button'), p.videoLabel, { attribute: true });
+        dutch(p.title || p.slug, p, {
+            title: ['Title', { attribute: true }], blurb: ['Short description'], tagline: ['Tagline'], playLabel: ['itch.io button'], videoLabel: ['Video button', { attribute: true }],
+            genre: ['Genre'], duration: ['Duration'], engineLabel: ['Engine label'], role: ['Role'], platform: ['Platform'],
+        });
+        dutch(at('Discord box image'), p.joinImage, { alt: ['Description', { attribute: true }] });
         if (!isDate(p.date ?? '')) say(at('Date'), 'is not a date');
         if (!/^[A-Za-z][\w -]*$/.test(p.type ?? '')) say(at('Type'), 'is not chosen');
         text(at('Status'), p.status, { needed: true });
@@ -62,20 +79,28 @@ export function validate(data, before, exists) {
         if (p.gddLink && !isWeb(p.gddLink) && !isFile(p.gddLink)) say(at('Design document'), 'must be a https:// link or a file in the assets folder');
         image(at('Banner'), p.banner, true);
         image(at('Logo'), p.logo);
+        image(at('Discord box image'), p.joinImage?.image);
+        if (p.gameplay) {
+            if (!isFile(p.gameplay.video) || !/\.(mp4|webm)$/.test(p.gameplay.video)) say(at('Gameplay clip'), 'must be a .mp4 or .webm file in the assets folder');
+            image(at('Gameplay clip poster'), p.gameplay.poster, true);
+        }
         if (!Array.isArray(p.tags) || p.tags.some(tag => !/^[\w-]+$/.test(tag))) say(at('Tags'), 'can\'t contain spaces');
         for (const icon of p.techIcons ?? []) image(at('Tech icons'), `assets/images/icons/${icon}`);
         (p.features ?? []).forEach((f, i) => {
             text(at(`Key feature ${i + 1}`), f.title, { needed: true });
             text(at(`Key feature ${i + 1} text`), f.text, { needed: true });
+            dutch(at(`Key feature ${i + 1}`), f, { title: ['Title'], text: ['Text'] });
         });
         (p.screenshots ?? []).forEach((s, i) => {
             image(at(`Screenshot ${i + 1}`), s.image, true);
             image(at(`Screenshot ${i + 1} original`), s.original);
             text(at(`Screenshot ${i + 1} description`), s.alt, { needed: true, attribute: true });
+            dutch(at(`Screenshot ${i + 1}`), s, { alt: ['Description', { attribute: true }] });
         });
         (p.colors ?? []).forEach((color, i) => {
             const where = at(`Colour ${i + 1}`);
             text(`${where} name`, color.name, { needed: true, attribute: true });
+            dutch(where, color, { name: ['Name', { attribute: true }] });
             if (!['button', 'text', undefined].includes(color.use)) say(where, 'has an unknown use on the homepage');
             if (!isColor(color.hex)) say(where, 'is not a colour code like #c21a1a');
             else if (color.use === 'text' && contrast(color.hex, SPOTLIGHT) < 4.5) say(where, 'is too dark for the small text on the homepage. Choose a lighter colour');
@@ -100,6 +125,18 @@ export function validate(data, before, exists) {
         text(where, name, { needed: true });
         rich(`${where} > ${name}`, value);
     });
+    const dutchPress = (where, block, more) => dutch(where, block, {
+        intro: ['Introduction'], short: ['Short description'], ...more,
+        long: value => {
+            if (!Array.isArray(value)) return say(`${where} > Long description (Dutch)`, 'is not a list of paragraphs');
+            value.forEach(paragraph => text(`${where} > Long description (Dutch)`, paragraph, { needed: true }));
+        },
+    });
+    const dutchPairs = where => value => {
+        if (!Array.isArray(value) || !value.every(Array.isArray)) return say(`${where} (Dutch)`, 'is not a list of names and values');
+        pairs(`${where} (Dutch)`, value);
+    };
+    dutchPress('Studio press kit', data.studio, { facts: dutchPairs('Studio press kit > Facts') });
     text('Studio press kit > Title', data.studio.title, { needed: true });
     texts('Studio press kit', data.studio);
     pairs('Studio press kit > Facts', data.studio.facts);
@@ -116,6 +153,7 @@ export function validate(data, before, exists) {
         text(`${where} > Release date`, game.releaseDate);
         text(`${where} > Price`, game.price);
         pairs(`${where} > Credits`, game.credits);
+        dutchPress(where, game, { releaseDate: ['Release date'], price: ['Price'], credits: dutchPairs(`${where} > Credits`) });
     }
     for (const [slug, kit] of Object.entries(data.kits)) {
         if (slug !== 'studio' && !slugs.includes(slug)) { say('Press kits', `"${slug}" is not a project`); continue; }
@@ -130,6 +168,7 @@ export function validate(data, before, exists) {
             image(at, asset.file, true);
             image(at, asset.preview);
             text(`${at} description`, asset.alt, { attribute: true });
+            dutch(at, asset, { label: ['Name'], group: ['Group'], alt: ['Description', { attribute: true }] });
         });
     }
 
@@ -137,6 +176,7 @@ export function validate(data, before, exists) {
         const at = `Homepage > ${post.title || `Video ${i + 1}`}`;
         text(at, post.title, { needed: true, attribute: true });
         text(`${at} text`, post.blurb);
+        dutch(at, post, { title: ['Title', { attribute: true }], blurb: ['Text'] });
         if (!isDate(post.date ?? '')) say(at, 'has no valid date');
         if (post.type === 'video') {
             if (!/^[\w-]{11}$/.test(post.youtubeId ?? '')) say(at, 'needs a YouTube link or id');
@@ -146,6 +186,7 @@ export function validate(data, before, exists) {
     data.ads.forEach((ad, i) => {
         const at = `Homepage > Ad ${i + 1}`;
         text(at, ad.title, { needed: true, attribute: true });
+        dutch(at, ad, { title: ['Title', { attribute: true }] });
         if (!/^\d{15,22}$/.test(ad.tiktokId ?? '')) say(at, 'needs a TikTok link or id');
         image(at, ad.image, true);
     });

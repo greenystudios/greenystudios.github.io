@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Made by tools/build-pages.mjs, changes here get lost -->
+<html lang="nl">
+
+<head>
+    <script src="/js/scripts/language-redirect.js"></script>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark-mode");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel | Greeny Studios</title>
+    <meta property="og:locale" content="nl_NL">
+    <meta name="description" content="Een artikel van Greeny Studios.">
+    <meta property="og:title" content="Artikel | Greeny Studios">
+    <meta property="og:description" content="Een artikel van Greeny Studios.">
+    <meta property="og:image" content="https://greenystudios.github.io/assets/images/og/greeny-studios.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/assets/images/brand/Greeny150x150Logo.png">
+    <link rel="stylesheet" href="/css/base/fonts.css">
+    <link rel="stylesheet" href="/css/base/variables.css">
+    <link rel="stylesheet" href="/css/base/global.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/navigation.css">
+    <link rel="stylesheet" href="/css/components/mascot.css">
+    <link rel="stylesheet" href="/css/components/content-panel.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components/handmade.css">
+    <link rel="stylesheet" href="/css/components/achievements.css">
+    <script type="module" src="/js/scripts/post-renderer.js"></script>
+    <script type="module" src="/js/scripts/main.js"></script>
+</head>
+
+<body data-plants="monstera pothos">
+    <div id="nav-placeholder"></div>
+
+    <main>
+        <article class="article">
+            <a class="article-back" href="index.html#latest">← Terug naar de homepage</a>
+            <h1 id="post-title">Artikel laden…</h1>
+            <time id="post-date"></time>
+            <img class="article-image" id="post-image" alt="" hidden>
+            <div id="post-content"></div>
+        </article>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+
+</html>

@@ -12,6 +12,10 @@ import { initGamepadNav } from './gamepad-nav.js';
 import { initSeasonalOverlay } from './seasonal-overlay.js';
 import { initPlants } from './plants.js';
 import { initEasterEggs, initSoot } from './easter-eggs.js';
+import { prepareIntro, playIntro } from './intro.js';
+import { initScrollEffects } from './scroll-effects.js';
+import { initTeam } from './team.js';
+import { initAchievements, initAchievementsButton } from './achievements.js';
 
 function initTagFiltering() {
     const filters = document.querySelectorAll('.tags-container .tag');
@@ -36,6 +40,10 @@ function initTagFiltering() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    if (window.siteLanguage?.leaving) return; // on the way to the other language
+    prepareIntro();
+    try { sessionStorage.setItem('greeny_visited', '1'); } catch { /* storage is blocked: no intro either */ }
+    initAchievements();
     initExpandables();
     renderSpotlight();
     renderProjects();
@@ -43,18 +51,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     initTilt();
     initTagFiltering();
     initContentPanel();
+    initScrollEffects();
     initPlayer();
     initGamepadNav();
     initSeasonalOverlay();
     initPlants();
     initEasterEggs();
+    initTeam();
 
     await Promise.all([
         inject('nav-placeholder', 'nav.html', () => {
             initNav();
-            initThemeToggle();
+            playIntro(initThemeToggle());
         }),
-        inject('footer-placeholder', 'footer.html', initSoot),
+        inject('footer-placeholder', 'footer.html', () => {
+            initSoot();
+            initAchievementsButton();
+        }),
     ]);
     initMascotPeek();
 });
