@@ -1,4 +1,5 @@
 // Checks the data before it is written, and returns a list of problems in plain words.
+import { COLORS, GRAIN, PLANTS, contrast, isColor, isGrain, readable, weightsOf } from './style-data.mjs';
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'press', 'post', 'nav', 'footer', '404', 'content', 'og', 'icons']);
@@ -6,11 +7,7 @@ const RESERVED = new Set(['index', 'about', 'projects', 'project', 'contact', 'p
 const isDate = text => DATE.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
 const isWeb = text => /^https:\/\/[^\s"<>]+$/.test(text);
 
-/** How bright a colour (#rrggbb) looks, from 0 to 1. */
-const luminance = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
-    .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
-const SPOTLIGHT = luminance('#0b1016'); // the dark layer behind the spotlight's text, see css/style.css
+const SPOTLIGHT = '#120d17'; // the dark layer behind the spotlight's text: --night in css/base/variables.css
 
 /** `exists(path)` tells if a file is there, or is about to be uploaded. `before` is the data as it was. */
 export function validate(data, before, exists) {
@@ -80,8 +77,8 @@ export function validate(data, before, exists) {
             const where = at(`Colour ${i + 1}`);
             text(`${where} name`, color.name, { needed: true, attribute: true });
             if (!['button', 'text', undefined].includes(color.use)) say(where, 'has an unknown use on the homepage');
-            if (!/^#[0-9a-f]{6}$/i.test(color.hex ?? '')) say(where, 'is not a colour code like #c21a1a');
-            else if (color.use === 'text' && (luminance(color.hex) + .05) / (SPOTLIGHT + .05) < 4.5) say(where, 'is too dark for the small text on the homepage. Choose a lighter colour');
+            if (!isColor(color.hex)) say(where, 'is not a colour code like #c21a1a');
+            else if (color.use === 'text' && contrast(color.hex, SPOTLIGHT) < 4.5) say(where, 'is too dark for the small text on the homepage. Choose a lighter colour');
         });
         for (const [use, name] of [['button', 'main button'], ['text', 'small text']]) {
             if ((p.colors ?? []).filter(color => color.use === use).length > 1) say(at('Colours'), `only one colour can be used for the ${name} on the homepage`);
@@ -158,5 +155,21 @@ export function validate(data, before, exists) {
         link(at, logo.url);
         image(at, logo.image, true);
     });
+    const modes = { light: 'Light mode', dark: 'Dark mode' };
+    const invalid = COLORS.filter(({ mode, key }) => !isColor(data.style?.[mode]?.[key]));
+    for (const { mode, name } of invalid) say(`Colours > ${modes[mode]} > ${name}`, 'is not a colour code like #2C6B40');
+    if (!invalid.length) for (const color of COLORS) {
+        const { ratio, on } = readable(data.style, color);
+        if (ratio < 4.5) say(`Colours > ${modes[color.mode]} > ${color.name}`, `is hard to read together with ${on} (${ratio.toFixed(1)}, it needs 4.5)`);
+    }
+    for (const plant of PLANTS) if (!isGrain(data.style?.[plant.mode]?.[plant.key], plant)) say(`Plant shadows > ${plant.name}`, `has to be from ${plant.min} to ${plant.max}${plant.unit}`);
+    for (const grain of GRAIN) if (!isGrain(data.style?.[grain.mode]?.[grain.key], grain)) say(`Paper grain > ${grain.name}`, `has to be from ${grain.min} to ${grain.max}${grain.unit}`);
+    // The list of fonts comes from fonts.css, so `before` is the one to trust
+    for (const [key, use, name] of [['heading', 'headings', 'Headings'], ['body', 'body', 'Body'], ['hand', 'hand', 'Handwriting']]) {
+        const font = before.fontList.find(item => item.name === data.style?.fonts?.[key]);
+        if (!font?.uses.includes(use)) { say(`Fonts > ${name}`, 'is not a font from css/base/fonts.css for this use'); continue; }
+        for (const file of font.files) if (!isFile(file)) say(`Fonts > ${name}`, `the file ${file} does not exist`);
+        if (key === 'heading' && !weightsOf(font).includes(data.style.fonts.weight)) say('Fonts > Heading weight', `${font.name} doesn't have this one`);
+    }
     return problems;
 }

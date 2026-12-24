@@ -1,0 +1,39 @@
+/* The fonts you can choose from in the website editor (Colours and fonts). Which ones the site uses is in variables.css.
+   Visitors only download the fonts that are in use.
+
+   Add a font: put its .woff2 file in assets/fonts and copy a block below. The comment above it tells where the editor
+   offers it: headings, body, hand (speech bubbles and labels), or several with commas. font-weight is one weight, or the
+   lightest and heaviest of a variable font. The licences are in assets/fonts/licenses. */
+
+/* Use: headings */
+@font-face { font-family: 'Young Serif'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/YoungSerif.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: headings */
+@font-face { font-family: 'Fraunces'; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Fraunces.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: headings */
+@font-face { font-family: 'Bitter'; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Bitter.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: headings, body */
+@font-face { font-family: 'Figtree'; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Figtree.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: body */
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: body */
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; font-display: swap; src: url('../../assets/fonts/AtkinsonHyperlegible-Bold.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: body */
+@font-face { font-family: 'Nunito Sans'; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/NunitoSans.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: hand */
+@font-face { font-family: 'Shantell Sans'; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/ShantellSans.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: hand */
+@font-face { font-family: 'Patrick Hand'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/PatrickHand.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: hand */
+@font-face { font-family: 'Gochi Hand'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/GochiHand.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Use: hand */
+@font-face { font-family: 'Inkywinky'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Inkywinky-Regular.woff2') format('woff2'); }

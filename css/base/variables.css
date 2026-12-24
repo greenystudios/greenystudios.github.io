@@ -1,56 +1,77 @@
+/* The main colours and the fonts can be changed in the website editor: tools/_admin/Open admin.cmd.
+   Everything under "Calculated" follows from them. */
 :root {
     --recontent-width: min(1180px, 100% - 48px);
 
-    /* Brand */
-    --green: #7FC08A;
-    --green-dark: #2F7A45;   /* buttons and text on light: passes contrast with white */
-    --green-darker: #256337;
-    --green-text: #2F7A45;
-    --green-soft: #E8F4EA;
-    --purple: #6B46C1;
-    --purple-dark: #5836A6;
-    --purple-text: #6B46C1;
-    --purple-soft: #EFEAFA;
-    --navy: #17202B;
+    /* Fonts, see fonts.css for the ones you can choose from */
+    --font-heading: 'Young Serif', Georgia, serif;
+    --font-body: 'Figtree', system-ui, sans-serif;
+    --font-hand: 'Shantell Sans', 'Comic Sans MS', cursive;
+    --header-font-weight: 400;
 
-    /* Surfaces */
-    --background-color: #FAFCFA;
-    --surface: #FFFFFF;
-    --band-color: #EDF4EF;
-    --card-color: #FFFFFF;
-    --text-color: #17202B;
-    --muted: #56626E;
-    --tag-color: #EEF3EF;
-    --tag2-color: #FFFFFF;
-    --border-color: #E1E9E3;
-    --expandable-color: #F1F6F2;
-    --divider-color: #E1E9E3;
-    --footer-color: var(--navy);
-    --header-font-weight: 700;
+    /* Light mode: a desk with paper on it */
+    --background-color: #F6F1E4;
+    --surface: #FDFAF1;
+    --band-color: #EAE6D3;
+    --text-color: #2A2230;
+    --muted: #625869;
+    --green-text: #2C6B40;
+    --purple-text: #663A78;
+    --grain-strength: 8%;    /* paper grain over the page */
+    --plant-strength: 9%;    /* shadows of the plants at the edges */
 
-    --shadow-sm: 0 2px 10px rgba(23, 32, 43, .06);
-    --shadow: 0 12px 32px rgba(23, 32, 43, .09);
+    /* The same in light and dark mode */
+    --green: #86BF78;        /* decoration only, too light for text */
+    --green-dark: #2C6B40;   /* green buttons */
+    --purple: #663A78;       /* purple buttons */
+    --ink: #2A1F33;          /* footer and closing banner */
+    --grain-size: 0.75;         /* 1 is the finest that stays sharp */
+
+    /* Text on buttons and on --ink */
+    --on-button: #FDFAF1;
+    --ink-text: #F3ECDC;
+    --ink-muted: #C9BECD;
+    --ink-green: #9BD08F;
+    --ink-purple: #CDA6DC;
+    --night: 18, 13, 23;     /* dark layer over game art, as r, g, b */
+
     --radius: 18px;
+    --radius-hand: 20px 15px 22px 14px / 15px 21px 14px 20px;   /* corners that look cut by hand */
     --nav-height: 76px;
 }
 
+/* Dark mode: the same desk at night, with the lantern on */
 .dark-mode {
-    --green-text: #92D39D;
-    --green-soft: #1D3226;
-    --purple-text: #B9A2F2;
-    --purple-soft: #2A2342;
-    --background-color: #10171F;
-    --surface: #18212C;
-    --band-color: #151E28;
-    --card-color: #18212C;
-    --text-color: #F1F5F2;
-    --muted: #A7B3BD;
-    --tag-color: #243140;
-    --tag2-color: #18212C;
-    --border-color: #283543;
-    --expandable-color: #1D2834;
-    --divider-color: #283543;
-    --footer-color: #0B1016;
+    --background-color: #17131C;
+    --surface: #221B2A;
+    --band-color: #1D1824;
+    --text-color: #F3ECDC;
+    --muted: #B8ACBD;
+    --green-text: #9BD08F;
+    --purple-text: #CDA6DC;
+    --lamp: #F2B866;         /* light only, never text */
+    --grain-strength: 6%;
+    --plant-strength: 28%;
+}
+
+/* Calculated. .style-sample is the example in the website editor. */
+:root, .dark-mode, .style-sample {
+    --card-color: var(--surface);
+    --tag2-color: var(--surface);
+    --green-darker: color-mix(in srgb, var(--green-dark) 82%, #000);
+    --purple-dark: color-mix(in srgb, var(--purple) 82%, #000);
+    --green-soft: color-mix(in srgb, var(--green-text) 10%, var(--background-color));
+    --purple-soft: color-mix(in srgb, var(--purple-text) 11%, var(--background-color));
+    --tag-color: color-mix(in srgb, var(--text-color) 7%, var(--surface));
+    --expandable-color: color-mix(in srgb, var(--text-color) 4%, var(--surface));
+    --border-color: color-mix(in srgb, var(--text-color) 15%, var(--surface));
+    --divider-color: var(--border-color);
+    --footer-color: var(--ink);
+    --shadow-sm: 0 2px 10px color-mix(in srgb, var(--ink) 8%, transparent);
+    --shadow: 0 12px 32px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.dark-mode {
+    --footer-color: color-mix(in srgb, var(--ink) 40%, #000);
     --shadow-sm: 0 2px 10px rgba(0, 0, 0, .25);
     --shadow: 0 14px 34px rgba(0, 0, 0, .4);
 }

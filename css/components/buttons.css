@@ -18,9 +18,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn .arrow { transition: transform .2s ease; }
 .btn:hover .arrow { transform: translateX(4px); }
 
-.btn-green { background: var(--green-dark); color: #fff; }
+.btn-green { background: var(--green-dark); color: var(--on-button); }
 .btn-green:hover { background: var(--green-darker); }
-.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple { background: var(--purple); color: var(--on-button); }
 .btn-purple:hover { background: var(--purple-dark); }
 .btn-plain { background: var(--surface); color: var(--text-color); border-color: var(--border-color); }
 

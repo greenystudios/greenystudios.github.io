@@ -1,0 +1,228 @@
+/* The hand-made layer: ink lines, uneven corners, paper grain and lamplight. Loaded after all other styles.
+   The drawings are in assets/images/ink. To use a scan instead, replace the file: only its shape counts (black on
+   transparent), the colour comes from here. Only floor.svg and grain.svg keep their own colours. */
+
+/* Uneven corners */
+.btn, .header-buttons a { border-radius: 13px 10px 14px 9px / 10px 14px 9px 13px; }
+.bubble { border-radius: 19px 15px 20px 14px / 15px 20px 14px 18px; }
+.card-tilt, .card-link, .post-link, .channel, .ad, .cta, .split img, .key-features li, .join-box, .project-sidebar,
+.press-copy, .press-asset, .press-kits a, .press-color, .trailer-link { border-radius: var(--radius-hand); }
+.card-image { border-radius: 20px 15px 0 0 / 15px 21px 0 0; }
+.tag, .project-type-tag, .post-label { border-radius: 9px 7px 10px 6px / 7px 10px 6px 9px; }
+
+/* Handwriting: only for short texts */
+.bubble, .project-type-tag, .post-label { font-family: var(--font-hand); }
+
+/* Ink lines */
+.hero h1 [class^="text-"] { position: relative; display: inline-block; }
+.hero h1 [class^="text-"]::after {
+    content: '';
+    position: absolute;
+    inset: auto -2% -.16em;
+    height: .2em;
+    background: currentColor;
+    opacity: .75;
+    -webkit-mask: url('../../assets/images/ink/underline.svg') center / 100% 100%;
+    mask: url('../../assets/images/ink/underline.svg') center / 100% 100%;
+}
+.arrow, .view-project-link span {
+    display: inline-block;
+    flex: none;
+    width: 1.35em;
+    height: .8em;
+    overflow: hidden;
+    text-indent: 3em;   /* hides the typed arrow */
+    white-space: nowrap;
+    vertical-align: -.04em;
+    background: currentColor;
+    -webkit-mask: url('../../assets/images/ink/arrow.svg') center / contain no-repeat;
+    mask: url('../../assets/images/ink/arrow.svg') center / contain no-repeat;
+}
+.logo-bar h2 { text-align: center; }
+.logo-bar h2::after {
+    content: '';
+    display: block;
+    width: min(300px, 60vw);
+    height: 7px;
+    margin: 12px auto 0;
+    background: var(--border-color);
+    -webkit-mask: url('../../assets/images/ink/divider.svg') center / 100% 100%;
+    mask: url('../../assets/images/ink/divider.svg') center / 100% 100%;
+}
+
+/* Circles around the icons. With the lamp on they turn out to be a different kind of circle. */
+.feature-icon { position: relative; width: 64px; height: 64px; }
+.feature-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: .8;
+    -webkit-mask: url('../../assets/images/ink/circle.svg') center / contain no-repeat;
+    mask: url('../../assets/images/ink/circle.svg') center / contain no-repeat;
+}
+.feature:nth-child(even) .feature-icon::before { transform: rotate(140deg); }
+.dark-mode .feature-icon::before {
+    inset: -9px;
+    opacity: .42;
+    -webkit-mask-image: url('../../assets/images/ink/ritual.svg');
+    mask-image: url('../../assets/images/ink/ritual.svg');
+}
+
+/* Paper grain, and lamplight from the corner of the lamp */
+body::before, .dark-mode body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+body::before { background: url('../../assets/images/ink/grain.svg') 0 0 / calc(var(--grain-size) * 256px); opacity: var(--grain-strength); }
+.dark-mode body::after { background: radial-gradient(circle at calc(50% + min(560px, 50% - 46px)) 38px, color-mix(in srgb, var(--lamp) 17%, transparent), color-mix(in srgb, var(--lamp) 5%, transparent) 38%, transparent 68%); }
+/* Once, right after switching the lamp on */
+.lamp-lit body::after { animation: lamp .7s linear; }
+@keyframes lamp { 0% { opacity: 0; } 14% { opacity: 1; } 24% { opacity: .25; } 42% { opacity: .9; } 54% { opacity: .55; } 100% { opacity: 1; } }
+
+/* Someone is offering you something. ::after is him, ::before the gold in his hands: the same box, a bit later. */
+.cta::before, .cta::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 56%;
+    width: 132px;
+    aspect-ratio: 160 / 170;
+    background: url('../../assets/images/ink/no-face.svg') bottom / contain no-repeat;
+    opacity: 0;
+    transform: translateY(100%);
+    clip-path: inset(0 0 100%);   /* moves along, so it ends at the edge of the banner */
+    transition: transform 1.3s cubic-bezier(.3, 0, .2, 1), clip-path 1.3s cubic-bezier(.3, 0, .2, 1), opacity 1s ease;
+    pointer-events: none;
+}
+.cta::before { z-index: 1; background-image: url('../../assets/images/ink/no-face-gold.svg'); transform: none; clip-path: none; transition: opacity .2s ease; }
+.cta:hover::after, .cta:focus-within::after { opacity: 1; transform: none; clip-path: inset(0); }
+.cta:hover::before, .cta:focus-within::before { opacity: 1; transition: opacity .6s ease 1.3s; }
+
+/* 404: Greeny keeps working */
+.lost .hero-art { isolation: isolate; padding-bottom: 40px; }
+.lost .hero-art::before { opacity: .55; }
+.lost .hero-art::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 54%;
+    width: min(560px, 96%);
+    aspect-ratio: 5 / 2;
+    transform: translateX(-50%);
+    background: url('../../assets/images/ink/floor.svg') center / 100% 100%;
+}
+
+@media (max-width: 760px) { .cta::before, .cta::after { right: 16px; left: auto; width: 104px; } }
+
+/* Shadows of plants down the edges of the page, see js/scripts/plants.js. --plant-strength is in variables.css.
+   Above the page, below the grain, the footer, Greeny and the menu. The drawings are blurred already. */
+body { position: relative; }
+#footer-placeholder { position: relative; z-index: 61; }
+.plants { position: absolute; inset: 0; z-index: 60; overflow: clip; pointer-events: none; }
+.plant {
+    --size: clamp(300px, 34vw, 640px);
+    --edge: min(-20px, max(0px, (100vw - 1180px) / 2) + var(--reach, 130px) - var(--size));   /* --reach: how far over the content */
+    position: absolute;
+    top: calc(var(--nav-height) + var(--slot) * 900px + 40px);
+    left: var(--edge);
+    width: var(--size);
+    aspect-ratio: 640 / 740;
+    transform-origin: 0 50%;
+    animation: sway 15s ease-in-out infinite alternate;
+    content-visibility: auto;   /* costs nothing while it is off screen */
+}
+.plant.on-right { right: var(--edge); left: auto; transform-origin: 100% 50%; }
+.plant i { position: absolute; inset: 0; background: var(--ink); opacity: var(--plant-strength); -webkit-mask: var(--shape) center / 100% 100%; mask: var(--shape) center / 100% 100%; }
+.plant.is-flipped i { transform: scaleX(-1); }
+.dark-mode .plant { --reach: 50px; }   /* stronger there, so keep it off the texts */
+.dark-mode .plant i { background: #000; }
+.plant-monstera { --shape: url('../../assets/images/ink/plant-monstera.svg'); }
+.plant-palm { --shape: url('../../assets/images/ink/plant-palm.svg'); animation-duration: 18s; }
+.plant-strelitzia { --shape: url('../../assets/images/ink/plant-strelitzia.svg'); }
+/* Hangs from the menu */
+.plant.plant-pothos { --shape: url('../../assets/images/ink/plant-pothos.svg'); --size: clamp(230px, 24vw, 430px); top: calc(var(--nav-height) - 20px); aspect-ratio: 460 / 740; transform-origin: 50% 0; animation-duration: 21s; }
+/* Someone who is turning into a plant. It has to be recognisable, so all of it is on the screen. */
+.plant.plant-human { --shape: url('../../assets/images/ink/plant-human.svg'); --size: clamp(190px, 19vw, 350px); --reach: 170px; aspect-ratio: 420 / 850; transform-origin: 50% 100%; animation-duration: 24s; }
+.plant-human i { opacity: calc(var(--plant-strength) * 1.5); }
+@keyframes sway { from { rotate: -.7deg; } to { rotate: .8deg; } }
+
+/* At night a flower opens between the ribs. The picture has its own colour: a coloured box with a mask showed its edges. */
+.bloom { display: none; }
+.dark-mode .bloom {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    display: block;
+    width: 13%;
+    aspect-ratio: 1;
+    background: url('../../assets/images/ink/flower.svg') center / contain no-repeat;
+    opacity: .35;
+    translate: -50% -50%;
+    animation: bloom 6s cubic-bezier(.2, .6, .2, 1) 1s backwards;
+}
+@keyframes bloom { from { opacity: 0; transform: rotate(-80deg) scale(.05); } }
+@media (max-width: 760px) {
+    .plant i { opacity: calc(var(--plant-strength) / 2); }
+    .plant.plant-human { margin-top: 225px; }   /* below the picture on the About page */
+    .plant.plant-human i { opacity: var(--plant-strength); }
+    .dark-mode .bloom { display: none; }   /* it would be on top of the texts */
+    .plant:nth-child(even):not(.plant-human) { display: none; }
+}
+
+/* Poking Greeny, see js/scripts/easter-eggs.js */
+.hero-art img, .footer-mascot img { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.is-menacing { filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); animation: menace-greeny var(--time) linear; }
+.menace-shade { position: fixed; inset: 0; z-index: 74; background: radial-gradient(ellipse at center, transparent 35%, rgba(52, 12, 78, .72)); pointer-events: none; animation: menace-shade var(--time) ease both; }
+.menace { position: absolute; z-index: 75; pointer-events: none; }
+.menace i { position: absolute; aspect-ratio: 136 / 130; rotate: var(--turn); filter: drop-shadow(3px 3px 0 #1B0B28); animation: menace-sign calc(var(--time) - 1.3s) ease-out var(--wait) both; }
+.menace i::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #D77BEE, #8E35B8);
+    -webkit-mask: url('../../assets/images/ink/menacing.svg') center / contain no-repeat;
+    mask: url('../../assets/images/ink/menacing.svg') center / contain no-repeat;
+    animation: menace-shake .28s steps(1) infinite;
+}
+@keyframes menace-greeny { 0%, 100% { filter: none; } 8%, 88% { filter: hue-rotate(150deg) saturate(1.5) contrast(1.35); } }
+@keyframes menace-shade { 0%, 100% { opacity: 0; } 12%, 85% { opacity: 1; } }
+@keyframes menace-sign { 0% { opacity: 0; transform: translateY(34px) scale(.6); } 14% { opacity: 1; transform: scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-38px) scale(1.12); } }
+@keyframes menace-shake { 0% { transform: none; } 25% { transform: translate(2px, -2px) rotate(1.5deg); } 50% { transform: translate(-2px, 1px); } 75% { transform: translate(1px, 2px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .is-menacing, .menace-shade, .menace i, .menace i::before { animation: none !important; } }
+
+/* Soot on the edge of the footer. It turns to dust when the cursor touches it, see js/scripts/easter-eggs.js.
+   A <b> in one is the coal that it carries, and gives it arms. Now and then it is a flower. */
+.soot { --soot: color-mix(in srgb, var(--ink) 55%, #000); position: absolute; right: 0; bottom: 100%; left: 0; z-index: 4; height: 62px; clip-path: inset(-60px 0 0); pointer-events: none; }
+.dark-mode .soot { --soot: var(--footer-color); }
+.soot i { position: absolute; bottom: -3px; left: var(--x); isolation: isolate; width: var(--w, 28px); aspect-ratio: 1; transform-origin: 50% 90%; transition: none; }
+.soot i::before { content: ''; position: absolute; inset: 0; background: var(--soot); -webkit-mask: url('../../assets/images/ink/soot.svg') center / contain no-repeat; mask: url('../../assets/images/ink/soot.svg') center / contain no-repeat; }
+.soot i:has(b)::before {
+    inset: -60% -20% 0;
+    -webkit-mask: url('../../assets/images/ink/soot.svg') bottom / 71.4% auto no-repeat, url('../../assets/images/ink/soot-arms.svg') center / 100% 100% no-repeat;
+    mask: url('../../assets/images/ink/soot.svg') bottom / 71.4% auto no-repeat, url('../../assets/images/ink/soot-arms.svg') center / 100% 100% no-repeat;
+}
+.soot i::after { content: ''; position: absolute; inset: 32% 20% 34%; background: radial-gradient(circle at 34% 50%, #17101D 10%, #FDFAF1 13% 40%, transparent 44%) 0 / 50% 100% no-repeat, radial-gradient(circle at 66% 50%, #17101D 10%, #FDFAF1 13% 40%, transparent 44%) 100% / 50% 100% no-repeat; animation: blink 5.5s linear var(--blink, 0s) infinite; }
+.soot b { position: absolute; inset: -65% 14% auto; z-index: -1; aspect-ratio: 1; background: url('../../assets/images/ink/coal.svg') center / contain no-repeat; }
+.soot :is(.is-green, .is-purple) { padding: 1px; background: var(--green) content-box; -webkit-mask: url('../../assets/images/ink/flower.svg') center / contain no-repeat; mask: url('../../assets/images/ink/flower.svg') center / contain no-repeat; }
+.soot .is-purple { background-color: #A66FBD; }
+.soot-dust { position: absolute; isolation: isolate; }
+.soot-dust span { position: absolute; top: 0; left: 0; aspect-ratio: 1; border-radius: 48% 52% 45% 55% / 55% 46% 54% 45%; background: var(--soot); }
+.dark-mode .soot-dust span { background: color-mix(in srgb, var(--ink) 72%, #fff); }   /* lighter than the soot, or you can't see it fly */
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+@media (max-width: 760px) { .soot i:nth-child(n + 4) { display: none; } }
+
+/* With the lamp on, the circles around the icons do something */
+.dark-mode .feature-icon { transition: color .5s ease, filter .5s ease; }
+.dark-mode .feature-icon::before { transition: transform 1.6s cubic-bezier(.3, 0, .2, 1), opacity .5s ease; }
+.dark-mode .feature:hover .feature-icon { color: var(--lamp); filter: drop-shadow(0 0 9px color-mix(in srgb, var(--lamp) 70%, transparent)); }
+.dark-mode .feature:hover .feature-icon::before { opacity: .9; transform: rotate(240deg); }
+
+/* With the lamp on, one of Greeny's eyes changes. The drawing lies over the whole picture, in the same grid cell. */
+.lost .hero-art img { grid-area: 1 / 1; }
+.footer-mascot img { grid-area: 2 / 1; }
+.hero-art .ghoul-eye, .footer-mascot .ghoul-eye { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.dark-mode .lost .hero-art:hover .ghoul-eye, .dark-mode .footer-mascot:hover .ghoul-eye { opacity: 1; animation: ghoul-eye 1.8s ease-in-out .5s infinite alternate; }
+@keyframes ghoul-eye { to { filter: brightness(1.35) saturate(1.2); } }
+
+/* The end card of the 404 page */
+.end-card { padding-bottom: 32px; color: var(--muted); font-family: var(--font-heading); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-style: italic; text-align: right; animation: end-card 2.5s ease 1.8s backwards; }
+@keyframes end-card { from { opacity: 0; } }

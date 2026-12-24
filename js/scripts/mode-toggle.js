@@ -1,27 +1,14 @@
+/** The lantern in the menu: lit means dark mode. */
 export function initThemeToggle() {
-
-    const setupButton = (toggleButton) => {
-        toggleButton.addEventListener("click", () => {
-            document.documentElement.classList.toggle("dark-mode");
-            const isDarkMode = document.documentElement.classList.contains("dark-mode");
-            localStorage.setItem("theme", isDarkMode ? "dark" : "light");
-        });
-    };
-
-    const toggleButton = document.getElementById("theme-toggle");
-    if (toggleButton) {
-        setupButton(toggleButton);
-    } else {
-        const observer = new MutationObserver(() => {
-            const btn = document.getElementById("theme-toggle");
-            if (btn) {
-                setupButton(btn);
-                observer.disconnect();
-            }
-        });
-        const navPlaceholder = document.getElementById("nav-placeholder");
-        if (navPlaceholder) {
-            observer.observe(navPlaceholder, { childList: true, subtree: true });
-        }
-    }
+    const root = document.documentElement;
+    const lamp = document.getElementById('theme-toggle');
+    if (!lamp) return;
+    const update = () => lamp.setAttribute('aria-pressed', root.classList.contains('dark-mode'));
+    lamp.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark-mode');
+        root.classList.toggle('lamp-lit', dark); // flickers once, see css/components/handmade.css
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        update();
+    });
+    update();
 }

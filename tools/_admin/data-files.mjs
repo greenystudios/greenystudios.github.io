@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { COLORS, GRAIN, PLANTS } from './style-data.mjs';
 
 export const FILES = {
     projects: 'js/scripts/projects-data.js',
@@ -9,6 +10,8 @@ export const FILES = {
     content: 'js/scripts/content-data.js',
     kits: 'assets/press/kits.json',
     stats: 'tools/update-stats.mjs',
+    style: 'css/base/variables.css',
+    fonts: 'css/base/fonts.css',
 };
 export const contentFile = slug => `assets/content/projects/${slug}.html`;
 export const hash = text => createHash('sha256').update(text).digest('hex');
@@ -72,6 +75,56 @@ async function evaluate(text, names) {
     return names.map(name => JSON.parse(JSON.stringify(module[`__${name}`])));
 }
 
+/* The colours, grain and fonts of the site: only the values of these variables are read and written */
+const MODE_START = { light: ':root {\n', dark: '\n.dark-mode {\n' };
+const FONT_VARIABLES = { heading: '--font-heading', body: '--font-body', hand: '--font-hand' };
+
+/** Where the value of a variable is in the first block of a mode. `pattern` matches the value. */
+function variable(text, mode, name, pattern) {
+    const start = text.indexOf(MODE_START[mode]);
+    const end = text.indexOf('\n}', start + 1);
+    const match = start < 0 ? null : text.slice(start, end).match(new RegExp(`(\\n *${name}: )(${pattern})`));
+    if (!match) throw new Error(`"${name}" was not found in ${FILES.style}. Was the file changed by hand?`);
+    const from = start + match.index + match[1].length;
+    return { from, end: from + match[2].length, value: match[2] };
+}
+
+const styleParts = [
+    ...COLORS.map(({ mode, key }) => ({ group: mode, key, mode, name: key, pattern: '#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])' })),
+    ...[...GRAIN, ...PLANTS].map(({ mode, key, unit }) => ({ group: mode, key, mode, name: key, pattern: `\\d+(?:\\.\\d+)?${unit}` })),
+    ...Object.entries(FONT_VARIABLES).map(([key, name]) => ({ group: 'fonts', key, mode: 'light', name, pattern: "'[^'\\n]+", before: "'" })),
+    { group: 'fonts', key: 'weight', mode: 'light', name: '--header-font-weight', pattern: '\\d+' },
+];
+
+function readStyle(text) {
+    const style = { light: {}, dark: {}, fonts: {} };
+    for (const part of styleParts) style[part.group][part.key] = variable(text, part.mode, part.name, part.pattern).value.slice(part.before?.length ?? 0);
+    return style;
+}
+
+function writeStyle(text, style) {
+    for (const part of styleParts) {
+        const { from, end } = variable(text, part.mode, part.name, part.pattern);
+        text = text.slice(0, from) + (part.before ?? '') + style[part.group][part.key] + text.slice(end);
+    }
+    return text;
+}
+
+/** The fonts in fonts.css: { name, uses, files, weights: [lightest, heaviest] } */
+function readFonts(text) {
+    const fonts = {};
+    for (const [, uses, block] of text.matchAll(/\/\* Use: ([^*]+?) \*\/\n@font-face \{([^}]*)\}/g)) {
+        const name = block.match(/font-family: '([^']+)'/)?.[1];
+        const file = block.match(/url\('\.\.\/\.\.\/([^']+)'\)/)?.[1];
+        const weights = block.match(/font-weight: ([\d ]+)/)?.[1].trim().split(' ').map(Number);
+        if (!name || !file || !weights) throw new Error(`A font in ${FILES.fonts} is not complete: ${name ?? block}`);
+        const font = fonts[name] ??= { name, uses: uses.split(', '), files: [], weights: [weights[0], weights.at(-1)] };
+        font.files.push(file);
+        font.weights = [Math.min(font.weights[0], weights[0]), Math.max(font.weights[1], weights.at(-1))];
+    }
+    return Object.values(fonts);
+}
+
 /** Text files are handled with \n and written back with the line endings they had. */
 export async function readText(root, file) {
     const raw = await readFile(join(root, file), 'utf8');
@@ -84,7 +137,7 @@ export async function load(root) {
     const [projects] = await evaluate(sources.projects.text, ['projectsData']);
     const [email, studio, games] = await evaluate(sources.press.text, ['EMAIL', 'studio', 'games']);
     const [posts, ads, logos] = await evaluate(sources.content.text, ['postsData', 'epicYouthAdsData', 'logosData']);
-    return { sources, data: { projects, email, studio, games, kits: JSON.parse(sources.kits.text), posts, ads, logos } };
+    return { sources, data: { projects, email, studio, games, kits: JSON.parse(sources.kits.text), posts, ads, logos, style: readStyle(sources.style.text), fontList: readFonts(sources.fonts.text) } };
 }
 
 /** The new text of every data file, by key. */
@@ -106,6 +159,8 @@ export function serialize(sources, data) {
     return {
         projects: replace(text('projects'), 'projectsData', data.projects.map(orderProject), projectStyle),
         press, content, stats,
+        style: writeStyle(text('style'), data.style),
+        fonts: text('fonts'), // the editor only reads this one
         kits: `${format(data.kits, kitsStyle)}\n`,
     };
 }

@@ -10,13 +10,13 @@
     border-radius: var(--radius);
     background: var(--card-color);
     box-shadow:
-        calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(23, 32, 43, calc(.10 + var(--lit) * .12)),
+        calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(42, 31, 51, calc(.10 + var(--lit) * .12)),
         0 0 0 1px var(--border-color);
 }
 .dark-mode .card-tilt {
     box-shadow:
         calc(var(--ry) * -1.6px) calc(10px + var(--rx) * 1.6px) calc(24px + var(--lit) * 20px) rgba(0, 0, 0, .45),
-        0 0 calc(var(--lit) * 40px) rgba(127, 192, 138, calc(var(--lit) * .16)),
+        0 0 calc(var(--lit) * 40px) rgba(242, 184, 102, calc(var(--lit) * .16)),
         0 0 0 1px var(--border-color);
 }
 

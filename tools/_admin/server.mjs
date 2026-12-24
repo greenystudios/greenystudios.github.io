@@ -24,11 +24,11 @@ const TYPES = {
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
     '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.webm': 'video/webm',
     '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.zip': 'application/zip', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
-    '.cs': 'text/plain; charset=utf-8',
+    '.cs': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf',
 };
 // Blocks inline scripts in the editor, also those in the page texts it shows
 const ADMIN_POLICY = [
-    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com",
+    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "font-src 'self'",
     "img-src 'self' blob: data:", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com', "object-src 'none'", "base-uri 'self'", "form-action 'none'", "frame-ancestors 'none'",
 ].join('; ');
 
@@ -193,6 +193,17 @@ async function serveFile(root, path, response) {
     response.end(await readFile(file));
 }
 
+/** Missing pages look like they do online. Files and the editor's own requests keep the short answer. */
+async function servedNotFound(root, request, response, error) {
+    if (error.status !== 404 || request.method !== 'GET' || !request.headers.accept?.includes('text/html')) return false;
+    if (request.url.startsWith(ADMIN) || request.url.startsWith('/__admin/')) return false;
+    const page = await readFile(join(root, '404.html')).catch(() => null);
+    if (!page) return false;
+    response.writeHead(404, { 'Content-Type': TYPES['.html'] });
+    response.end(page);
+    return true;
+}
+
 export function createAdmin(folder) {
     const root = resolve(folder);
     let queue = Promise.resolve(); // one save at a time
@@ -228,6 +239,7 @@ export function createAdmin(folder) {
             if (request.method !== 'GET' && request.method !== 'HEAD') throw new Refused(405, 'Not possible');
             await serveFile(root, path, response);
         } catch (error) {
+            if (await servedNotFound(root, request, response, error)) return;
             const known = error instanceof Refused || error instanceof URIError;
             if (!known) console.error(error);
             json(known ? error.status ?? 400 : 500, { error: error.message, ...error.details });

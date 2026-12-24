@@ -1,29 +1,33 @@
-export async function inject(placeholderId, file) {
-    if (location.protocol === "file:") {
-        console.warn("insertHTML: fetch skipped (file:// protocol)");
-        return false;
+/**
+ * Puts an HTML file in a placeholder and calls `ready` when it is there.
+ * The copy from an earlier page in this tab is shown right away. If the file turns out to be different by now, it is
+ * replaced and `ready` runs again for the new elements.
+ */
+export async function inject(placeholderId, file, ready = () => {}) {
+    if (location.protocol === 'file:') {
+        console.warn('inject: fetch skipped (file:// protocol)');
+        return;
     }
-    
     const slot = document.getElementById(placeholderId);
-    if (!slot) return false; // page doesn’t need it
-    
-    // 1. Check Session Storage for instant load
-    const cacheKey = `html_cache_greeny2_${file}`; // bump when nav/footer change
-    const cachedHtml = sessionStorage.getItem(cacheKey);
-    if (cachedHtml) {
-        slot.innerHTML = cachedHtml;
-        return true;
-    }
+    if (!slot) return; // page doesn't need it
 
-    // 2. Fetch and Cache
-    try {
-        const r = await fetch(file); // Removed no-cache to allow standard browser caching
-        const html = await r.text();
-        sessionStorage.setItem(cacheKey, html);
-        slot.innerHTML = html;
-        return true;
-    } catch (err) {
-        console.error(`${file} →`, err);
-        return false;
-    }
+    const cacheKey = `html_cache_greeny3_${file}`;
+    const cached = sessionStorage.getItem(cacheKey);
+    const show = html => { slot.innerHTML = html; ready(); };
+    if (cached) show(cached);
+
+    const refresh = async () => {
+        try {
+            const response = await fetch(file, { cache: 'no-cache' }); // asks the server if it changed
+            if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+            const html = await response.text();
+            if (html === cached) return;
+            sessionStorage.setItem(cacheKey, html);
+            show(html);
+        } catch (error) {
+            console.error(`${file} →`, error);
+        }
+    };
+    if (cached) refresh(); // nothing has to wait for this
+    else await refresh();
 }
