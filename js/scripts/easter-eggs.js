@@ -1,4 +1,6 @@
 // Small surprises. The styles are at the end of css/components/handmade.css.
+import { countSoot, unlock } from './achievements.js';
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const between = (min, max) => min + Math.random() * (max - min);
 
@@ -54,6 +56,7 @@ function menaceRow(name, box, left, top, time) {
 
 function menace(greeny) {
     menacing = true;
+    unlock('menacing');
     const box = greeny.getBoundingClientRect();
     const time = calm.matches ? MENACE_TIME_CALM : MENACE_TIME;
 
@@ -171,6 +174,7 @@ function comeBack(soot, vanished) {
 
 function poof(row, soot) {
     gone.add(soot);
+    countSoot();
     if (!calm.matches) scatter(row, soot);
     const vanished = calm.matches
         ? soot.animate({ opacity: [1, 0] }, { duration: 300, fill: 'forwards' })

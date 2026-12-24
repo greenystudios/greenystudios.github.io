@@ -14,6 +14,7 @@ import { initPlants } from './plants.js';
 import { initEasterEggs, initSoot } from './easter-eggs.js';
 import { prepareIntro, playIntro } from './intro.js';
 import { initScrollEffects } from './scroll-effects.js';
+import { initAchievements, initAchievementsButton } from './achievements.js';
 
 function initTagFiltering() {
     const filters = document.querySelectorAll('.tags-container .tag');
@@ -40,6 +41,7 @@ function initTagFiltering() {
 document.addEventListener('DOMContentLoaded', async () => {
     prepareIntro();
     try { sessionStorage.setItem('greeny_visited', '1'); } catch { /* storage is blocked: no intro either */ }
+    initAchievements();
     initExpandables();
     renderSpotlight();
     renderProjects();
@@ -59,7 +61,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             initNav();
             playIntro(initThemeToggle());
         }),
-        inject('footer-placeholder', 'footer.html', initSoot),
+        inject('footer-placeholder', 'footer.html', () => {
+            initSoot();
+            initAchievementsButton();
+        }),
     ]);
     initMascotPeek();
 });

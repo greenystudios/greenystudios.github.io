@@ -1,9 +1,11 @@
 import { initLantern } from './lantern.js';
+import { unlock } from './achievements.js';
 
 const CATCH_TIME = 200;    // ms from the click until the flame lights up the page
 const LIGHT_TIME = 800;    // ms until the flame burns quietly
 const OUT_TIME = 260;      // ms from the click until the flame is out
 const SMOKE_TIME = 1700;   // ms until the smoke is gone
+const PAGE_TIME = 1200;    // ms from the click until the whole page has changed
 const NUDGE = 130;         // px per second
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,6 +56,7 @@ export function initThemeToggle() {
         dark = !dark;
         localStorage.setItem('theme', dark ? 'dark' : 'light');
         lamp.setAttribute('aria-pressed', dark);
+        if (dark) unlock('night-shift', PAGE_TIME);
         timers.forEach(clearTimeout);
         change?.skipTransition();
         if (calm.matches) {
