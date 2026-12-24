@@ -12,6 +12,7 @@ import { initGamepadNav } from './gamepad-nav.js';
 import { initSeasonalOverlay } from './seasonal-overlay.js';
 import { initPlants } from './plants.js';
 import { initEasterEggs, initSoot } from './easter-eggs.js';
+import { initScrollEffects } from './scroll-effects.js';
 
 function initTagFiltering() {
     const filters = document.querySelectorAll('.tags-container .tag');
@@ -43,6 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initTilt();
     initTagFiltering();
     initContentPanel();
+    initScrollEffects();
     initPlayer();
     initGamepadNav();
     initSeasonalOverlay();
