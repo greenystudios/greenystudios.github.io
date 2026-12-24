@@ -11,11 +11,24 @@ const TYPE_LABELS = { GameJam: 'Jam', Personal: 'In-House' };
 // Not every project has its own itch page; those link to the studio profile.
 const itchLabel = p => p.playLabel || (/itch\.io\/.+/.test(p.itchLink) ? t('Play on itch.io') : t('Our itch.io page'));
 
-/** The way to the game itself, in the game's own colour. */
+/** Gives the page the colours from the game's press kit, see .project-colors in project-page.css. Without them it stays green. */
+function applyColors(p) {
+    const [accent, accentText] = [projectColor(p, 'button'), projectColor(p, 'text')];
+    for (const part of document.querySelectorAll('.project-header, .project-layout')) {
+        if (accentText) part.style.setProperty('--accent-text', accentText);
+        if (!accent) continue;
+        const onAccent = textOn(accent);
+        part.classList.add('project-colors');
+        part.style.setProperty('--accent', accent);
+        part.style.setProperty('--on-accent', onAccent);
+        part.style.setProperty('--icon-invert', onAccent === '#fff' ? 1 : 0);
+    }
+}
+
+/** The way to the game itself. */
 function demoHTML(p) {
     if (!p.itchLink) return '';
-    const accent = projectColor(p, 'button');
-    return `<div class="demo-box"${accent ? ` style="--accent: ${accent}; --on-accent: ${textOn(accent)}"` : ''}>
+    return `<div class="demo-box">
             <div><h2>${t('Try {title} yourself', { title: p.title })}</h2><p>${t('On itch.io, for {platform}.', { platform: p.platform })}</p></div>
             <a href="${p.itchLink}" class="btn btn-accent" data-collect target="_blank" rel="noopener noreferrer">${itchLabel(p)} <span class="arrow" aria-hidden="true">→</span></a>
         </div>`;
@@ -91,6 +104,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 3. Populate Header
     document.title = `${project.title} | Greeny Studios`;
+    applyColors(project);
     
     const header = document.getElementById('project-header');
     header.style.backgroundImage = `url('${project.banner}')`;

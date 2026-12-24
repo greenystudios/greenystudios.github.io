@@ -23,8 +23,9 @@
 //   screenshots       [{ image, original, alt }]: a light version for the site (max 1600 px wide, .webp, in
 //                     assets/images/SLUG/screenshots/web) and the full one for the press kit (in .../screenshots).
 //                     Run python tools/build_press_zips.py after adding some.
-//   colors            [{ name, hex, use }], shown in the press kit. use: "button" or "text" also gives the main button
-//                     or the small text in the spotlight that colour, without it the colour is only in the press kit
+//   colors            [{ name, hex, use }], shown in the press kit. use: "button" also makes it the accent colour of the
+//                     project page and the main button in the spotlight, "text" the small text on dark backgrounds
+//                     there. Without use, the colour is only in the press kit
 //   pressKit: true    makes press-SLUG.html, its texts are in press-data.js
 const projectsData = [
     {
