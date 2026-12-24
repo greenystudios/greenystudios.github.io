@@ -1,3 +1,25 @@
+/* A game with its own colours (projects-data.js): they replace the green and purple of the site, except in the menu and
+   footer. As text, the accent is made darker or lighter where it would be hard to read. */
+.project-colors {
+    --accent-light: var(--accent-text, oklch(from var(--accent) max(l, .75) c h));
+    --green: var(--accent);
+    --green-dark: var(--accent);
+    --green-darker: color-mix(in srgb, var(--accent) 84%, #000);
+    --green-text: oklch(from var(--accent) min(l, .53) c h);
+    --green-soft: color-mix(in srgb, var(--green-text) 10%, var(--background-color));
+    --purple: var(--accent);
+    --purple-dark: var(--green-darker);
+    --purple-text: var(--green-text);
+    --purple-soft: color-mix(in srgb, var(--green-text) 11%, var(--background-color));
+    --ink-green: var(--accent-light);
+    --on-button: var(--on-accent);
+}
+/* The header is dark in light mode too */
+.dark-mode .project-colors, .project-header.project-colors { --green-text: var(--accent-light); }
+.project-colors :is(.project-type-tag, .btn-demo) { color: var(--on-accent); }
+.project-colors .btn-demo img { filter: brightness(0) invert(var(--icon-invert)); }
+.project-colors .play svg { fill: var(--on-accent); }
+
 .project-header { position: relative; background-position: center; background-size: cover; color: #fff; }
 .header-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--night), .95), rgba(var(--night), .82) 55%, rgba(var(--night), .5)); }
 .header-content { position: relative; width: var(--recontent-width); margin: 0 auto; padding: 28px 0 64px; }
@@ -6,7 +28,7 @@
 
 .header-main { display: flex; align-items: center; gap: 48px; }
 .header-text { display: grid; flex: 1; gap: 14px; justify-items: start; }
-.project-genre { color: var(--ink-green); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; }
+.project-genre { color: var(--accent-text, var(--ink-green)); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; }
 .project-blurb { max-width: 58ch; color: var(--ink-text); }
 .project-tags-row, .header-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .header-tag { display: flex; align-items: center; gap: 8px; padding: 5px 13px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 10px; background: rgba(255, 255, 255, .08); font-size: .95rem; }

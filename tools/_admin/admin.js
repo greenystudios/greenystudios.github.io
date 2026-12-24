@@ -426,10 +426,10 @@ function pressTab(p) {
             both(game, 'releaseDate', 'Release date'), both(game, 'price', 'Price'),
             p.youtubeId && imageField('Video image', { get: () => game.videoImage, add: async file => { game.videoImage = await addImage(file, `assets/images/${p.slug}`); }, hint: 'The picture of the video before it plays.' }))),
         group('Credits', null, ...pairList(game.credits, 'credit', 'Name', 'Did what'), ...dutchPairs(game, 'credits', 'Dutch credit', 'Name', 'Did what')),
-        group('Colours', 'The colours of the game, for the press page. The homepage spotlight can use them too; without them it is green.',
+        group('Colours', 'The colours of the game, for the press page. Its project page and the homepage spotlight can use them too; without them those are green.',
             watched(p, 'colors', colors, 'colour', color => [
                 both(color, 'name', 'Name'), field(color, 'hex', 'Colour', { type: 'color' }),
-                field(color, 'use', 'Use on homepage', { optional: true, choices: { '': 'Nowhere', button: 'Main button', text: 'Small text' } }),
+                field(color, 'use', 'Use on project page and homepage', { optional: true, choices: { '': 'Nowhere', button: 'Accent and buttons', text: 'Small text' } }),
             ], () => { colors.push({ name: '', hex: '#808080' }); })),
         downloads(data.kits[p.slug].assets, `assets/images/${p.slug}`)];
 }

@@ -2,12 +2,14 @@
 
 blender -b --factory-startup <copy of Greeny_rig.blend> -P render_peeks.py -- <clip> <outdir> [frame,frame,...]
 Clips: peek-up, peek-side, peek-jump. The .blend is never saved.
+Copy tex_face.png along with the .blend, or he has no face.
 """
 import math
 import os
 import sys
 
 import bpy
+from mathutils import Matrix, Vector
 
 CLIP, OUT, *REST = sys.argv[sys.argv.index("--") + 1:]
 ONLY = [int(f) for f in REST[0].split(",")] if REST else None
@@ -46,9 +48,14 @@ def apply(pose, x=0.0, z=0.0, roll=0.0, yaw=0.0, pitch=0.0, tilt=0.0):
     head.x += math.radians(pitch)
     head.y += math.radians(yaw)
     head.z += math.radians(tilt)
-    rig.location = (x, 0, z)
-    rig.rotation_euler = (0, math.radians(roll), 0)
+    # Move the camera and lights, not the rig: its feet have a location limit at the floor and would stay behind.
+    stage.matrix_world = (Matrix.Translation((x, 0, z)) @ Matrix.Rotation(math.radians(roll), 4, "Y")).inverted()
     rig.update_tag()
+
+
+def idle(n):
+    """The idle loop. Frame 0 of every action is a T-pose, and frame 48 equals frame 1."""
+    return sample("Idle", [1 + i % 47 for i in range(n)])
 
 
 def track(t, keys):
@@ -98,13 +105,18 @@ soften(bpy.data.materials["Body_mat"], False)
 soften(bpy.data.materials["Face_mat"], True)
 
 
+stage = bpy.data.objects.new("Stage", None)  # holds the camera and lights
+scene.collection.objects.link(stage)
+
+
 def area(name, loc, energy, size, color=(1, 1, 1)):
     data = bpy.data.lights.new(name, "AREA")
     data.energy, data.size, data.color = energy, size, color
     o = bpy.data.objects.new(name, data)
     scene.collection.objects.link(o)
     o.location = loc
-    o.rotation_euler = (-o.location + __import__("mathutils").Vector((0, 0, 0.8))).to_track_quat("-Z", "Y").to_euler()
+    o.rotation_euler = (Vector((0, 0, 0.8)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    o.parent = stage
 
 
 area("Key", (-1.6, -2.6, 3.0), 95, 2.2)
@@ -119,11 +131,12 @@ if bg:
     bg.inputs[1].default_value = 0.45
 
 cam_data = bpy.data.cameras.new("Peek")
-SPAN = 1.5 if CLIP == "peek-jump" else 1.25
+SPAN = 1.25 if CLIP == "peek-up" else 1.5
 cam_data.type, cam_data.ortho_scale = "ORTHO", SPAN
 cam = bpy.data.objects.new("Peek", cam_data)
 scene.collection.objects.link(cam)
 cam.location, cam.rotation_euler = (0, -6, SPAN / 2), (math.pi / 2, 0, 0)  # frame spans z 0..SPAN
+cam.parent = stage
 scene.camera = cam
 
 r = scene.render
@@ -139,11 +152,12 @@ scene.view_settings.view_transform, scene.view_settings.look = "Standard", "None
 scene.eevee.taa_render_samples = 32
 
 # ---------- clips: t in seconds -> rig arguments ----------
-# Frame edges: bottom z=0, right x=0.625. Head top is z=1.26 at rest.
+# Frame edges: bottom z=0, right x=SPAN/2. Head top is z=1.40 at rest.
+# He may only touch the edge he comes from: bottom for "up" clips, right for "side" clips. Start and end fully hidden.
 if CLIP == "peek-up":
     LENGTH = 3.0
     N = int(LENGTH * FPS)
-    poses = sample("Idle", [i % 48 for i in range(N)])
+    poses = idle(N)
 
     def motion(t):
         return dict(
@@ -154,23 +168,23 @@ if CLIP == "peek-up":
 elif CLIP == "peek-side":
     LENGTH = 2.8
     N = int(LENGTH * FPS)
-    poses = sample("Idle", [i % 48 for i in range(N)])
+    poses = idle(N)
 
     def motion(t):
         return dict(
-            x=track(t, [(0, 1.9), (.6, .95), (1.0, .95), (1.3, .72), (2.15, .72), (2.3, .68), (2.7, 1.9)]),
-            z=-.14,
-            roll=track(t, [(0, -8), (.6, -20), (1.0, -20), (1.3, -26), (2.15, -26), (2.7, -8)]),
+            x=track(t, [(0, 2.1), (.6, 1.36), (1.0, 1.36), (1.3, 1.04), (2.15, 1.04), (2.3, 1.0), (2.7, 2.1)]),
+            z=.22,
+            roll=track(t, [(0, -36), (.6, -44), (1.0, -44), (1.3, -50), (2.15, -50), (2.7, -36)]),
             yaw=track(t, [(.6, 0), (1.0, -10), (1.35, 14), (1.7, 14), (2.0, 0)]),
         )
 elif CLIP == "peek-jump":
     LENGTH = 2.0
     N = int(LENGTH * FPS)
-    poses = sample("Jump", [33 * i / (N - 1) for i in range(N)])
+    poses = sample("Jump", [1 + 32 * i / (N - 1) for i in range(N)])
 
     def motion(t):
         u = min(max((t - .15) / 1.7, 0), 1)
-        return dict(z=-1.6 + 1.66 * 4 * u * (1 - u), roll=track(t, [(.2, -7), (1.8, 7)]))
+        return dict(z=-1.6 + 1.6 * 4 * u * (1 - u), roll=track(t, [(.2, -7), (1.8, 7)]))
 else:
     raise SystemExit(f"unknown clip {CLIP}")
 

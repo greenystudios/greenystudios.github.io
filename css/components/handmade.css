@@ -29,8 +29,12 @@ a, button { cursor: url('../../assets/images/ink/cursor-link.svg') 4 3, pointer;
     height: .2em;
     background: currentColor;
     opacity: .75;
-    -webkit-mask: url('../../assets/images/ink/underline.svg') center / 100% 100%;
-    mask: url('../../assets/images/ink/underline.svg') center / 100% 100%;
+    -webkit-mask: url('../../assets/images/ink/underline-back.svg') center / 100% 100%;
+    mask: url('../../assets/images/ink/underline-back.svg') center / 100% 100%;
+}
+.hero h1 .text-purple::after {
+    -webkit-mask-image: url('../../assets/images/ink/underline-wave.svg');
+    mask-image: url('../../assets/images/ink/underline-wave.svg');
 }
 .arrow, .view-project-link span {
     display: inline-block;
