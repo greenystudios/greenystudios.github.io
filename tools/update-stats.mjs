@@ -1,6 +1,6 @@
 // Updates assets/data/stats.json with the current view and follower counts.
 // Run it with: node tools/update-stats.mjs   (Node 18 or newer, no packages needed)
-// GitHub runs it every day, see .github/workflows/update-stats.yml.
+// GitHub runs it every week, see .github/workflows/update-stats.yml.
 //
 // These are public pages, not official APIs. When a source blocks us or changes its page,
 // its last known number stays in place.
