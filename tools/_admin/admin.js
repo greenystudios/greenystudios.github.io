@@ -483,7 +483,7 @@ function homeScreen() {
             post.type === 'video' ? field(post, 'youtubeId', 'YouTube video', { parse: youtubeId, hint: 'Paste the link of the video.' }) : both(post, 'blurb', 'Text', { optional: true }),
             image(post, post.type === 'video' && 'The thumbnail of the video.'), shown(post),
         ], () => { data.posts.unshift({ type: 'video', youtubeId: '', title: '', date: today, image: '' }); })),
-        group('Made at Epic Youth', 'The views of new ads start counting after the next daily update.', list(data.ads, 'ad', ad => [
+        group('Made at Epic Youth', 'The views of new ads start counting after the next weekly update.', list(data.ads, 'ad', ad => [
             both(ad, 'title', 'Title'), field(ad, 'tiktokId', 'TikTok video', { parse: tiktokId, hint: 'Paste the full link of the video.' }), image(ad, 'Upright, like 540 x 960.'), shown(ad),
         ], () => { data.ads.push({ tiktokId: '', title: '', image: '' }); })),
         group('Worked with', null, list(data.logos, 'logo', logo => [
